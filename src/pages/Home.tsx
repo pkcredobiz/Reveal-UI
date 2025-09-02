@@ -3,6 +3,7 @@ import ExportExcel from '../components/common/ExcelExport'
 import { useRef } from 'react';
 import generatePDF from 'react-to-pdf';
 import CustomDataTable from '../components/common/CustomDataTable';
+import { GraphPie } from '../components/common/GraphPie';
 
 
 const data: any = [
@@ -51,6 +52,11 @@ export const Home: React.FC = () => {
 
   const { renderExcelButton } = ExportExcel({ exportExcel: startExcel })
 
+  const pieData = {
+    labels: ['email', 'phone', 'firstname'],
+    data: [12, 19, 3],
+  }
+
 
 
   return (
@@ -76,6 +82,9 @@ export const Home: React.FC = () => {
           // For example, trying to pass a string to a number prop will cause a type error.
           />
         </div>
+
+        <GraphPie data={pieData} />
+
       </div>
     </div>
 
