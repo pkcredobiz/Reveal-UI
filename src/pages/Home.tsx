@@ -1,9 +1,11 @@
-import React, { } from 'react'
+import React, { useEffect, useState } from 'react'
 import ExportExcel from '../components/common/ExcelExport'
 import { useRef } from 'react';
 import generatePDF from 'react-to-pdf';
 import CustomDataTable from '../components/common/CustomDataTable';
 import { GraphPie } from '../components/common/GraphPie';
+import { getProcessTables } from '../services/data-service';
+import { mapData } from '../utility/mapper/processTablesMapper';
 
 
 const data: any = [
@@ -26,8 +28,8 @@ const columns = [
     sortable: true,
   },
   {
-    name: 'Count',
-    selector: (row: any) => row.count,
+    name: 'Type',
+    selector: (row: any) => row.type,
     sortable: true,
   },
 ];
@@ -39,7 +41,11 @@ export const Home: React.FC = () => {
 
   const exportExcelName = 'sheet - ' + Date.now();
 
+  const [tables, setTables] = useState([])
 
+
+  console.log('tables',tables)
+  
   const { exportToExcel, } = ExportExcel({})
 
 
@@ -56,6 +62,63 @@ export const Home: React.FC = () => {
     labels: ['email', 'phone', 'firstname'],
     data: [12, 19, 3],
   }
+
+  useEffect(() => {
+    getProcessTables().then((response) => {
+      console.log('response', response);
+      let dataMapped:any = mapData(response)
+      console.log('dataMapped', dataMapped);
+      setTables(dataMapped)
+    })
+  }, [])
+
+  // const getColumnsFromItem = (item:any) => {
+  //   const columnsTemp = item.map((temp:any)=>{
+  //     console.log('temp', temp)
+  //     return {
+  //       Header: 'column',
+  //       // accessor: temp[0]
+  //     }
+  //   })
+  //   return columnsTemp
+  // }
+  
+  const renderTable = (item:any, key:any) => (
+    // console.log('renderTable', item)
+     <div>
+      
+
+          <CustomDataTable
+            title={key}
+            columns={columns}
+            data={item}
+          // TypeScript will now provide autocompletion and type-checking for these props
+          // For example, trying to pass a string to a number prop will cause a type error.
+          />
+        </div>
+  )
+
+
+  const renderTables = () => {
+    console.log('tables rendr', tables)
+    let renderedTables:any =  []
+    Object.keys(tables).forEach((key :any) => {
+      console.log('tables[key]', tables[key])
+      let test =  renderTable(tables[key], key)
+      renderedTables.push(test)
+    })
+
+    console.log('renderedTables', renderedTables)
+
+    return (
+      <>
+        {renderedTables}
+      </>
+    )
+   
+  }
+
+
 
 
 
@@ -84,6 +147,10 @@ export const Home: React.FC = () => {
         </div>
 
         <GraphPie data={pieData} />
+
+        <div>
+          {renderTables()}
+        </div>
 
       </div>
     </div>
