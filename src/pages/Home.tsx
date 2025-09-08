@@ -6,6 +6,7 @@ import CustomDataTable from '../components/common/CustomDataTable';
 import { GraphPie } from '../components/common/GraphPie';
 import { getProcessTables } from '../services/data-service';
 import { mapData } from '../utility/mapper/processTablesMapper';
+import { RingLoader } from "react-spinners";
 
 
 const data: any = [
@@ -19,19 +20,32 @@ const data: any = [
 const columns = [
   {
     name: 'Column',
-    selector: (row: any) => row.column,
+    selector: (row: any) => row.column_name,
     sortable: true,
   },
   {
     name: 'PII',
-    selector: (row: any) => row.pii,
+    selector: (row: any) => row.pii_type,
     sortable: true,
   },
   {
     name: 'Type',
-    selector: (row: any) => row.type,
+    selector: (row: any) => row.data_type,
     sortable: true,
   },
+];
+
+const columnsSummary = [
+  {
+    name: 'pii_type',
+    selector: (row: any) => row.pii_type,
+    sortable: true,
+  },
+  {
+    name: 'count',
+    selector: (row: any) => row.count,
+    sortable: true,
+  }
 ];
 
 
@@ -42,7 +56,8 @@ export const Home: React.FC = () => {
   const exportExcelName = 'sheet - ' + Date.now();
 
   const [tables, setTables] = useState([])
-
+let [loading] = useState(true);
+  const [summary, setSummary] = useState([])
 
   console.log('tables',tables)
   
@@ -63,12 +78,50 @@ export const Home: React.FC = () => {
     data: [12, 19, 3],
   }
 
+  const getSummary = (dataMapped:any) => {
+    console.log('getSummary dataMapped', dataMapped)
+    const keyCounts:any = {};
+for (const keyTable in dataMapped) {
+   console.log('getSummary keyTable', keyTable)
+
+    dataMapped[keyTable].forEach((obj:any) => {
+console.log('getSummary keyaa', obj)
+//  for (const key in obj) {
+//       if (obj.hasOwnProperty(key)) {
+//         keyCounts[obj.pii_type] = (keyCounts[obj.pii_type] || 0) + 1;
+//       }
+//     }
+ keyCounts[obj.pii_type] = (keyCounts[obj.pii_type] || 0) + 1;
+    });
+   
+
+  // keyTable.forEach((obj:any) => {
+  //   for (const key in obj) {
+  //     if (obj.hasOwnProperty(key)) {
+  //       keyCounts[key] = (keyCounts[key] || 0) + 1;
+  //     }
+  //   }
+  // });
+}
+
+
+console.log('keyCounts', keyCounts);
+const keyCountsArray:any = Object.entries(keyCounts).map(([pii_type, count]) => ({
+  pii_type,
+  count
+}));
+console.log('keyCountsArray', keyCountsArray);
+setSummary(keyCountsArray)   
+  }
+
   useEffect(() => {
     getProcessTables().then((response) => {
       console.log('response', response);
       let dataMapped:any = mapData(response)
       console.log('dataMapped', dataMapped);
       setTables(dataMapped)
+      getSummary(dataMapped)
+
     })
   }, [])
 
@@ -121,11 +174,21 @@ export const Home: React.FC = () => {
 
 
 
-
   return (
 
 
+    
+
     <div className='container'>
+      
+  <RingLoader
+        color={'#000'}
+        loading={loading}
+        // cssOverride={override}
+        size={150}
+        aria-label="Loading Spinner"
+        data-testid="loader"
+      />
       <div className="row mt-5 mb-4">
         <div className="col ">
           {renderExcelButton()}
@@ -136,11 +199,14 @@ export const Home: React.FC = () => {
       </div>
       <div ref={targetRef}>
 
-        <div>
+      <h2>Summaryg</h2>
+      <div>
+      
+
           <CustomDataTable
-            title="List"
-            columns={columns}
-            data={data}
+            title={'Summary'}
+            columns={columnsSummary}
+            data={summary}
           // TypeScript will now provide autocompletion and type-checking for these props
           // For example, trying to pass a string to a number prop will cause a type error.
           />
