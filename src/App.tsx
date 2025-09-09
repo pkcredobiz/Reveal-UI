@@ -8,8 +8,9 @@ import { Home } from './pages/Home'
 const App: React.FC = () => {
   return (
     <BrowserRouter>
-      <Navbar />
-      <div className="container">
+      
+      <div className="container container-fluid main-container">
+        <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

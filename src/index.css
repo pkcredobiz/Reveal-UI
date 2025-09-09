@@ -23,7 +23,13 @@ code {
 }
 
 
+.main-container {
+-webkit-box-shadow: 5px 5px 15px 5px #26667F; 
+box-shadow: 5px 5px 15px 5px #26667F;
+    margin: 10px auto;
 
+
+}
 
 /* Header start here */
 .logoText{
@@ -64,3 +70,14 @@ code {
     color: #303e67;
 }
 
+.flex-con {
+  display: table; /* Make the container element behave like a table */
+  width: 100%; 
+}
+
+.flex-item {
+   display: table-cell; 
+}
+.table-card-container {
+   width: 100%;
+}

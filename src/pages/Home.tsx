@@ -151,7 +151,7 @@ export const Home: React.FC = () => {
 
   const renderTable = (item: any, key: any) => (
     // console.log('renderTable', item)
-   <div className="col-lg-6">
+   <div className="flex-item">
 
 
       <CustomDataTable
@@ -181,26 +181,34 @@ export const Home: React.FC = () => {
 
   }
 
+if(loading){
 
+  return (
+ <RingLoader
+            color={'#26667F'}
+            loading={loading}
+            // cssOverride={override}
+            size={150}
+            aria-label="Loading Spinner"
+            data-testid="loader"
+          />
+  )
+         
+  }
 
 
   return (
 
 
-
+   
 
     <div className='container-fluid'>
 
+       
+
       <div className='loading-container'>
 
-        <RingLoader
-          color={'#26667F'}
-          loading={loading}
-          // cssOverride={override}
-          size={150}
-          aria-label="Loading Spinner"
-          data-testid="loader"
-        />
+        
       </div>
 
       <div className="row mt-5 mb-4">
@@ -247,7 +255,7 @@ export const Home: React.FC = () => {
 
 
 
-        <div className="row mt-5 mb-4">
+        <div className="flex-con">
 
           
           {renderTables()}

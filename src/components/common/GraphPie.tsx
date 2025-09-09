@@ -17,6 +17,28 @@ ChartJS.register(ArcElement, Tooltip, Legend);
 export const GraphPie = (props: Props) => {
     console.log('props', props)
 
+    const options = {
+  responsive: false,
+  maintainAspectRatio: true, // Crucial for the div's styles to work
+  plugins: {
+    legend: {
+      display: true,
+      position: 'right', // Legend at the bottom
+      align: 'right', // Centered alignment
+      labels: {
+        font: {
+          size: 14,
+          weight: 'bold',
+        },
+        color: 'black',
+        boxWidth: 20, // Larger legend boxes
+        // usePointStyle: true, // Use point style for legend items
+      },
+      
+    },
+  },
+};
+
     const data = {
         labels: props.data.labels,
         datasets: [
@@ -42,6 +64,7 @@ export const GraphPie = (props: Props) => {
                 borderWidth: 1,
             },
         ],
+        
     };
 
 
@@ -49,7 +72,7 @@ export const GraphPie = (props: Props) => {
 
     return (
         <PieContainer>
-            <Pie data={data}  />
+            <Pie data={data}  options={options} width={500} height={300}/>
         </PieContainer>
     )
 

@@ -32,6 +32,10 @@ const StyledDataTable: any = styled(DataTable)`
   }
 `;
 
+const paginationComponentOptions = {
+	noRowsPerPage: '5',
+};
+
 // 4. Create the custom component using generics to ensure type safety.
 // The <T extends CustomDataRow> syntax makes the component aware of the
 // specific data type it will receive.
@@ -44,11 +48,11 @@ const CustomDataTable = <T extends CustomDataRow>({
 
   if(data?.length >= 1) {
     return (
-      <div>
+      <div className="table-card-container">
         <div className="card">
           <div className="card-header">
-            <div className="row align-items-center">
-              <div className="col">
+            <div className="">
+              <div className="">
                 <h4 className="card-title">{title && <span>{title}</span>}</h4>
               </div>
 
@@ -61,7 +65,8 @@ const CustomDataTable = <T extends CustomDataRow>({
               highlightOnHover
               pointerOnHover
               pagination
-
+              paginationComponentOptions={paginationComponentOptions} 
+              paginationPerPage={5}
               {...rest}
             />
           </div>
