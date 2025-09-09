@@ -19,13 +19,34 @@ const ExportExcel = (props:Props) => {
     //console.log('excelData', excelData)
    // const  bold = workbook.add_format({'bold': True});
 
+    // const exportToExcelSimple = async (excelData:any, fileName:string) => {
+    //     const ws = XLSX.utils.json_to_sheet(excelData);
+    //     let wb = {Sheets: { 'data': ws}, SheetNames: ['data']}
+    //     const excelBuffer = XLSX.write(wb,{ bookType:'xlsx', type: 'array'})
+    //     const data = new Blob([excelBuffer], {type: fileType})
+    //     FileSaver.saveAs(data, fileName + fileExtension) 
+    // }
+
     const exportToExcel = async (excelData:any, fileName:string) => {
-        const ws = XLSX.utils.json_to_sheet(excelData);
-        const wb = {Sheets: { 'data': ws}, SheetNames: ['data']}
-        const excelBuffer = XLSX.write(wb,{ bookType:'xlsx', type: 'array'})
+
+        let wb1 = XLSX.utils.book_new();
+
+        for (const sheetName in excelData) {
+            if (excelData.hasOwnProperty(sheetName)) {
+                // Create a worksheet from the current array
+                const ws = XLSX.utils.json_to_sheet(excelData[sheetName]);
+                
+                // Append the worksheet to the workbook with the correct sheet name
+                XLSX.utils.book_append_sheet(wb1, ws, sheetName);
+            }
+        }
+
+       const excelBuffer = XLSX.write(wb1,{ bookType:'xlsx', type: 'array'})
         const data = new Blob([excelBuffer], {type: fileType})
         FileSaver.saveAs(data, fileName + fileExtension) 
     }
+
+
 
     const renderExcelButton = () => {
         

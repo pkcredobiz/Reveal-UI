@@ -10,4 +10,5 @@ export const API_STATUS_ERROR = 500
 
 
 // export const apiBaseUrl = 'http://127.0.0.1:5000/'
-export const apiBaseUrl = 'https://reveal-app-491729458717.us-central1.run.app/'
+export const apiBaseUrl = 'https://reveal-app-491729458717.asia-south1.run.app/'
+

@@ -9,13 +9,13 @@ import { mapData } from '../utility/mapper/processTablesMapper';
 import { RingLoader } from "react-spinners";
 
 
-const data: any = [
-  { id: 1, column: 'email', pii: 'EMAIL', count: 2 },
-  { id: 2, column: 'phone', pii: 'PHONE_NUMBER', count: 2 },
-  { id: 3, column: 'firstname', pii: 'PERSON', count: 2 },
- 
+// const data: any = [
+//   { id: 1, column: 'email', pii: 'EMAIL', count: 2 },
+//   { id: 2, column: 'phone', pii: 'PHONE_NUMBER', count: 2 },
+//   { id: 3, column: 'firstname', pii: 'PERSON', count: 2 },
 
-];
+
+// ];
 
 const columns = [
   {
@@ -56,69 +56,82 @@ export const Home: React.FC = () => {
   const exportExcelName = 'sheet - ' + Date.now();
 
   const [tables, setTables] = useState([])
-let [loading] = useState(true);
+  let [loading] = useState(true);
   const [summary, setSummary] = useState([])
+  const [piiGraphData, setPiiGraphData] = useState<any>({
+      labels : [],
+      data: [],
+    }
+  )
 
-  console.log('tables',tables)
-  
+
   const { exportToExcel, } = ExportExcel({})
 
 
   const startExcel = () => {
 
-    exportToExcel(data, exportExcelName)
+    exportToExcel(tables, exportExcelName)
 
 
   }
 
   const { renderExcelButton } = ExportExcel({ exportExcel: startExcel })
 
-  const pieData = {
-    labels: ['email', 'phone', 'firstname'],
-    data: [12, 19, 3],
-  }
+  // const pieData = {
+  //   labels: ['email', 'phone', 'firstname'],
+  //   data: [12, 19, 3],
+  // }
 
-  const getSummary = (dataMapped:any) => {
-    console.log('getSummary dataMapped', dataMapped)
-    const keyCounts:any = {};
-for (const keyTable in dataMapped) {
-   console.log('getSummary keyTable', keyTable)
+  console.log('tables', tables)
 
-    dataMapped[keyTable].forEach((obj:any) => {
-console.log('getSummary keyaa', obj)
-//  for (const key in obj) {
-//       if (obj.hasOwnProperty(key)) {
-//         keyCounts[obj.pii_type] = (keyCounts[obj.pii_type] || 0) + 1;
-//       }
-//     }
- keyCounts[obj.pii_type] = (keyCounts[obj.pii_type] || 0) + 1;
-    });
+  const getSummary = (dataMapped: any) => {
+    const keyCounts: any = {};
+    for (const keyTable in dataMapped) {
+
+
+      dataMapped[keyTable].forEach((obj: any) => {
+
+        //  for (const key in obj) {
+        //       if (obj.hasOwnProperty(key)) {
+        //         keyCounts[obj.pii_type] = (keyCounts[obj.pii_type] || 0) + 1;
+        //       }
+        //     }
+        keyCounts[obj.pii_type] = (keyCounts[obj.pii_type] || 0) + 1;
+      });
+
+
+      // keyTable.forEach((obj:any) => {
+      //   for (const key in obj) {
+      //     if (obj.hasOwnProperty(key)) {
+      //       keyCounts[key] = (keyCounts[key] || 0) + 1;
+      //     }
+      //   }
+      // });
+    }
+
+
+    console.log('keyCounts', keyCounts);
+    const keyCountsArray: any = Object.entries(keyCounts).map(([pii_type, count]) => ({
+      pii_type,
+      count
+    }));
+    console.log('keyCountsArray', keyCountsArray);
+
    
+    let keys = Object.keys(keyCounts);
+    let values = Object.values(keyCounts);
+    setPiiGraphData({
+      labels: keys,
+      data: values,
+    })
 
-  // keyTable.forEach((obj:any) => {
-  //   for (const key in obj) {
-  //     if (obj.hasOwnProperty(key)) {
-  //       keyCounts[key] = (keyCounts[key] || 0) + 1;
-  //     }
-  //   }
-  // });
-}
+    setSummary(keyCountsArray)
 
-
-console.log('keyCounts', keyCounts);
-const keyCountsArray:any = Object.entries(keyCounts).map(([pii_type, count]) => ({
-  pii_type,
-  count
-}));
-console.log('keyCountsArray', keyCountsArray);
-setSummary(keyCountsArray)   
   }
 
   useEffect(() => {
     getProcessTables().then((response) => {
-      console.log('response', response);
-      let dataMapped:any = mapData(response)
-      console.log('dataMapped', dataMapped);
+      let dataMapped: any = mapData(response)
       setTables(dataMapped)
       getSummary(dataMapped)
 
@@ -135,40 +148,37 @@ setSummary(keyCountsArray)
   //   })
   //   return columnsTemp
   // }
-  
-  const renderTable = (item:any, key:any) => (
-    // console.log('renderTable', item)
-     <div>
-      
 
-          <CustomDataTable
-            title={key}
-            columns={columns}
-            data={item}
-          // TypeScript will now provide autocompletion and type-checking for these props
-          // For example, trying to pass a string to a number prop will cause a type error.
-          />
-        </div>
+  const renderTable = (item: any, key: any) => (
+    // console.log('renderTable', item)
+    <div>
+
+
+      <CustomDataTable
+        title={key}
+        columns={columns}
+        data={item}
+      // TypeScript will now provide autocompletion and type-checking for these props
+      // For example, trying to pass a string to a number prop will cause a type error.
+      />
+    </div>
   )
 
 
   const renderTables = () => {
-    console.log('tables rendr', tables)
-    let renderedTables:any =  []
-    Object.keys(tables).forEach((key :any) => {
-      console.log('tables[key]', tables[key])
-      let test =  renderTable(tables[key], key)
+    let renderedTables: any = []
+    Object.keys(tables).forEach((key: any) => {
+      let test = renderTable(tables[key], key)
       renderedTables.push(test)
     })
 
-    console.log('renderedTables', renderedTables)
 
     return (
       <>
         {renderedTables}
       </>
     )
-   
+
   }
 
 
@@ -177,11 +187,11 @@ setSummary(keyCountsArray)
   return (
 
 
-    
+
 
     <div className='container'>
-      
-  <RingLoader
+
+      <RingLoader
         color={'#000'}
         loading={loading}
         // cssOverride={override}
@@ -199,9 +209,9 @@ setSummary(keyCountsArray)
       </div>
       <div ref={targetRef}>
 
-      <h2>Summaryg</h2>
-      <div>
-      
+        <h2>Summaryg</h2>
+        <div>
+
 
           <CustomDataTable
             title={'Summary'}
@@ -212,7 +222,7 @@ setSummary(keyCountsArray)
           />
         </div>
 
-        <GraphPie data={pieData} />
+        <GraphPie data={piiGraphData} />
 
         <div>
           {renderTables()}
