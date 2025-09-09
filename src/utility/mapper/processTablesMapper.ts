@@ -25,9 +25,11 @@
 export const mapData = (data:any) => {
 
     console.log('data', data)
-    let databaseList = Object.keys(data?.result)
-    let databaseName = databaseList[0]
-    let database = data?.result[databaseName]
+    let result = data?.data?.result
+    let databaseList = Object.keys(result)
+    console.log('databaseList', databaseList)
+    let databaseName:any = databaseList[0]
+    let database = result[databaseName]
     // let infoTypes = getInfoTypes(database)
     console.log('database', database)
     console.log('databaseName', databaseName)

@@ -37,12 +37,12 @@ const columns = [
 
 const columnsSummary = [
   {
-    name: 'pii_type',
+    name: 'PII',
     selector: (row: any) => row.pii_type,
     sortable: true,
   },
   {
-    name: 'count',
+    name: 'Count',
     selector: (row: any) => row.count,
     sortable: true,
   }
@@ -56,12 +56,12 @@ export const Home: React.FC = () => {
   const exportExcelName = 'sheet - ' + Date.now();
 
   const [tables, setTables] = useState([])
-  let [loading] = useState(true);
+  let [loading, setLoading] = useState(true);
   const [summary, setSummary] = useState([])
   const [piiGraphData, setPiiGraphData] = useState<any>({
-      labels : [],
-      data: [],
-    }
+    labels: [],
+    data: [],
+  }
   )
 
 
@@ -117,7 +117,7 @@ export const Home: React.FC = () => {
     }));
     console.log('keyCountsArray', keyCountsArray);
 
-   
+
     let keys = Object.keys(keyCounts);
     let values = Object.values(keyCounts);
     setPiiGraphData({
@@ -134,7 +134,7 @@ export const Home: React.FC = () => {
       let dataMapped: any = mapData(response)
       setTables(dataMapped)
       getSummary(dataMapped)
-
+      setLoading(false)
     })
   }, [])
 
@@ -151,7 +151,7 @@ export const Home: React.FC = () => {
 
   const renderTable = (item: any, key: any) => (
     // console.log('renderTable', item)
-    <div>
+   <div className="col-lg-6">
 
 
       <CustomDataTable
@@ -189,16 +189,20 @@ export const Home: React.FC = () => {
 
 
 
-    <div className='container'>
+    <div className='container-fluid'>
 
-      <RingLoader
-        color={'#000'}
-        loading={loading}
-        // cssOverride={override}
-        size={150}
-        aria-label="Loading Spinner"
-        data-testid="loader"
-      />
+      <div className='loading-container'>
+
+        <RingLoader
+          color={'#26667F'}
+          loading={loading}
+          // cssOverride={override}
+          size={150}
+          aria-label="Loading Spinner"
+          data-testid="loader"
+        />
+      </div>
+
       <div className="row mt-5 mb-4">
         <div className="col ">
           {renderExcelButton()}
@@ -209,23 +213,45 @@ export const Home: React.FC = () => {
       </div>
       <div ref={targetRef}>
 
-        <h2>Summaryg</h2>
-        <div>
 
+        <div className="row mt-5 mb-4">
 
-          <CustomDataTable
-            title={'Summary'}
-            columns={columnsSummary}
-            data={summary}
-          // TypeScript will now provide autocompletion and type-checking for these props
-          // For example, trying to pass a string to a number prop will cause a type error.
-          />
+          <div className="col-5">
+            <CustomDataTable
+              title={'Summary'}
+              columns={columnsSummary}
+              data={summary}
+            // TypeScript will now provide autocompletion and type-checking for these props
+            // For example, trying to pass a string to a number prop will cause a type error.
+            />
+          </div>
+          <div className="col-7">
+            <div className="card">
+              <div className="card-header">
+                <div className="row align-items-center">
+                  <div className="col">
+                    <h4 className="card-title">Graph</h4>
+                  </div>
+
+                </div>
+              </div>
+              <div className="card-body">
+                <GraphPie data={piiGraphData} />
+                
+              </div>
+            </div>
+
+            
+          </div>
         </div>
 
-        <GraphPie data={piiGraphData} />
 
-        <div>
+
+        <div className="row mt-5 mb-4">
+
+          
           {renderTables()}
+          
         </div>
 
       </div>

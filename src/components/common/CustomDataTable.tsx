@@ -2,7 +2,7 @@
 
 import React from 'react';
 import DataTable, { TableProps } from 'react-data-table-component';
-// import styled from 'styled-components';
+import styled from 'styled-components';
 
 // 1. Define the type for your data rows.
 // This is a generic type, making the component reusable for different data structures.
@@ -20,16 +20,17 @@ interface CustomDataTableProps<T extends CustomDataRow> extends TableProps<T> {
 }
 
 // 3. Define the styled component
-// const StyledDataTable = styled(DataTable)`
-//   border: 1px solid #e0e0e0;
-//   border-radius: 8px;
-//   overflow: hidden;
+const StyledDataTable: any = styled(DataTable)`
+  
+  
+  overflow: hidden;
 
-//   .rdt_TableHeadRow {
-//     background-color: #f5f5f5;
-//     font-weight: bold;
-//   }
-// `;
+  .rdt_TableHeadRow {
+    background-color: #eff7fa;
+    font-weight: bold;
+    border-radius: 4px;
+  }
+`;
 
 // 4. Create the custom component using generics to ensure type safety.
 // The <T extends CustomDataRow> syntax makes the component aware of the
@@ -40,19 +41,42 @@ const CustomDataTable = <T extends CustomDataRow>({
   title,
   ...rest
 }: CustomDataTableProps<T>) => {
-  return (
-    <div>
-      {title && <h3>{title}</h3>}
-      <DataTable
-        columns={columns } // Type casting is necessary here
-        data={data as T[]}
-        highlightOnHover
-        pointerOnHover
-        pagination
-        {...rest}
-      />
-    </div>
-  );
+
+  if(data?.length >= 1) {
+    return (
+      <div>
+        <div className="card">
+          <div className="card-header">
+            <div className="row align-items-center">
+              <div className="col">
+                <h4 className="card-title">{title && <span>{title}</span>}</h4>
+              </div>
+
+            </div>  
+          </div>
+          <div className="card-body">
+            <StyledDataTable
+              columns={columns} // Type casting is necessary here
+              data={data as T[]}
+              highlightOnHover
+              pointerOnHover
+              pagination
+
+              {...rest}
+            />
+          </div>
+        </div>
+
+
+      </div>
+    );
+  }
+  else
+  {
+    return (
+      <div></div>
+    )
+  }
 };
 
 export default CustomDataTable;
