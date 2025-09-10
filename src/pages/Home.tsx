@@ -151,7 +151,7 @@ export const Home: React.FC = () => {
 
   const renderTable = (item: any, key: any) => (
     // console.log('renderTable', item)
-   <div className="flex-item">
+   <div className="flex-item1">
 
 
       <CustomDataTable
@@ -202,7 +202,7 @@ if(loading){
 
    
 
-    <div className='container-fluid'>
+    <div className='container-fluid home-container'>
 
        
 
@@ -211,7 +211,7 @@ if(loading){
         
       </div>
 
-      <div className="row mt-5 mb-4">
+      <div className="row mt-5 mb-4 ">
         <div className="col ">
           {renderExcelButton()}
         </div>
