@@ -43,35 +43,11 @@ export const GraphPie = (props) => {
                 label: 'PII Data',
                 data: props.data.data,
                 backgroundColor: [
-                'rgba(255, 179, 186, 0.8)', // pastel pink
-                'rgba(255, 223, 186, 0.8)', // pastel peach
-                'rgba(255, 255, 186, 0.8)', // pastel yellow
-                'rgba(186, 255, 201, 0.8)', // pastel green
-                'rgba(186, 225, 255, 0.8)', // pastel blue
-                'rgba(218, 186, 255, 0.8)', // pastel lavender
-                'rgba(79, 88, 95, 0.8)', // pastel blue
-                'rgba(201, 75, 138, 0.8)', // pastel lavender
-                'rgba(201, 128, 136, 0.8)', // pastel pink
-                'rgba(201, 169, 117, 0.8)', // pastel peach
-                'rgba(201, 201, 119, 0.8)', // pastel yellow
-                'rgba(201, 189, 135, 0.8)', // pastel green
+                   "#008B8B", "#FF8C00", "#6A5ACD", "#32CD32", "#DC143C", "#FFD700", "#4B0082", "#228B22", "#FF7F50", "#191970", "#EE82EE", "#8B4513", "#008080", "#808000", "#FF69B4"
                 ],
                 borderColor: [
-                'rgba(7, 7, 7, 1)',
-                'rgba(7, 7, 7, 1)',
-                'rgba(7, 7, 7, 1)',
-                'rgba(7, 7, 7, 1)',
-                'rgba(7, 7, 7, 1)',
-                'rgba(7, 7, 7, 1)',
-                'rgba(7, 7, 7, 1)',
-                'rgba(7, 7, 7, 1)',
-                'rgba(7, 7, 7, 1)',
-                'rgba(7, 7, 7, 1)',
-                'rgba(7, 7, 7, 1)',
-                'rgba(7, 7, 7, 1)',
+                   "#006161", "#b26200", "#4a3e8f", "#238f23", "#9a0e2a", "#b29600", "#34005b", "#176117", "#b25838", "#11114e", "#a65ba6", "#61300d", "#005959", "#595900", "#b2497d"
                 ],
-
-
                 borderWidth: 1,
             },
         ],

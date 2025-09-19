@@ -26,18 +26,13 @@ export const mapData = (data) => {
 
     console.log('data', data)
     let result = data?.data?.result
-    let databaseList = Object.keys(result)
-    console.log('databaseList', databaseList)
-    let database =[]
-        for (let databaseName of databaseList) {
-                console.log('databaseName', databaseName)
-            database = {...database, ...result[databaseName]}
-        }
-
-    // Process the
-    // let infoTypes = getInfoTypes(database)
-    console.log('database', database)
-
+    // let databaseList = Object.keys(result)
+    // console.log('databaseList', databaseList)
+    // let databaseName = databaseList[0]
+    // let database = result[databaseName]
+    // // let infoTypes = getInfoTypes(database)
+    // console.log('database', database)
+    // console.log('databaseName', databaseName)
     // console.log('infoTypes', infoTypes)
-    return database;
+    return result;
 } 

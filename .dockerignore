@@ -1,0 +1,35 @@
+# Ignore dependencies and build output
+node_modules/
+build/
+dist/
+out/
+.tmp/
+.cache/
+
+# Ignore development-related files and directories
+.git/
+.gitignore
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Ignore environment and log files
+*.env*
+*.log
+
+# Ignore TypeScript build artifacts (if applicable)
+*.tsbuildinfo
+
+# Ignore Docker-related files (to avoid copying unnecessary configs)
+Dockerfile
+.dockerignore
+docker-compose.yml
+docker-compose.override.yml
+
+# Ignore package manager debug/error logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

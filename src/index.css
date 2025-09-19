@@ -1,0 +1,20 @@
+.loading-container {
+  position: absolute;
+  top: 40%;
+  left: 40%;
+  /* background: #fff; */
+  z-index: 9;
+  width: 200px !important;
+}
+
+.db-name-container {
+    display: flex;
+}
+
+.db-name-cont {
+    padding: 20px;
+}
+.db-name-cont .card {
+    height: 80px;
+    width: 200px;
+}
