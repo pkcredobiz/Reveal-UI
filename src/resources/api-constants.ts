@@ -3,5 +3,11 @@ import { apiBaseUrl } from "./project-constants"
 export const apiUrls = {
     processTables : apiBaseUrl + `processTables`,
     processTablesSelected : apiBaseUrl + `processTablesSelected`,
-    getDbList : apiBaseUrl + `databaseList`
+    getDbList : apiBaseUrl + `databaseList`,
+    getUsers : apiBaseUrl + `auth/users?admin_email=admin@example.com`,
+    login : apiBaseUrl + `auth/login`,
+    createUser : apiBaseUrl + `auth/add-user`,
+    updateUser : apiBaseUrl + `auth/update-user`,
+    deleteUser : apiBaseUrl + `auth/delete-user`,
+    
 }

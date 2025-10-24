@@ -597,3 +597,102 @@ export function getDatabaseList() {
 
     });
 }
+
+
+export function postLogin(email, password) {
+    
+    return new Promise((resolve, reject) => {
+        
+        let temp = {
+            email:email,
+            password:password,
+        }
+        CustomAxios.post(apiUrls.login, temp).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
+export function createUser(params) {
+    
+    return new Promise((resolve, reject) => {
+        
+       
+        CustomAxios.post(apiUrls.createUser, params).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+export function deleteUser(params) {
+    
+    return new Promise((resolve, reject) => {
+        
+       
+       
+        CustomAxios.post(apiUrls.deleteUser, params
+        ).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
+export function updateUser(params) {
+    
+    return new Promise((resolve, reject) => {
+        
+       
+        CustomAxios.put(apiUrls.updateUser, params).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
+export function getUsers() {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.get(apiUrls.getUsers).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}

@@ -35,7 +35,7 @@ CustomAxios.interceptors.response.use(
 
 CustomAxios.interceptors.request.use(
     config => {
-
+        //  config.headers['Content-Type'] = 'application/json';
         // const token = localStorage.getItem(lsKeys.accessToken)
         // const pfToken = localStorage.getItem(lsKeys.pfToken)
         // config.headers.Authorization = (token != null && token != '' &&  token != undefined && token )? 'Bearer ' + token : '';

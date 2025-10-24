@@ -18,3 +18,8 @@
     height: 80px;
     width: 200px;
 }
+
+.table-action-icons svg.nav-icon {
+    width: 15px;
+    margin: 0px 4px;
+}

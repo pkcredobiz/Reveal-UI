@@ -38,4 +38,4 @@ const Home = () => {
   )
 }
 
-export default Page500
+export default Home
