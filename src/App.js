@@ -7,7 +7,8 @@ import './scss/style.scss'
 
 // We use those styles to show code examples, you should remove them in your application.
 import './scss/examples.scss'
-import { useAppSelector } from './store/hooks'
+import { useAppDispatch, useAppSelector } from './store/hooks'
+import { setLoginStatus, setUser } from './store/authReducer'
 
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
@@ -19,6 +20,9 @@ const Page404 = React.lazy(() => import('./views/pages/page404/Page404'))
 const Page500 = React.lazy(() => import('./views/pages/page500/Page500'))
 
 const App = () => {
+
+  const dispatch = useAppDispatch();
+
   const { isColorModeSet, setColorMode } = useColorModes('coreui-free-react-admin-template-theme')
   const storedTheme = useSelector((state) => state.theme)
   const loginStatus = useAppSelector((state) => state.auth.loginStatus);
@@ -42,9 +46,11 @@ const App = () => {
     
     const isLoggedIn = localStorage.getItem('login');
     console.log('isLoggedIn', isLoggedIn)
-    if(!isLoggedIn)
+    if(isLoggedIn)
     {
-      
+      const user = localStorage.getItem('user');
+      dispatch(setLoginStatus(true));
+      dispatch(setUser(JSON.parse(user)))
     }
   }, [])
 

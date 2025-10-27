@@ -13,3 +13,8 @@ export const apiBaseUrl = 'http://127.0.0.1:8080/'
 // export const apiBaseUrl = 'https://reveal-backend-491729458717.asia-south1.run.app/'
 // export const apiBaseUrl = 'https://reveal-test-491729458717.asia-south1.run.app/'
 
+export const roles = {
+    'admin' : 'Administrator',
+    'editor' : 'Editor',
+    'viewer' : 'Viewer',
+}

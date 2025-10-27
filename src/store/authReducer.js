@@ -12,6 +12,7 @@ const initialState = {
     access: '',
     error: false,
     errorType: '',
+   
 };
 
 
@@ -98,6 +99,7 @@ export const { increment, decrement, incrementByAmount, setLoginType, setLoginSt
 // in the slice file. For example: `useSelector((state: RootState) => state.counter.value)`
 export const selectCount = (state) => state.auth.value;
 export const getLoginStatus = (state) => state.auth.loginStatus;
+export const getUserRole = (state) => state.auth.role;
 export const getLoginType = (state) => state.auth.loginType;
 export const getLoginUser = (state) => state.auth.user;
 export const getLoginAccess = (state) => state.auth.access;

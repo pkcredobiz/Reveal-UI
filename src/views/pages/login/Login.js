@@ -50,6 +50,7 @@ const Login = () => {
         dispatch(setLoginStatus(true));
         dispatch(setUser(response.data))
         localStorage.setItem('login', true);
+        localStorage.setItem('user', JSON.stringify(response.data));
         navigate('/')
         
         setLoading(false)

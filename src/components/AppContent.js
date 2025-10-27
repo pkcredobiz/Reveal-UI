@@ -4,6 +4,7 @@ import { CContainer, CSpinner } from '@coreui/react'
 
 // routes config
 import routes from '../routes'
+import { AuthMiddleware } from '../auth/AuthMiddleware'
 
 const AppContent = () => {
 
@@ -25,13 +26,29 @@ const AppContent = () => {
           {routes.map((route, idx) => {
             return (
               route.element && (
-                <Route
+
+                
+                <Route 
                   key={idx}
                   path={route.path}
                   exact={route.exact}
                   name={route.name}
-                  element={<route.element />}
+                  element={
+                    <AuthMiddleware 
+                      path={route.path} 
+                      roles={route.roles}>
+                      <route.element /> </AuthMiddleware>}  
                 />
+                  
+                // <Route
+                //   key={idx}
+                //   path={route.path}
+                //   exact={route.exact}
+                //   name={route.name}
+                //   element={<route.element />}
+                // />
+
+
               )
             )
           })}
