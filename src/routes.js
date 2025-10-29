@@ -4,6 +4,8 @@ import { roles } from './resources/project-constants'
 
 const UserIndex = React.lazy(() => import('./views/pages/user/UserIndex'))
 const UserForm = React.lazy(() => import('./views/pages/user/UserForm'))
+const AuditIndex = React.lazy(() => import('./views/pages/audit/AuditIndex'))
+const PendingApprovels = React.lazy(() => import('./views/pages/approvalRequests/PendingApprovels'))
 
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
@@ -61,6 +63,8 @@ const routes = [
   { path: '/dashboard', name: 'Dashboard', roles:[roles.admin, roles.editor, roles.viewer] , element: Dashboard },
   { path: '/userIndex', name: 'UserIndex',roles:[roles.admin, roles.editor, roles.viewer], element: UserIndex },
   { path: '/userForm', name: 'userForm', roles:[ roles.admin, roles.editor], element: UserForm },
+  { path: '/auditIndex', name: 'Audit Index', roles:[ roles.admin], element: AuditIndex },
+  { path: '/pendingApprovels', name: 'Pending Approvels', roles:[ roles.admin], element: PendingApprovels },
 
 
 

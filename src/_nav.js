@@ -10,9 +10,10 @@ import {
   cilExternalLink,
   cilNotes,
   cilPencil,
-  cilPuzzle,
+  cilBarChart,
   cilSpeedometer,
   cilUser,
+  cilCheckCircle,
 } from '@coreui/icons'
 import { CNavGroup, CNavItem, CNavTitle } from '@coreui/react'
 
@@ -32,6 +33,20 @@ const _nav = [
     name: 'Users',
     to: '/userIndex',
     icon: <CIcon icon={cilUser} customClassName="nav-icon" />,
+    
+  },
+  {
+    component: CNavItem,
+    name: 'Audit Logs',
+    to: '/auditIndex',
+    icon: <CIcon icon={cilBarChart} customClassName="nav-icon" />,
+    
+  },
+  {
+    component: CNavItem,
+    name: 'Approvals',
+    to: '/pendingApprovels',
+    icon: <CIcon icon={cilCheckCircle} customClassName="nav-icon" />,
     
   },
 

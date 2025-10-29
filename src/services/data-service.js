@@ -2,11 +2,11 @@ import CustomAxios from "../utility/customAxios"
 import { apiUrls } from "../resources/api-constants";
 
 
-export function getProcessTables() {
+export function getProcessTables(params) {
     
     return new Promise((resolve, reject) => {
         console.log('apiUrls.processTables', apiUrls.processTables)
-        CustomAxios.get(apiUrls.processTables).then((response) => {
+        CustomAxios.get(apiUrls.processTables, { params: params }).then((response) => {
             
             resolve(response)
              //setPost(response.data);
@@ -570,11 +570,11 @@ export function getProcessTablesSelected(dbName) {
 }
 
 
-export function getDatabaseList() {
+export function getDatabaseList(email) {
     
     return new Promise((resolve, reject) => {
         console.log('apiUrls.processTables', apiUrls.processTables)
-        CustomAxios.get(apiUrls.getDbList).then((response) => {
+        CustomAxios.get(apiUrls.getDbList, { params: {admin_email: email }}).then((response) => {
             
             resolve(response)
              //setPost(response.data);
@@ -639,6 +639,8 @@ export function createUser(params) {
 
     });
 }
+
+
 export function deleteUser(params) {
     
     return new Promise((resolve, reject) => {
@@ -684,6 +686,112 @@ export function getUsers() {
     return new Promise((resolve, reject) => {
         
         CustomAxios.get(apiUrls.getUsers).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
+
+export function updateSensitivity (params) {
+    
+    return new Promise((resolve, reject) => {
+        
+       
+       
+        CustomAxios.post(apiUrls.updateSensitivity, params
+        ).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
+
+
+export function getAudit(email) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.get(apiUrls.getAudit, { params: {admin_email: email } }).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
+export function getPendingApprovels(email) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.get(apiUrls.pendingApprovels, { params: {email: email } }).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
+
+
+
+export function updateMarkNonPii (params) {
+    
+    return new Promise((resolve, reject) => {
+        
+       
+       
+        CustomAxios.post(apiUrls.markNonPii, params
+        ).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
+
+export function approvearkNonPiiRequest (params) {
+    
+    return new Promise((resolve, reject) => {
+        
+       
+       
+        CustomAxios.post(apiUrls.approvearkNonPiiRequest, params
+        ).then((response) => {
             
             resolve(response)
              //setPost(response.data);

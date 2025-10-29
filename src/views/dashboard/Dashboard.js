@@ -1,11 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react'
 import classNames from 'classnames'
-import { getProcessTables, getDatabaseList, getProcessTablesSelected } from '../../services/data-service';
+import { getProcessTables, getDatabaseList, getProcessTablesSelected, updateMarkNonPii } from '../../services/data-service';
 import { mapData } from '../../utility/mapper/processTablesMapper';
 import { GraphPie } from '../../components/common/GraphPie';
 import ExportExcel from '../../components/common/ExcelExport'
 import generatePDF from 'react-to-pdf';
 import { RingLoader } from "react-spinners";
+
+
+import {
+  
+  cilPen,
+  
+} from '@coreui/icons'
+
 
 import {
   CAvatar,
@@ -27,7 +35,11 @@ import {
   CAccordionItem,
   CAccordionHeader,
   CAccordionBody,
+  
 } from '@coreui/react'
+import CIcon from '@coreui/icons-react'
+import { useAppSelector } from '../../store/hooks';
+import { getLoginUser } from '../../store/authReducer';
 
 const exportExcelName = 'sheet - ' + Date.now();
 
@@ -35,6 +47,9 @@ const exportExcelName = 'sheet - ' + Date.now();
 const Dashboard = () => {
 
   const targetRef = useRef();
+
+  const loggedUser = useAppSelector(getLoginUser)
+  console.log('loggedUser', loggedUser)
 
   const { exportToExcel, } = ExportExcel({})
 
@@ -92,7 +107,7 @@ const Dashboard = () => {
   }
 
   const fetchDbList = () => {
-    getDatabaseList().then((response) => {
+    getDatabaseList(loggedUser.email).then((response) => {
       console.log('response', response)
       console.log('response.data.result', response.data.result)
       setDbList(response.data.result)
@@ -117,6 +132,40 @@ const Dashboard = () => {
     // getSummary({})
   }
 
+  const markNonPii = (item, db, table) => {
+    
+    console.log('item', item)
+    console.log('db', db)
+    console.log('table', table)
+    // return false;
+
+    let tempMark = {  
+          email:loggedUser.email,
+          admin_email: loggedUser?.email,
+          db_type:'postgresql',
+          table_name:item.table_name,
+          column_name:item.column_name,  
+          db_name:item.db_name,  
+         
+      }
+
+
+      updateMarkNonPii(tempMark).then((response) => {
+        setLoading(false)
+        let dataMapped = mapData(response)
+        console.log('dataMapped', dataMapped)
+        alert('success')
+        // setTables(dataMapped)
+        // setDatabasesResult(dataMapped)
+        // setLoading(false)
+      }).catch((error) => {
+            setLoading(false)
+            alert('Error :  ' + error.response?.data?.message)
+            // setErrorMessage('Wrong email or password')
+      })
+
+  }
+
   const onSelectDb = (db) => {
     if (!db)
       return false;
@@ -130,7 +179,16 @@ const Dashboard = () => {
 
     if (db == 'all') {
 
-      getProcessTables().then((response) => {
+      let temp = {
+          id: loggedUser.id,
+          email:loggedUser.email,
+          admin_email: loggedUser?.email,
+          doTagging:false,
+          doEncryption:false,
+         
+      }
+
+      getProcessTables(temp).then((response) => {
         setLoading(false)
         let dataMapped = mapData(response)
         console.log('dataMapped', dataMapped)
@@ -276,6 +334,7 @@ const Dashboard = () => {
                             <CTableHeaderCell className="bg-body-tertiary text-center">
                               Count
                             </CTableHeaderCell>
+                           
 
                           </CTableRow>
                         </CTableHead>
@@ -292,6 +351,7 @@ const Dashboard = () => {
                                   {itemSummary.count}
                                 </div>
                               </CTableDataCell>
+                              
 
 
 
@@ -349,6 +409,9 @@ const Dashboard = () => {
                           <CTableHeaderCell className="bg-body-tertiary text-center">
                             Data type
                           </CTableHeaderCell>
+                           <CTableHeaderCell className="bg-body-tertiary text-center">
+                              Mark Non PII
+                            </CTableHeaderCell>
 
                         </CTableRow>
                       </CTableHead>
@@ -376,6 +439,10 @@ const Dashboard = () => {
                             </CTableDataCell>
                             <CTableDataCell className="text-center">
                               {item.data_type}
+                            </CTableDataCell>
+                            <CTableDataCell className="text-center table-action-icons">
+                                <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => markNonPii(item, dbName, db[key])} />
+                                
                             </CTableDataCell>
 
                           </CTableRow>

@@ -9,5 +9,11 @@ export const apiUrls = {
     createUser : apiBaseUrl + `auth/add-user`,
     updateUser : apiBaseUrl + `auth/update-user`,
     deleteUser : apiBaseUrl + `auth/delete-user`,
+    updateSensitivity : apiBaseUrl + `auth/updateSensitivity`,
+    getAudit : apiBaseUrl + `auth/audit-logs`,
+    markNonPii : apiBaseUrl + `markNonPII`,
+    pendingApprovels : apiBaseUrl + `pendingApprovals`,
+    pendingMarkRequests : apiBaseUrl + `markNonPII`,
+    approvearkNonPiiRequest : apiBaseUrl + `approveNonPII`,
     
 }

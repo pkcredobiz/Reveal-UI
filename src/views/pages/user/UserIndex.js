@@ -37,6 +37,8 @@ import CustomDatatable from '../../../components/datatable/CustomDatatable'
 import { deleteUser, getUsers } from '../../../services/data-service'
 import { useAppSelector } from '../../../store/hooks'
 import { getLoginUser } from '../../../store/authReducer'
+import { canEdit } from '../../../auth/AccessProvider'
+import { RingLoader } from 'react-spinners'
 
 const UserIndex = () => {
 
@@ -117,10 +119,13 @@ const UserIndex = () => {
             <CCard className="mb-4">
                               <CCardHeader>{'Users'}</CCardHeader>
                               <CCardBody>
-            
-                                <button type="button" className="btn btn-primary mb-4" onClick={() => navigate('/userForm')}>
-                                  Add User
-                                </button>
+
+                                {canEdit() && (
+                                  <button type="button" className="btn btn-primary mb-4" onClick={() => navigate('/userForm')}>
+                                    Add User
+                                  </button>
+                                )}
+                               
                                 <br />
             
                                 <CTable align="middle" className="mb-0 border" hover responsive>
@@ -175,6 +180,18 @@ const UserIndex = () => {
                               </CCardBody>
                             </CCard>
         </CCol>
+
+         <div className='loading-container'>
+          <RingLoader
+            color={'#26667F'}
+            loading={loading}
+            // cssOverride={override}
+            size={150}
+            aria-label="Loading Spinner"
+            data-testid="loader"
+          />
+        </div>
+
     
     </CRow>
       
