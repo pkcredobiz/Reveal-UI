@@ -8,11 +8,16 @@ import 'simplebar-react/dist/simplebar.min.css'
 
 
 import { CBadge, CNavLink, CSidebarNav } from '@coreui/react'
+import { useAppSelector } from '../store/hooks'
+import { getLoginUser } from '../store/authReducer'
 
 
 
 
 export const AppSidebarNav = ({ items }) => {
+
+  const loggedUser = useAppSelector(getLoginUser)
+
   const navLink = (name, icon, badge, indent = false) => {
     return (
       <>
@@ -36,6 +41,10 @@ export const AppSidebarNav = ({ items }) => {
   const navItem = (item, index, indent = false) => {
     const { component, name, badge, icon, ...rest } = item
     const Component = component
+
+    if( item.roles && !item.roles.includes(loggedUser.role)){
+      return false
+    }
     return (
       <Component as="div" key={index}>
         {rest.to || rest.href ? (

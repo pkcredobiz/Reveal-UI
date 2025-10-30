@@ -16,6 +16,7 @@ import {
   cilCheckCircle,
 } from '@coreui/icons'
 import { CNavGroup, CNavItem, CNavTitle } from '@coreui/react'
+import { roles } from './resources/project-constants'
 
 const _nav = [
   {
@@ -23,6 +24,7 @@ const _nav = [
     name: 'Dashboard',
     to: '/dashboard',
     icon: <CIcon icon={cilSpeedometer} customClassName="nav-icon" />,
+    
     // badge: {
     //   color: 'info',
     //   text: 'NEW',
@@ -40,6 +42,7 @@ const _nav = [
     name: 'Audit Logs',
     to: '/auditIndex',
     icon: <CIcon icon={cilBarChart} customClassName="nav-icon" />,
+    roles: [roles.admin]
     
   },
   {
