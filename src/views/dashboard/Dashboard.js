@@ -114,6 +114,10 @@ const Dashboard = () => {
       setLoading(false)
 
       // setLoading(false)
+    }).catch((error) => {
+            setLoading(false)
+        alert('Error :  ' + error.response?.data?.message)
+        // setErrorMessage('Wrong email or password')
     })
   }
 

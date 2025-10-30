@@ -68,13 +68,14 @@ const PendingApprovels = () => {
 
     }, [])
 
-    const approveRequest = (item) => {
+    const approveRequest = (item, action) => {
         console.log('item', item)
         let temp = {
             request_id: item.id,
             email:loggedUser.email,
-            action: 'approve',
+            action: action,
             remarks: 'Verified by data governance team.',
+            db_name: item.db_name,
             
         }
         setLoading(true)
@@ -174,14 +175,14 @@ const PendingApprovels = () => {
                                         </CTableDataCell>
                                         <CTableDataCell className="text-center table-action-icons">
                                             <div>
-                                                <button type="button" className="btn btn-success mb-2 mr-2" onClick={() => approveRequest(item)}>
+                                                <button type="button" className="btn btn-success mb-2 mr-2" onClick={() => approveRequest(item, 'approve')}>
                                                  Approve
                                                 </button>
                                             </div>
                                             <div>
 
                                             
-                                                <button type="button" className="btn btn-danger">
+                                                <button type="button" className="btn btn-danger" onClick={() => approveRequest(item, 'reject')}>
                                                     Reject
                                                 </button>
                                             </div>

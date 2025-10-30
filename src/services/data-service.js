@@ -574,7 +574,7 @@ export function getDatabaseList(email) {
     
     return new Promise((resolve, reject) => {
         console.log('apiUrls.processTables', apiUrls.processTables)
-        CustomAxios.get(apiUrls.getDbList, { params: {admin_email: email }}).then((response) => {
+        CustomAxios.get(apiUrls.getDbList, { params: {email: email }}).then((response) => {
             
             resolve(response)
              //setPost(response.data);
