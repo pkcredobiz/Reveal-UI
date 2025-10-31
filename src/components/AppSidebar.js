@@ -18,6 +18,8 @@ import { sygnet } from 'src/assets/brand/sygnet'
 import styled from 'styled-components';
 // sidebar nav config
 import navigation from '../_nav'
+import { useAppDispatch, useAppSelector } from '../store/hooks'
+import { getSidebarShow, setSiderbarShow } from '../store/appReducer'
 
 const LogoText = styled.div`
      font-family: 'Montserrat', sans-serif; /* Example font */
@@ -29,10 +31,10 @@ const LogoText = styled.div`
 `
 
 const AppSidebar = () => {
-  const dispatch = useDispatch()
+  const dispatch = useAppDispatch()
   const unfoldable = useSelector((state) => state.sidebarUnfoldable)
-  const sidebarShow = useSelector((state) => state.sidebarShow)
-
+  const sidebarShow = useAppSelector(getSidebarShow)
+  console.log('sidebarShow', sidebarShow)
   return (
     <CSidebar
       className="border-end"
@@ -41,7 +43,7 @@ const AppSidebar = () => {
       unfoldable={unfoldable}
       visible={sidebarShow}
       onVisibleChange={(visible) => {
-        dispatch({ type: 'set', sidebarShow: visible })
+        dispatch(() => setSiderbarShow())
       }}
     >
       <CSidebarHeader className="border-bottom">
@@ -51,13 +53,13 @@ const AppSidebar = () => {
         <CCloseButton
           className="d-lg-none"
           dark
-          onClick={() => dispatch({ type: 'set', sidebarShow: false })}
+          onClick={() => dispatch(setSiderbarShow())}
         />
       </CSidebarHeader>
       <AppSidebarNav items={navigation} />
       <CSidebarFooter className="border-top d-none d-lg-flex">
         <CSidebarToggler
-          onClick={() => dispatch({ type: 'set', sidebarUnfoldable: !unfoldable })}
+          onClick={() => dispatch(setSiderbarShow())}
         />
       </CSidebarFooter>
     </CSidebar>
