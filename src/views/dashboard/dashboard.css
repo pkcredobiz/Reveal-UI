@@ -35,18 +35,43 @@
 }
 
 
-.card-js-1 {
+.card-js-active.card-js-1 {
   background-color: #e74c3c;
+  /* border: 3px solid #e74c3c; */
 }
 
-.card-js-2 {
+.card-js-active.card-js-2 {
   background-color: #3498db;
 }
 
-.card-js-3 {
+.card-js-active.card-js-3 {
   background-color: #f39c12; 
 }
 
-.card-js-4 {
+.card-js-active.card-js-4 {
   background-color: #2ecc71; 
+}
+
+
+.card-js-1 {
+  background-color: #FF746C;
+ 
+}
+
+.card-js-2 {
+  background-color: #28CEE7;
+}
+.card-js-3 {
+  background-color: #fff44f; 
+}
+
+.card-js-4 {
+  background-color: #32cd32; 
+}
+
+.card-js-active {
+  /* Use a visible border to clearly indicate selection */
+  border: 3px solid #ffe700; /* Bright, contrasting color (yellow/gold) */
+  box-shadow: 0 0 15px rgba(255, 231, 0, 0.7); /* Glow effect */
+  transform: scale(1.05); /* Extra emphasis */
 }

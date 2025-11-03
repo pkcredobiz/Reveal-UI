@@ -591,10 +591,10 @@ const Dashboard = () => {
             {/* <div>{selectedSenitivityCol?.item?.column_name}</div> */}
             {/* <div>{selectedSenitivityCol?.db}</div> */}
             {/* <div>{selectedSenitivityCol?.table}</div> */}
-            <div className="optionItem option-high card-js card-js-1" onClick={() => onSelectSensitivity('high')}>High</div>
-            <div className="optionItem option-medium card-js card-js-2" onClick={() => onSelectSensitivity('medium')}>Medium </div>
-            <div className="optionItem option-low card-js card-js-3" onClick={() => onSelectSensitivity('low')}>Low</div>
-            <div className="optionItem option-none card-js card-js-4" onClick={() => onSelectSensitivity('none')}>Not Pii</div>
+            <div className={`optionItem option-high card-js card-js-1 ${selectedSenitivityCol?.sensitivityOption == 'high' ? 'card-js-active' : ''}`} onClick={() => onSelectSensitivity('high')}>High</div>
+            <div className={`optionItem option-medium card-js card-js-2 ${selectedSenitivityCol?.sensitivityOption == 'medium' ? 'card-js-active' : ''}`} onClick={() => onSelectSensitivity('medium')}>Medium </div>
+            <div className={`optionItem option-low card-js card-js-3 ${selectedSenitivityCol?.sensitivityOption == 'low' ? 'card-js-active' : ''}`} onClick={() => onSelectSensitivity('low')}>Low</div>
+            <div className={`optionItem option-none card-js card-js-4 ${selectedSenitivityCol?.sensitivityOption == 'none' ? 'card-js-active' : ''}`} onClick={() => onSelectSensitivity('none')}>Not Pii</div>
           </div>
         </CModalBody>
         <CModalFooter>
