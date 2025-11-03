@@ -76,6 +76,7 @@ const PendingApprovels = () => {
             action: action,
             remarks: 'Verified by data governance team.',
             db_name: item.db_name,
+            req_type: item.type
             
         }
         setLoading(true)

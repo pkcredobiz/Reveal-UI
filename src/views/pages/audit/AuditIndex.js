@@ -56,11 +56,12 @@ const AuditIndex = () => {
             console.log('response', response)
             console.log('response.data.logs', response.data?.logs)
             setUsers(response.data?.logs)
-            // setLoading(false)
+            setLoading(false)
 
         // setLoading(false)
         }).catch((err) =>{
           alert('Something bad happened')
+          setLoading(false)
         })
     }
 

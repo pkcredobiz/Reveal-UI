@@ -1,0 +1,52 @@
+.cards-js-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr); 
+  
+  gap: 15px; 
+  padding-top: 10px;
+}
+
+
+.card-js {
+
+  height: 100px; 
+  width: 100%; 
+ 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+
+  color: white; 
+  font-weight: bold;
+  font-size: 14px;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.card-js:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+
+.card-js-1 {
+  background-color: #e74c3c;
+}
+
+.card-js-2 {
+  background-color: #3498db;
+}
+
+.card-js-3 {
+  background-color: #f39c12; 
+}
+
+.card-js-4 {
+  background-color: #2ecc71; 
+}

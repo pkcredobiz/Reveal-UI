@@ -784,6 +784,28 @@ export function updateMarkNonPii (params) {
 }
 
 
+export function updatePiiSensitivity (params) {
+    
+    return new Promise((resolve, reject) => {
+        
+       
+       
+        CustomAxios.post(apiUrls.updatePiiSensitivity, params
+        ).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
+
 export function approvearkNonPiiRequest (params) {
     
     return new Promise((resolve, reject) => {

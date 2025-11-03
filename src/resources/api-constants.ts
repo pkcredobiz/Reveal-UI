@@ -12,6 +12,7 @@ export const apiUrls = {
     updateSensitivity : apiBaseUrl + `auth/updateSensitivity`,
     getAudit : apiBaseUrl + `auth/audit-logs`,
     markNonPii : apiBaseUrl + `markNonPII`,
+    updatePiiSensitivity : apiBaseUrl + `setSensitivity`,
     pendingApprovels : apiBaseUrl + `pendingApprovals`,
     pendingMarkRequests : apiBaseUrl + `markNonPII`,
     approvearkNonPiiRequest : apiBaseUrl + `approveNonPII`,

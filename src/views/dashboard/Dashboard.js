@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react'
 import classNames from 'classnames'
-import { getProcessTables, getDatabaseList, getProcessTablesSelected, updateMarkNonPii } from '../../services/data-service';
+import { getProcessTables, getDatabaseList, getProcessTablesSelected, updateMarkNonPii, updatePiiSensitivity } from '../../services/data-service';
 import { mapData } from '../../utility/mapper/processTablesMapper';
 import { GraphPie } from '../../components/common/GraphPie';
 import ExportExcel from '../../components/common/ExcelExport'
 import generatePDF from 'react-to-pdf';
 import { RingLoader } from "react-spinners";
-
+import './dashboard.css'; 
 
 import {
   
@@ -35,6 +35,11 @@ import {
   CAccordionItem,
   CAccordionHeader,
   CAccordionBody,
+  CModal,
+  CModalHeader,
+  CModalTitle,
+  CModalFooter,
+  CModalBody,
   
 } from '@coreui/react'
 import CIcon from '@coreui/icons-react'
@@ -60,7 +65,14 @@ const Dashboard = () => {
   const [databasesResult, setDatabasesResult] = useState({})
   const [showResult, setShowResult] = useState(false)
   const [dbSelected, setDbSelected] = useState('');
-
+  const [sensitivityActionPopup, setSensitivityActionPopup] = useState(false)
+  const [selectedSenitivityCol, setSelectedSenitivityCol] = useState({
+    item: null,
+    db: null,
+    table: null,
+  })
+  // const [sensitivityActionPopup, setSensitivityActionPopup] = useState(false)
+  console.log('selectedSenitivityCol', selectedSenitivityCol)
   const startExcel = () => {
 
     exportToExcel(tables, exportExcelName)
@@ -136,29 +148,66 @@ const Dashboard = () => {
     // getSummary({})
   }
 
-  const markNonPii = (item, db, table) => {
+  const markNonPii = () => {
     
-    console.log('item', item)
-    console.log('db', db)
-    console.log('table', table)
+    
+    
+    
     // return false;
 
     let tempMark = {  
           email:loggedUser.email,
           admin_email: loggedUser?.email,
           db_type:'postgresql',
-          table_name:item.table_name,
-          column_name:item.column_name,  
-          db_name:item.db_name,  
+          table_name:selectedSenitivityCol.table_name,
+          column_name:selectedSenitivityCol.column_name,  
+          db_name:selectedSenitivityCol.db_name,  
          
       }
 
-
+      setLoading(true)
       updateMarkNonPii(tempMark).then((response) => {
         setLoading(false)
         let dataMapped = mapData(response)
         console.log('dataMapped', dataMapped)
         alert('success')
+        setSensitivityActionPopup(false)
+        // setTables(dataMapped)
+        // setDatabasesResult(dataMapped)
+        // setLoading(false)
+      }).catch((error) => {
+            setLoading(false)
+            alert('Error :  ' + error.response?.data?.message)
+            // setErrorMessage('Wrong email or password')
+      })
+
+  }
+
+  const updateColumnSensitivity = () => {
+    
+    // console.log('item', item)
+    // console.log('db', db)
+    // console.log('table', table)
+    // return false;
+
+    let tempMark = {  
+          email:loggedUser.email,
+          admin_email: loggedUser?.email,
+          db_type:'postgresql',
+          table_name:selectedSenitivityCol.table_name,
+          column_name:selectedSenitivityCol.column_name,  
+          db_name:selectedSenitivityCol.db_name,  
+          sensitivity_level: selectedSenitivityCol.sensitivityOption
+      }
+
+      setLoading(true)
+
+      updatePiiSensitivity(tempMark).then((response) => {
+        setLoading(false)
+        let dataMapped = mapData(response)
+        console.log('dataMapped', dataMapped)
+        alert('success')
+        setSensitivityActionPopup(false)
         // setTables(dataMapped)
         // setDatabasesResult(dataMapped)
         // setLoading(false)
@@ -226,6 +275,35 @@ const Dashboard = () => {
     'danger'
   ]
 
+
+
+  const onSelectSensitivity = (selected) => {
+    
+    setSelectedSenitivityCol ({
+      ...selectedSenitivityCol,
+      sensitivityOption: selected
+    })
+
+    
+  }
+
+  const saveSelectSensitivity = () => {
+    if(!selectedSenitivityCol?.sensitivityOption)
+    {
+      alert('Please select sensitivity level')
+      return false;
+    }
+      
+      setSensitivityActionPopup(false)
+      if(selectedSenitivityCol?.sensitivityOption == 'none')
+      {
+        markNonPii()
+      }
+      else {
+        updateColumnSensitivity()
+      }
+
+  }
 
   const renderDatabases = () => {
 
@@ -306,6 +384,11 @@ const Dashboard = () => {
     console.log('summaryDb', summaryDb)
     console.log('dbPieData', dbPieData)
 
+    const openSenstivityActionPopup = (item) => {
+      setSensitivityActionPopup(true)
+      setSelectedSenitivityCol (item)
+
+    }
 
     return (
       <>
@@ -414,7 +497,7 @@ const Dashboard = () => {
                             Data type
                           </CTableHeaderCell>
                            <CTableHeaderCell className="bg-body-tertiary text-center">
-                              Mark Non PII
+                              Change Sensitivity
                             </CTableHeaderCell>
 
                         </CTableRow>
@@ -445,7 +528,8 @@ const Dashboard = () => {
                               {item.data_type}
                             </CTableDataCell>
                             <CTableDataCell className="text-center table-action-icons">
-                                <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => markNonPii(item, dbName, db[key])} />
+                                {/* <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => markNonPii(item)} /> */}
+                                <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => openSenstivityActionPopup(item)} />
                                 
                             </CTableDataCell>
 
@@ -492,6 +576,34 @@ const Dashboard = () => {
 
       {/* {renderAnalyzeResult()} */}
       {renderDatabasesResult()}
+
+      <CModal
+        backdrop="static"
+        visible={sensitivityActionPopup}
+        onClose={() => setSensitivityActionPopup(false)}
+        aria-labelledby="StaticBackdropExampleLabel"
+      >
+        <CModalHeader>
+          <CModalTitle id="StaticBackdropExampleLabel">Change senstiyvity</CModalTitle>
+        </CModalHeader>
+        <CModalBody>
+          <div className="optionGroup cards-js-grid">
+            {/* <div>{selectedSenitivityCol?.item?.column_name}</div> */}
+            {/* <div>{selectedSenitivityCol?.db}</div> */}
+            {/* <div>{selectedSenitivityCol?.table}</div> */}
+            <div className="optionItem option-high card-js card-js-1" onClick={() => onSelectSensitivity('high')}>High</div>
+            <div className="optionItem option-medium card-js card-js-2" onClick={() => onSelectSensitivity('medium')}>Medium </div>
+            <div className="optionItem option-low card-js card-js-3" onClick={() => onSelectSensitivity('low')}>Low</div>
+            <div className="optionItem option-none card-js card-js-4" onClick={() => onSelectSensitivity('none')}>Not Pii</div>
+          </div>
+        </CModalBody>
+        <CModalFooter>
+          <CButton color="secondary" onClick={() => setSensitivityActionPopup(false)}>
+            Close
+          </CButton>
+          <CButton color="primary" onClick={() => saveSelectSensitivity()}>Save changes</CButton>
+        </CModalFooter>
+      </CModal>
 
 
 
