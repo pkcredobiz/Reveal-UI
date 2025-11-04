@@ -45,6 +45,7 @@ import {
 import CIcon from '@coreui/icons-react'
 import { useAppSelector } from '../../store/hooks';
 import { getLoginUser } from '../../store/authReducer';
+import { accessList, hasAccess } from '../../auth/AccessProvider';
 
 const exportExcelName = 'sheet - ' + Date.now();
 
@@ -497,7 +498,7 @@ const Dashboard = () => {
                             Data type
                           </CTableHeaderCell>
                            <CTableHeaderCell className="bg-body-tertiary text-center">
-                              Change Sensitivity
+                             {hasAccess(loggedUser.role, accessList.canChangeSensitivity) && 'Change Sensitivity'} 
                             </CTableHeaderCell>
 
                         </CTableRow>
@@ -529,7 +530,9 @@ const Dashboard = () => {
                             </CTableDataCell>
                             <CTableDataCell className="text-center table-action-icons">
                                 {/* <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => markNonPii(item)} /> */}
-                                <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => openSenstivityActionPopup(item)} />
+                              {hasAccess(loggedUser.role, accessList.canChangeSensitivity) && (
+                                 <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => openSenstivityActionPopup(item)} />
+                              )} 
                                 
                             </CTableDataCell>
 

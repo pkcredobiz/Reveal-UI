@@ -22,6 +22,7 @@ import {
 import { createUser, updateUser } from '../../../services/data-service';
 import { useAppSelector } from '../../../store/hooks';
 import { getLoginUser } from '../../../store/authReducer';
+import { RingLoader } from 'react-spinners';
 
 const UserForm = () => {
 
@@ -37,17 +38,23 @@ const UserForm = () => {
   const [visibleSuccess, setVisibleSuccess] = useState(false)
   const [visibleError, setVisibleError] = useState(true)
   const [errorMessage, seterrorMessage] = useState(false)
+  const [passwordError, setPasswordError] = useState('');
 
   const [formData, setFormData] = useState({
     id: null,
     email: '',
     role: 'Administrator',
     password: '',
+    confirmPassword: ''
   });
 
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    if(name == 'confirmPassword')
+    {
+      setPasswordError('')
+    }
     setFormData((prevData) => ({
       ...prevData,
       [name]: value,
@@ -69,12 +76,26 @@ const UserForm = () => {
   }
 
   const addUser = () => {
-       let temp = {
-          email:formData.email,
-          password:formData.password,
-          admin_email: loggedUser?.email,
-          role: formData.role
-      }
+
+    const isValid = validatePasswordRegex(formData.password)
+    if( !isValid)
+    {
+      return false
+    }
+
+    if(formData.password !== formData.confirmPassword)
+    {
+      setPasswordError('Password and confirm password do not match.')
+      return false
+    }
+
+
+    let temp = {
+      email:formData.email,
+      password:formData.password,
+      admin_email: loggedUser?.email,
+      role: formData.role
+    }
     setLoading(true)
     createUser(temp).then((response) => {
       console.log('response', response)
@@ -103,14 +124,30 @@ const UserForm = () => {
 
 
   const modifyUser = () => {
-       let temp = {
-          id: user.id,
-          email:formData.email,
-          password:formData.password,
-          admin_email: loggedUser?.email,
-          new_role: formData.role,
-          role: user.role,
+
+    if(formData.password)
+    {
+      const isValid = validatePasswordRegex(formData.password)
+      if(isUpdating && !isValid)
+      {
+        return false
       }
+
+    }
+
+    let temp = {
+        id: user.id,
+        email:formData.email,
+        password:formData.password,
+        admin_email: loggedUser?.email,
+        new_role: formData.role,
+        role: user.role,
+        
+    }
+
+    if(formData.password)
+        temp.new_password= formData.password
+
     setLoading(true)
     updateUser(temp).then((response) => {
       console.log('response', response)
@@ -133,8 +170,45 @@ const UserForm = () => {
     })
   }
 
+  const validatePasswordRegex = (newPass) => {
+    const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    
+    const isValid =  strongPasswordRegex.test(newPass)
+    if (!isValid) {
+      setPasswordError(
+        'Password must be at least 8 characters long and include uppercase, lowercase, numbers, and special characters.'
+      );
+    } else {
+      setPasswordError('');
+    }
+    return isValid
+  }
+  const handlePassword = (e) => {
+   
+    const newPassword = e.target.value;
+    
+    
+    setFormData({
+      ...formData,
+      password: newPassword,
+    })
+    
+
+    validatePasswordRegex(newPassword)
+    
+
+  }
+
+
   const handleSubmit = (e) => {
-    e.preventDefault();
+     e.preventDefault();
+
+    
+    
+    
+    setPasswordError('');
+    
+   
 
     if(user)
     {
@@ -190,10 +264,30 @@ const UserForm = () => {
                       id="password"
                       name="password"
                       value={formData.password}
-                      onChange={handleChange}
+                      onChange={handlePassword}
                       required={!isUpdating()}
                     />
+                    <div className="invalid-password " >
+                      {passwordError}
+                    </div>
+
                   </div>
+                  {!isUpdating() && (
+                      <div className="form-group">
+                        <label htmlFor="confirmPassword">Confirm Password:</label>
+                        <input
+                          type="password"
+                          id="confirmPassword"
+                          name="confirmPassword"
+                          value={formData.confirmPassword}
+                          onChange={handleChange}
+                          required={!isUpdating()}
+                        />
+                        
+                      </div>
+                      
+                  )}
+                  
                   <div className="form-group">
                     <label htmlFor="role">Role:</label>
                     <select
@@ -216,6 +310,18 @@ const UserForm = () => {
           </CCardBody>
         </CCard>
       </CCol>
+
+      <div className='loading-container'>
+          <RingLoader
+            color={'#26667F'}
+            loading={loading}
+            // cssOverride={override}
+            size={150}
+            aria-label="Loading Spinner"
+            data-testid="loader"
+          />
+        </div>
+
 
      
 

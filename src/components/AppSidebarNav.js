@@ -10,6 +10,7 @@ import 'simplebar-react/dist/simplebar.min.css'
 import { CBadge, CNavLink, CSidebarNav } from '@coreui/react'
 import { useAppSelector } from '../store/hooks'
 import { getLoginUser } from '../store/authReducer'
+import { hasAccess } from '../auth/AccessProvider'
 
 
 
@@ -42,9 +43,11 @@ export const AppSidebarNav = ({ items }) => {
     const { component, name, badge, icon, ...rest } = item
     const Component = component
 
-    if( item.roles && !item.roles.includes(loggedUser.role)){
+    if(!hasAccess(loggedUser.role, item.permission))
       return false
-    }
+    // if( item.roles && !item.roles.includes(loggedUser.role)){
+    //   return false
+    // }
     return (
       <Component as="div" key={index}>
         {rest.to || rest.href ? (

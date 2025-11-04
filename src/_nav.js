@@ -17,6 +17,7 @@ import {
 } from '@coreui/icons'
 import { CNavGroup, CNavItem, CNavTitle } from '@coreui/react'
 import { roles } from './resources/project-constants'
+import { accessList } from './auth/AccessProvider'
 
 const _nav = [
   {
@@ -24,7 +25,7 @@ const _nav = [
     name: 'Dashboard',
     to: '/dashboard',
     icon: <CIcon icon={cilSpeedometer} customClassName="nav-icon" />,
-    
+    permission:accessList.canViewDashboard
     // badge: {
     //   color: 'info',
     //   text: 'NEW',
@@ -35,6 +36,7 @@ const _nav = [
     name: 'Users',
     to: '/userIndex',
     icon: <CIcon icon={cilUser} customClassName="nav-icon" />,
+    permission:accessList.canViewUsers
     
   },
   {
@@ -42,7 +44,9 @@ const _nav = [
     name: 'Audit Logs',
     to: '/auditIndex',
     icon: <CIcon icon={cilBarChart} customClassName="nav-icon" />,
-    roles: [roles.admin]
+    // roles: [roles.admin],
+    permission: accessList.canViewAuditLog
+   
     
   },
   {
@@ -50,6 +54,7 @@ const _nav = [
     name: 'Approvals',
     to: '/pendingApprovels',
     icon: <CIcon icon={cilCheckCircle} customClassName="nav-icon" />,
+    permission: accessList.canViewApprovels
     
   },
 

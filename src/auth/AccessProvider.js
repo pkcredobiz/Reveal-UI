@@ -1,8 +1,58 @@
 import { roles } from "../resources/project-constants"
 
 
+export const accessList = {
+    canViewDashboard : 'canViewDashboard',
+    canCreateUsers : 'canCreateUsers',
+    canViewUsers : 'canViewUsers',
+    canEditUsers : 'canEditUsers',
+    canDeleteUsers : 'canDeleteUsers',
+    canViewApprovels: 'canViewApprovels',
+    canViewAuditLog: 'canViewAuditLog',
+    canChangeSensitivity: 'canChangeSensitivity',
+}
+
+export const rolesAccess =  {
+    [roles.admin] : {
+        [accessList.canViewDashboard] : true,
+        [accessList.canCreateUsers] : true,
+        [accessList.canViewUsers] : true,
+        [accessList.canEditUsers] : true,
+        [accessList.canDeleteUsers] : true,
+        [accessList.canViewApprovels] : true,
+        [accessList.canViewAuditLog] : true,
+        [accessList.canChangeSensitivity] : true,
+
+    },
+     [roles.editor] : {
+        [accessList.canViewDashboard] : true,
+        [accessList.canChangeSensitivity] : true,
+        // [accessList.canViewUsers] : true,
+        // [accessList.canEditUsers] : true,
+    },
+    [roles.viewer] : {
+        [accessList.canViewDashboard] : true,
+        // [accessList.canViewUsers] : true,
+    }
+}
+
+
+export const hasAccess = (role, action) => {
+    // console.log('rolesAccess[role][action]', rolesAccess[role][action])
+    if( rolesAccess[role] && rolesAccess[role][action])
+    {
+        return true
+    }
+    else
+    {
+        return false
+    }
+}
+
+
+
 export const canEdit = (role) => {
-    if(role == roles.admin || role == roles.viewer)
+    if(role == roles.admin || role == roles.editor)
         return true 
 
     return false

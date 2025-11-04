@@ -37,7 +37,7 @@ import CustomDatatable from '../../../components/datatable/CustomDatatable'
 import { deleteUser, getUsers } from '../../../services/data-service'
 import { useAppSelector } from '../../../store/hooks'
 import { getLoginUser } from '../../../store/authReducer'
-import { canEdit } from '../../../auth/AccessProvider'
+import { accessList, canEdit, hasAccess } from '../../../auth/AccessProvider'
 import { RingLoader } from 'react-spinners'
 
 const UserIndex = () => {
@@ -119,8 +119,8 @@ const UserIndex = () => {
             <CCard className="mb-4">
                               <CCardHeader>{'Users'}</CCardHeader>
                               <CCardBody>
-
-                                {canEdit() && (
+                                
+                                {hasAccess(loggedUser.role, accessList.canCreateUsers) && (
                                   <button type="button" className="btn btn-primary mb-4" onClick={() => navigate('/userForm')}>
                                     Add User
                                   </button>
@@ -165,8 +165,8 @@ const UserIndex = () => {
                                           
                                         </CTableDataCell>
                                         <CTableDataCell className="text-center table-action-icons">
-                                           <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => editUser(item)} />
-                                           <CIcon icon={cilXCircle} customClassName="nav-icon" onClick={() => deleteSelectedUser(item)}/>
+                                          {hasAccess(loggedUser.role, accessList.canEditUsers) && <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => editUser(item)} /> }
+                                          {hasAccess(loggedUser.role, accessList.canDeleteUsers) && <CIcon icon={cilXCircle} customClassName="nav-icon" onClick={() => deleteSelectedUser(item)}/>}
                                           
                                         </CTableDataCell>
                                       

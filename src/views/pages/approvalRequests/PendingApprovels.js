@@ -102,7 +102,7 @@ const PendingApprovels = () => {
     <CRow>
         <CCol lg className='text-left mb-4'>
             <CCard className="mb-4">
-                              <CCardHeader>{'Audit Logs'}</CCardHeader>
+                              <CCardHeader>{'Approvels'}</CCardHeader>
                               <CCardBody>
 
                                
