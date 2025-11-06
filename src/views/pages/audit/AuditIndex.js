@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react'
 import {useNavigate} from 'react-router-dom'
-
+import './audit.css'
 import {
   CButton,
   CCol,
@@ -40,6 +40,11 @@ import { getLoginUser } from '../../../store/authReducer'
 import { canEdit } from '../../../auth/AccessProvider'
 import { RingLoader } from 'react-spinners'
 
+
+const actionTypes = {
+  UNAUTHORIZED_ATTEMPT: 'red'
+}
+
 const AuditIndex = () => {
 
     const navigate = useNavigate()
@@ -70,6 +75,85 @@ const AuditIndex = () => {
         fetchList()
 
     }, [])
+
+    const renderAction = (action) => {
+
+      switch(action){
+        case 'UNAUTHORIZED_ATTEMPT':
+          return <span className="action-unauth">{action}</span>
+        case 'UNMARK_NON_PII': 
+          return <span className="action-change">{action}</span>
+        case 'APPROVAL_DECISION': 
+          return <span className="action-change">{action}</span>
+        default: 
+          return action
+      }
+
+     
+    }
+
+
+  const columns = [
+    {
+      name: 'Id',
+      selector: row => row.id,
+      sortable: true,
+    },
+    {
+      name: 'Action',
+      selector: row => row.action,
+      sortable: true,
+      cell: (row) => (
+        renderAction(row.action)
+      ),
+    },
+    {
+      name: 'User',
+      selector: row => row.user_email,
+      sortable: true,
+    },
+    {
+      name: 'Details',
+      selector: row => row.details,
+      sortable: true,
+    },
+    {
+      name: 'Role',
+      selector: row => row.role,
+      sortable: true,
+    },
+    {
+      name: 'Timestamp',
+      selector: row => row.timestamp,
+      sortable: true,
+    },
+    // {
+    //   name: 'Actions',
+    //   // The 'cell' property is a render function that receives the entire row object
+    //   cell: (row) => (
+    //     <>
+    //       {/* Pass the row data to your handler function */}
+    //       <button 
+    //         onClick={() => handleEdit(row)} 
+    //         style={{ marginRight: '8px', cursor: 'pointer' }}
+    //       >
+    //         Edit
+    //       </button>
+    //       <button 
+    //         onClick={() => handleDelete(row)}
+    //         style={{ cursor: 'pointer' }}
+    //       >
+    //         Delete
+    //       </button>
+    //     </>
+    //   ),
+    //   // Setting 'ignoreRowClick' is important so the button click doesn't also trigger a row click event
+    //   ignoreRowClick: true, 
+    //   allowOverflow: true, // Allows the cell content to overflow (useful for buttons)
+    //   button: true, // Optional: for styling purposes in some libraries
+    // },
+  ];
+
   
    
 
@@ -80,65 +164,11 @@ const AuditIndex = () => {
                               <CCardHeader>{'Audit Logs'}</CCardHeader>
                               <CCardBody>
 
+
+                                <CustomDatatable data={users} columns={columns}/>
+
                                
             
-                                <CTable align="middle" className="mb-0 border" hover responsive>
-                                  <CTableHead className="text-nowrap">
-                                    <CTableRow>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        Id
-                                      </CTableHeaderCell>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        Action
-                                      </CTableHeaderCell>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        Details
-                                      </CTableHeaderCell>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        Role
-                                      </CTableHeaderCell>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        Timestamp
-                                      </CTableHeaderCell>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        
-                                      </CTableHeaderCell>
-                                      
-            
-                                    </CTableRow>
-                                  </CTableHead>
-                                  <CTableBody>
-                                    {/* {test(db[key])} */}
-                                    {users.map((item, index) => (
-                                      <CTableRow v-for="item in tableItems" key={index}>
-                                        {/* {test(item)} */}
-                                        <CTableDataCell className="text-center">
-                                          {item.id}
-                                        </CTableDataCell>
-                                        <CTableDataCell className="text-center">
-                                          <div className="small text-body-secondary text-nowrap">
-                                            {item.action}
-                                          </div>
-                                        </CTableDataCell>
-                                        <CTableDataCell className="text-center">
-                                          <div className="small text-body-secondary text-nowrap">
-                                            {item.details}
-                                          </div>
-                                        </CTableDataCell>
-                                        <CTableDataCell className="text-center">
-                                          <div className="small text-body-secondary text-nowrap">
-                                            {item.role}
-                                          </div>
-                                        </CTableDataCell>
-                                        <CTableDataCell className="text-center">
-                                           {item.timestamp}
-                                          
-                                        </CTableDataCell>
-                                        
-                                      </CTableRow>
-                                    ))}
-                                  </CTableBody>
-                                </CTable>
             
             
             

@@ -96,104 +96,102 @@ const PendingApprovels = () => {
         })
     }
   
+
+    
+        
+      const columns = [
+        {
+          name: 'Id',
+          selector: row => row.id,
+          sortable: true,
+        },
+        {
+          name: 'Column Name',
+          selector: row => row.column_name,
+          sortable: true,
+          
+        },
+        {
+          name: 'Db Type',
+          selector: row => row.db_type,
+          sortable: true,
+          
+        },
+        {
+          name: 'Table Name',
+          selector: row => row.table_name,
+          sortable: true,
+          
+        },
+        {
+          name: 'Requested On',
+          selector: row => row.requested_on,
+          sortable: true,
+          
+        },
+        {
+          name: 'Requester Email',
+          selector: row => row.requester_email,
+          sortable: true,
+          
+        },
+       
+        {
+          name: 'Status',
+          selector: row => row.status,
+          sortable: true,
+          
+        },
+       
+        {
+          name: 'Db Type',
+          selector: row => row,
+          sortable: true,
+          cell: (row) => (
+            getUserRole(row)
+          ),
+        },
+        
+        {
+          name: '',
+          // The 'cell' property is a render function that receives the entire row object
+          cell: (row) => (
+            
+            <div className='table-action-icons'>
+               <div>
+                    <button type="button" className="btn btn-success mb-2 mr-2" onClick={() => approveRequest(item, 'approve')}>
+                      Approve
+                    </button>
+                </div>
+                <div>
+
+                
+                    <button type="button" className="btn btn-danger" onClick={() => approveRequest(item, 'reject')}>
+                        Reject
+                    </button>
+                </div>
+            </div>
+          ),
+          // Setting 'ignoreRowClick' is important so the button click doesn't also trigger a row click event
+          ignoreRowClick: true, 
+          allowOverflow: true, // Allows the cell content to overflow (useful for buttons)
+          button: true, // Optional: for styling purposes in some libraries
+        },
+      ];
+    
+    
    
 
   return (
     <CRow>
         <CCol lg className='text-left mb-4'>
             <CCard className="mb-4">
-                              <CCardHeader>{'Approvels'}</CCardHeader>
+                              <CCardHeader>{'Approvals'}</CCardHeader>
                               <CCardBody>
 
-                               
+                                 <CustomDatatable data={approvels} columns={columns}/>
             
-                                <CTable align="middle" className="mb-0 border" hover responsive>
-                                  <CTableHead className="text-nowrap">
-                                    <CTableRow>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        Id
-                                      </CTableHeaderCell>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        Column Name
-                                      </CTableHeaderCell>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        Db Type
-                                      </CTableHeaderCell>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        Table Name
-                                      </CTableHeaderCell>
-                                     
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        Requested On
-                                      </CTableHeaderCell>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        Requester Email
-                                      </CTableHeaderCell>
-                                       <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        Status
-                                      </CTableHeaderCell>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        
-                                      </CTableHeaderCell>
-                                      
-            
-                                    </CTableRow>
-                                  </CTableHead>
-                                  <CTableBody>
-                                    {/* {test(db[key])} */}
-                                    {approvels.map((item, index) => (
-                                      <CTableRow v-for="item in tableItems" key={index}>
-                                        {/* {test(item)} */}
-                                        <CTableDataCell className="text-center">
-                                          {item.id}
-                                        </CTableDataCell>
-                                        <CTableDataCell className="text-center">
-                                          <div className="small text-body-secondary text-nowrap">
-                                            {item.column_name}
-                                          </div>
-                                        </CTableDataCell>
-                                        <CTableDataCell className="text-center">
-                                          <div className="small text-body-secondary text-nowrap">
-                                            {item.db_type}
-                                          </div>
-                                        </CTableDataCell>
-                                        <CTableDataCell className="text-center">
-                                          <div className="small text-body-secondary text-nowrap">
-                                            {item.table_name}
-                                          </div>
-                                        </CTableDataCell>
-                                        <CTableDataCell className="text-center">
-                                           {item.requested_on}
-                                          
-                                        </CTableDataCell>
-                                        <CTableDataCell className="text-center">
-                                           {item.requester_email}
-                                          
-                                        </CTableDataCell>
-                                        <CTableDataCell className="text-center">
-                                           {item.status}
-                                          
-                                        </CTableDataCell>
-                                        <CTableDataCell className="text-center table-action-icons">
-                                            <div>
-                                                <button type="button" className="btn btn-success mb-2 mr-2" onClick={() => approveRequest(item, 'approve')}>
-                                                 Approve
-                                                </button>
-                                            </div>
-                                            <div>
-
-                                            
-                                                <button type="button" className="btn btn-danger" onClick={() => approveRequest(item, 'reject')}>
-                                                    Reject
-                                                </button>
-                                            </div>
-                                            
-                                        </CTableDataCell>
-                                        
-                                      </CTableRow>
-                                    ))}
-                                  </CTableBody>
-                                </CTable>
+                                
             
             
             

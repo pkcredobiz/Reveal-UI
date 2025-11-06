@@ -31,9 +31,13 @@ import { AppHeaderDropdown } from './header/index'
 import AuthService from '../auth/AuthService'
 import { useAppDispatch, useAppSelector } from '../store/hooks'
 import { setSiderbarShow } from '../store/appReducer'
+import { getLoginUser } from '../store/authReducer'
 
 const AppHeader = () => {
   const navigate = useNavigate()
+
+  const loggedUser = useAppSelector(getLoginUser)
+
   const {logoutUser} = AuthService()
   const headerRef = useRef()
   const { colorMode, setColorMode } = useColorModes('coreui-free-react-admin-template-theme')
@@ -62,16 +66,19 @@ const AppHeader = () => {
         >
           <CIcon icon={cilMenu} size="lg" />
         </CHeaderToggler>
-        <CHeaderNav className="d-none d-md-flex">
+        {/* <CHeaderNav className="d-none d-md-flex">
           <CNavItem>
             <CNavLink to="/dashboard" as={NavLink}>
               Dashboard
             </CNavLink>
           </CNavItem>
         
-        </CHeaderNav>
+        </CHeaderNav> */}
        
         <CHeaderNav>
+          <li className="nav-item py-1">
+            <span className="main-text-color"><b>{loggedUser?.email}</b></span>
+          </li>
           <li className="nav-item py-1">
             <div className="vr h-100 mx-2 text-body text-opacity-75"></div>
           </li>

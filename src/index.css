@@ -7,6 +7,10 @@
   width: 200px !important;
 }
 
+.main-text-color {
+    color: #26667F;
+}
+
 .db-name-container {
     display: flex;
 }

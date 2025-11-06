@@ -1,0 +1,10 @@
+.action-unauth {
+    background-color: red;
+    color: #fff;
+    padding: 2px 4px;
+}
+.action-change {
+    background-color: #00008B;
+    color: #fff;
+    padding: 2px 4px;
+}

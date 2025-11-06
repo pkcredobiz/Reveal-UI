@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import classNames from 'classnames'
-import { getProcessTables, getDatabaseList, getProcessTablesSelected, updateMarkNonPii, updatePiiSensitivity } from '../../services/data-service';
+import { getProcessTables, getDatabaseList, getProcessTablesSelected, updateMarkNonPii, updatePiiSensitivity, getDatabaseLastScan } from '../../services/data-service';
 import { mapData } from '../../utility/mapper/processTablesMapper';
 import { GraphPie } from '../../components/common/GraphPie';
 import ExportExcel from '../../components/common/ExcelExport'
@@ -40,12 +40,14 @@ import {
   CModalTitle,
   CModalFooter,
   CModalBody,
+  CAlert ,
   
 } from '@coreui/react'
 import CIcon from '@coreui/icons-react'
 import { useAppSelector } from '../../store/hooks';
 import { getLoginUser } from '../../store/authReducer';
 import { accessList, hasAccess } from '../../auth/AccessProvider';
+import { formatTime } from '../../utility/commonFunctions';
 
 const exportExcelName = 'sheet - ' + Date.now();
 
@@ -67,6 +69,7 @@ const Dashboard = () => {
   const [showResult, setShowResult] = useState(false)
   const [dbSelected, setDbSelected] = useState('');
   const [sensitivityActionPopup, setSensitivityActionPopup] = useState(false)
+  const [lastScannedTime, setLastScannedTime] = useState('')
   const [selectedSenitivityCol, setSelectedSenitivityCol] = useState({
     item: null,
     db: null,
@@ -134,9 +137,25 @@ const Dashboard = () => {
     })
   }
 
+  const fetchDatabaseLastScan = () => {
+    getDatabaseLastScan(loggedUser.email).then((response) => {
+      console.log('response', response)
+      console.log('response.data.result', response.data.result)
+      setLastScannedTime(response.data.timestamp)
+      setLoading(false)
+
+      // setLoading(false)
+    }).catch((error) => {
+        setLoading(false)
+        alert('Error :  ' + error.response?.data?.message)
+        // setErrorMessage('Wrong email or password')
+    })
+  }
+
   useEffect(() => {
 
     fetchDbList()
+    fetchDatabaseLastScan()
 
   }, [])
 
@@ -309,29 +328,37 @@ const Dashboard = () => {
   const renderDatabases = () => {
 
     return (
-      <CRow>
+      <>
+        <CRow>
+          <CAlert color="success"><b>Last Scanned: </b> {formatTime(lastScannedTime)} </CAlert>
 
-        <CCol lg className='text-left mb-4'>
-          <div>
-            <h2>Databases</h2>
-          </div>
-          <div className="db-name-container">
-            <CFormSelect size="md" className="mb-3" aria-label="Large select example" onChange={(event) => setDbSelected(event.target.value)}>
-              <option>Select</option>
-              <option value={'all'}>All</option>
-              {dbList.map((db, index) => (
+          
+        </CRow>
+      
+        <CRow>
 
-                <option value={db}>{db}</option>
+          <CCol lg className='text-left mb-4'>
+            <div>
+              <h2>Databases</h2>
+            </div>
+            <div className="db-name-container">
+              <CFormSelect size="md" className="mb-3" aria-label="Large select example" onChange={(event) => setDbSelected(event.target.value)}>
+                <option>Select</option>
+                <option value={'all'}>All</option>
+                {dbList.map((db, index) => (
+
+                  <option value={db}>{db}</option>
 
 
-              ))}
-            </CFormSelect>
-          </div>
-          <div>
-            <button className="btn btn-primary" onClick={(event) => onSelectDb(dbSelected)}>Reveal</button>
-          </div>
-        </CCol>
-      </CRow>
+                ))}
+              </CFormSelect>
+            </div>
+            <div>
+              <button className="btn btn-primary" onClick={(event) => onSelectDb(dbSelected)}>Reveal</button>
+            </div>
+          </CCol>
+        </CRow>
+      </>
     )
 
 

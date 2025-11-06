@@ -599,6 +599,35 @@ export function getDatabaseList(email) {
 }
 
 
+export function getDatabaseLastScan(email) {
+    
+    return new Promise((resolve, reject) => {
+        console.log('apiUrls.processTables', apiUrls.processTables)
+        CustomAxios.get(apiUrls.getDatabaseLastScan, { params: {email: email }}).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( {
+            //     data: {
+            //         "project_id": "vibrant-castle-468113-t5",
+            //         "result": [
+            //             "testdb-cloud-one",
+            //             "testcloud-ssms-one",
+            //             "testcloud-ssms-one"
+            //         ],
+            //         "status": "success"
+            //     }
+            // })
+            reject(error)
+        });
+
+    });
+}
+
+
 export function postLogin(email, password) {
     
     return new Promise((resolve, reject) => {

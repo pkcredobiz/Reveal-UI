@@ -111,6 +111,48 @@ const UserIndex = () => {
             return <CBadge color="warning">Viewer</CBadge>
     }
 
+
+    
+  const columns = [
+    {
+      name: 'Id',
+      selector: row => row.id,
+      sortable: true,
+    },
+    {
+      name: 'Email',
+      selector: row => row.email,
+      sortable: true,
+      
+    },
+   
+    {
+      name: 'Role',
+      selector: row => row,
+      sortable: true,
+      cell: (row) => (
+        getUserRole(row)
+      ),
+    },
+    
+    {
+      name: 'Action',
+      // The 'cell' property is a render function that receives the entire row object
+      cell: (row) => (
+        
+        <div className='table-action-icons'>
+          {hasAccess(loggedUser.role, accessList.canEditUsers) && <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => editUser(row)} /> }
+          {hasAccess(loggedUser.role, accessList.canDeleteUsers) && <CIcon icon={cilXCircle} customClassName="nav-icon" onClick={() => deleteSelectedUser(row)}/>}
+        </div>
+      ),
+      // Setting 'ignoreRowClick' is important so the button click doesn't also trigger a row click event
+      ignoreRowClick: true, 
+      allowOverflow: true, // Allows the cell content to overflow (useful for buttons)
+      button: true, // Optional: for styling purposes in some libraries
+    },
+  ];
+
+
   
 
   return (
@@ -127,54 +169,10 @@ const UserIndex = () => {
                                 )}
                                
                                 <br />
-            
-                                <CTable align="middle" className="mb-0 border" hover responsive>
-                                  <CTableHead className="text-nowrap">
-                                    <CTableRow>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        Id
-                                      </CTableHeaderCell>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        Email
-                                      </CTableHeaderCell>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        Role
-                                      </CTableHeaderCell>
-                                      <CTableHeaderCell className="bg-body-tertiary text-center">
-                                        
-                                      </CTableHeaderCell>
-                                      
-            
-                                    </CTableRow>
-                                  </CTableHead>
-                                  <CTableBody>
-                                    {/* {test(db[key])} */}
-                                    {users.map((item, index) => (
-                                      <CTableRow v-for="item in tableItems" key={index}>
-                                        {/* {test(item)} */}
-                                        <CTableDataCell className="text-center">
-                                          {item.id}
-                                        </CTableDataCell>
-                                        <CTableDataCell className="text-center">
-                                          <div className="small text-body-secondary text-nowrap">
-                                            {item.email}
-                                          </div>
-                                        </CTableDataCell>
-                                        <CTableDataCell className="text-center">
-                                           {getUserRole(item)}
-                                          
-                                        </CTableDataCell>
-                                        <CTableDataCell className="text-center table-action-icons">
-                                          {hasAccess(loggedUser.role, accessList.canEditUsers) && <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => editUser(item)} /> }
-                                          {hasAccess(loggedUser.role, accessList.canDeleteUsers) && <CIcon icon={cilXCircle} customClassName="nav-icon" onClick={() => deleteSelectedUser(item)}/>}
-                                          
-                                        </CTableDataCell>
-                                      
-                                      </CTableRow>
-                                    ))}
-                                  </CTableBody>
-                                </CTable>
-            
+                                
+                                <CustomDatatable data={users} columns={columns}/>
+
+                               
             
             
                               </CCardBody>
