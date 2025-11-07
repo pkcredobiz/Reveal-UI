@@ -118,11 +118,13 @@ const UserIndex = () => {
       name: 'Id',
       selector: row => row.id,
       sortable: true,
+      maxWidth: '20px'
     },
     {
       name: 'Email',
       selector: row => row.email,
       sortable: true,
+      maxWidth: '300px'
       
     },
    
@@ -133,6 +135,7 @@ const UserIndex = () => {
       cell: (row) => (
         getUserRole(row)
       ),
+      maxWidth: '200px'
     },
     
     {
@@ -170,7 +173,7 @@ const UserIndex = () => {
                                
                                 <br />
                                 
-                                <CustomDatatable data={users} columns={columns}/>
+                                <CustomDatatable data={users} columns={columns} filterColumn={'email'} />
 
                                
             

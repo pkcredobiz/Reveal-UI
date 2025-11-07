@@ -98,6 +98,7 @@ const AuditIndex = () => {
       name: 'Id',
       selector: row => row.id,
       sortable: true,
+      maxWidth: '20px'
     },
     {
       name: 'Action',
@@ -165,7 +166,7 @@ const AuditIndex = () => {
                               <CCardBody>
 
 
-                                <CustomDatatable data={users} columns={columns}/>
+                                <CustomDatatable data={users} columns={columns} filterColumn={'action'}/>
 
                                
             

@@ -330,7 +330,7 @@ const Dashboard = () => {
     return (
       <>
         <CRow>
-          <CAlert color="success"><b>Last Scanned: </b> {formatTime(lastScannedTime)} </CAlert>
+          {lastScannedTime && <CAlert color="success"><b>Last Scanned: </b> {formatTime(lastScannedTime)} </CAlert> }
 
           
         </CRow>
