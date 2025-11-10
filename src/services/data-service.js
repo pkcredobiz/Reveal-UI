@@ -285,6 +285,35 @@ export function getProcessTables(params) {
     })
 }
 
+export function getScanResultByFile(params) {
+    
+    return new Promise((resolve, reject) => {
+        console.log('apiUrls.processTables', apiUrls.processTables)
+        
+        // let temp = {
+        //     email:email,
+        //     password:password,
+        // }
+         const formData = new FormData();
+        
+        formData.append('email', params.email);
+        formData.append('file', params.file); // For a file input
+        formData.append('predictor', 'SVC'); // For a file input
+
+        CustomAxios.post(apiUrls.getScanResultByFile, formData).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+
+        });
+    })
+}
+
 
 export function getProcessTablesSelected(dbName) {
     

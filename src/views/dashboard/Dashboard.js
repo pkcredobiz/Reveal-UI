@@ -1,17 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react'
 import classNames from 'classnames'
-import { getProcessTables, getDatabaseList, getProcessTablesSelected, updateMarkNonPii, updatePiiSensitivity, getDatabaseLastScan } from '../../services/data-service';
+import { getProcessTables, getDatabaseList, getProcessTablesSelected, updateMarkNonPii, updatePiiSensitivity, getDatabaseLastScan, getScanResultByFile } from '../../services/data-service';
 import { mapData } from '../../utility/mapper/processTablesMapper';
 import { GraphPie } from '../../components/common/GraphPie';
 import ExportExcel from '../../components/common/ExcelExport'
 import generatePDF from 'react-to-pdf';
 import { RingLoader } from "react-spinners";
-import './dashboard.css'; 
+import './dashboard.css';
 
 import {
-  
+
   cilPen,
-  
+
 } from '@coreui/icons'
 
 
@@ -40,8 +40,8 @@ import {
   CModalTitle,
   CModalFooter,
   CModalBody,
-  CAlert ,
-  
+  CAlert,
+
 } from '@coreui/react'
 import CIcon from '@coreui/icons-react'
 import { useAppSelector } from '../../store/hooks';
@@ -70,11 +70,14 @@ const Dashboard = () => {
   const [dbSelected, setDbSelected] = useState('');
   const [sensitivityActionPopup, setSensitivityActionPopup] = useState(false)
   const [lastScannedTime, setLastScannedTime] = useState('')
+  const [fileScanResult, setFileScanResult] = useState('')
   const [selectedSenitivityCol, setSelectedSenitivityCol] = useState({
     item: null,
     db: null,
     table: null,
   })
+  const [selectedFile, setSelectedFile] = useState(null);
+
   // const [sensitivityActionPopup, setSensitivityActionPopup] = useState(false)
   console.log('selectedSenitivityCol', selectedSenitivityCol)
   const startExcel = () => {
@@ -131,9 +134,9 @@ const Dashboard = () => {
 
       // setLoading(false)
     }).catch((error) => {
-            setLoading(false)
-        alert('Error :  ' + error.response?.data?.message)
-        // setErrorMessage('Wrong email or password')
+      setLoading(false)
+      alert('Error :  ' + error.response?.data?.message)
+      // setErrorMessage('Wrong email or password')
     })
   }
 
@@ -146,9 +149,9 @@ const Dashboard = () => {
 
       // setLoading(false)
     }).catch((error) => {
-        setLoading(false)
-        alert('Error :  ' + error.response?.data?.message)
-        // setErrorMessage('Wrong email or password')
+      setLoading(false)
+      alert('Error :  ' + error.response?.data?.message)
+      // setErrorMessage('Wrong email or password')
     })
   }
 
@@ -169,73 +172,109 @@ const Dashboard = () => {
   }
 
   const markNonPii = () => {
-    
-    
-    
-    
+
+
+
     // return false;
 
-    let tempMark = {  
-          email:loggedUser.email,
-          admin_email: loggedUser?.email,
-          db_type:'postgresql',
-          table_name:selectedSenitivityCol.table_name,
-          column_name:selectedSenitivityCol.column_name,  
-          db_name:selectedSenitivityCol.db_name,  
-         
-      }
+    let tempMark = {
+      email: loggedUser.email,
+      admin_email: loggedUser?.email,
+      db_type: 'postgresql',
+      table_name: selectedSenitivityCol.table_name,
+      column_name: selectedSenitivityCol.column_name,
+      db_name: selectedSenitivityCol.db_name,
 
-      setLoading(true)
-      updateMarkNonPii(tempMark).then((response) => {
-        setLoading(false)
-        let dataMapped = mapData(response)
-        console.log('dataMapped', dataMapped)
-        alert('success')
-        setSensitivityActionPopup(false)
-        // setTables(dataMapped)
-        // setDatabasesResult(dataMapped)
-        // setLoading(false)
-      }).catch((error) => {
-            setLoading(false)
-            alert('Error :  ' + error.response?.data?.message)
-            // setErrorMessage('Wrong email or password')
-      })
+    }
+
+    setLoading(true)
+    updateMarkNonPii(tempMark).then((response) => {
+      setLoading(false)
+      let dataMapped = mapData(response)
+      console.log('dataMapped', dataMapped)
+      alert('success')
+      setSensitivityActionPopup(false)
+      // setTables(dataMapped)
+      // setDatabasesResult(dataMapped)
+      // setLoading(false)
+    }).catch((error) => {
+      setLoading(false)
+      alert('Error :  ' + error.response?.data?.message)
+      // setErrorMessage('Wrong email or password')
+    })
 
   }
 
+  const handleFileChange = (event) => {
+    console.log()
+    if (event.target.files && event.target.files.length > 0) {
+      setSelectedFile(event.target.files[0]);
+    }
+  }
+
+
+
   const updateColumnSensitivity = () => {
-    
+
     // console.log('item', item)
     // console.log('db', db)
     // console.log('table', table)
     // return false;
 
-    let tempMark = {  
-          email:loggedUser.email,
-          admin_email: loggedUser?.email,
-          db_type:'postgresql',
-          table_name:selectedSenitivityCol.table_name,
-          column_name:selectedSenitivityCol.column_name,  
-          db_name:selectedSenitivityCol.db_name,  
-          sensitivity_level: selectedSenitivityCol.sensitivityOption
-      }
+    let tempMark = {
+      email: loggedUser.email,
+      admin_email: loggedUser?.email,
+      db_type: 'postgresql',
+      table_name: selectedSenitivityCol.table_name,
+      column_name: selectedSenitivityCol.column_name,
+      db_name: selectedSenitivityCol.db_name,
+      sensitivity_level: selectedSenitivityCol.sensitivityOption
+    }
 
-      setLoading(true)
+    setLoading(true)
 
-      updatePiiSensitivity(tempMark).then((response) => {
-        setLoading(false)
-        let dataMapped = mapData(response)
-        console.log('dataMapped', dataMapped)
-        alert('success')
-        setSensitivityActionPopup(false)
-        // setTables(dataMapped)
-        // setDatabasesResult(dataMapped)
-        // setLoading(false)
-      }).catch((error) => {
-            setLoading(false)
-            alert('Error :  ' + error.response?.data?.message)
-            // setErrorMessage('Wrong email or password')
-      })
+    updatePiiSensitivity(tempMark).then((response) => {
+      setLoading(false)
+      let dataMapped = mapData(response)
+      console.log('dataMapped', dataMapped)
+      alert('success')
+      setSensitivityActionPopup(false)
+      // setTables(dataMapped)
+      // setDatabasesResult(dataMapped)
+      // setLoading(false)
+    }).catch((error) => {
+      setLoading(false)
+      alert('Error :  ' + error.response?.data?.message)
+      // setErrorMessage('Wrong email or password')
+    })
+
+  }
+
+  const onSelectFile = () => {
+    console.log('selectedFile', selectedFile)
+
+    setShowResult(true)
+    setLoading(true)
+    resetTablesData()
+
+    let temp = {
+      email: loggedUser.email,
+      file: selectedFile
+
+    }
+
+    getScanResultByFile(temp).then((response) => {
+      setLoading(false)
+
+      // if()
+      setFileScanResult(response?.data?.data?.Default)
+      // setDatabasesResult(dataMapped)
+      // setLoading(false)
+    }).catch((error) => {
+      setLoading(false)
+      alert('Error :  ' + error.response?.data?.message)
+      // setErrorMessage('Wrong email or password')
+    })
 
   }
 
@@ -253,12 +292,12 @@ const Dashboard = () => {
     if (db == 'all') {
 
       let temp = {
-          id: loggedUser.id,
-          email:loggedUser.email,
-          admin_email: loggedUser?.email,
-          doTagging:false,
-          doEncryption:false,
-         
+        id: loggedUser.id,
+        email: loggedUser.email,
+        admin_email: loggedUser?.email,
+        doTagging: false,
+        doEncryption: false,
+
       }
 
       getProcessTables(temp).then((response) => {
@@ -269,6 +308,7 @@ const Dashboard = () => {
         setDatabasesResult(dataMapped)
         // setLoading(false)
       })
+
     }
     else {
 
@@ -282,7 +322,7 @@ const Dashboard = () => {
           setTables(dataMapped)
 
         }
-        
+
 
         // setLoading(false)
       })
@@ -298,30 +338,28 @@ const Dashboard = () => {
 
 
   const onSelectSensitivity = (selected) => {
-    
-    setSelectedSenitivityCol ({
+
+    setSelectedSenitivityCol({
       ...selectedSenitivityCol,
       sensitivityOption: selected
     })
 
-    
+
   }
 
   const saveSelectSensitivity = () => {
-    if(!selectedSenitivityCol?.sensitivityOption)
-    {
+    if (!selectedSenitivityCol?.sensitivityOption) {
       alert('Please select sensitivity level')
       return false;
     }
-      
-      setSensitivityActionPopup(false)
-      if(selectedSenitivityCol?.sensitivityOption == 'none')
-      {
-        markNonPii()
-      }
-      else {
-        updateColumnSensitivity()
-      }
+
+    setSensitivityActionPopup(false)
+    if (selectedSenitivityCol?.sensitivityOption == 'none') {
+      markNonPii()
+    }
+    else {
+      updateColumnSensitivity()
+    }
 
   }
 
@@ -330,32 +368,60 @@ const Dashboard = () => {
     return (
       <>
         <CRow>
-          {lastScannedTime && <CAlert color="success"><b>Last Scanned: </b> {formatTime(lastScannedTime)} </CAlert> }
+          {lastScannedTime && <CAlert color="success"><b>Last Scanned: </b> {formatTime(lastScannedTime)} </CAlert>}
 
-          
+
         </CRow>
-      
+
         <CRow>
 
-          <CCol lg className='text-left mb-4'>
-            <div>
-              <h2>Databases</h2>
-            </div>
-            <div className="db-name-container">
-              <CFormSelect size="md" className="mb-3" aria-label="Large select example" onChange={(event) => setDbSelected(event.target.value)}>
-                <option>Select</option>
-                <option value={'all'}>All</option>
-                {dbList.map((db, index) => (
+          <CCol md={6} className='text-left mb-4'>
+            <CCard className="mb-4">
+              {/* <CCardHeader>{'Users'}</CCardHeader> */}
+              <CCardBody>
+                <div>
+                  <h2>Select Database</h2>
+                </div>
+                <div className="db-name-container">
+                  <CFormSelect size="md" className="mb-3" aria-label="Large select example" onChange={(event) => setDbSelected(event.target.value)}>
+                    <option>Select</option>
+                    <option value={'all'}>All</option>
+                    {dbList.map((db, index) => (
 
-                  <option value={db}>{db}</option>
+                      <option value={db}>{db}</option>
 
 
-                ))}
-              </CFormSelect>
-            </div>
-            <div>
-              <button className="btn btn-primary" onClick={(event) => onSelectDb(dbSelected)}>Reveal</button>
-            </div>
+                    ))}
+                  </CFormSelect>
+                </div>
+                <div >
+                  <button className="btn btn-primary" onClick={(event) => onSelectDb(dbSelected)}>Reveal</button>
+                </div>
+              </CCardBody>
+            </CCard>
+
+
+
+
+          </CCol>
+          <CCol md={6} className='text-left mb-4'>
+            <CCard className="mb-4">
+              {/* <CCardHeader>{'Users'}</CCardHeader> */}
+              <CCardBody>
+                <div>
+                  <h2>Scan File</h2>
+                </div>
+
+                <div className='mb-3'>
+                  <input type="file" onChange={(e) => handleFileChange(e)} />
+                  {selectedFile && <p>Selected File: {selectedFile.name}</p>}
+                  {/* Upload button will go here */}
+                </div>
+                <div>
+                  <button className="btn btn-primary" onClick={(event) => onSelectFile()}>Reveal</button>
+                </div>
+              </CCardBody>
+            </CCard>
           </CCol>
         </CRow>
       </>
@@ -374,7 +440,7 @@ const Dashboard = () => {
 
     return (
       <>
-        {Object.keys(databasesResult).length > 0 && showResult &&  <h2>Result</h2>}
+        {Object.keys(databasesResult).length > 0 && showResult && <h2>Result</h2>}
         <CAccordion activeItemKey={1}>
           {Object.keys(databasesResult).map((db) => (
 
@@ -393,6 +459,181 @@ const Dashboard = () => {
 
       </>
     )
+  }
+
+
+  const renderFileScanResult = () => {
+    if (!fileScanResult || loading) {
+      return (
+        <>
+
+        </>
+      )
+    }
+
+    let { summaryDb, dbPieData } = getSummary(fileScanResult)
+
+
+
+    console.log('summaryDb', summaryDb)
+    console.log('dbPieData', dbPieData)
+
+
+
+    return (
+      <>
+
+        <CRow>
+          <CCol xs className='text-left  mb-4'>
+            {renderExcelButton()}
+          </CCol>
+          <CCol xs className='text-right mb-4'>
+            <button onClick={() => generatePDF(targetRef, { filename: 'page.pdf' })} className={'btn btn-primary'}>Download PDF</button>
+          </CCol>
+        </CRow>
+        <div ref={targetRef}>
+          <CRow>
+            <CCol xs>
+              <CCard className="mb-4">
+                <CCardHeader className={'bg-success'} >Summary</CCardHeader>
+                <CCardBody>
+                  <CRow>
+                    <CCol xs>
+                      {Object.keys(fileScanResult).length === 0 && (
+                        <div className="mb-5"><h2>No PII data found</h2></div>
+                      )}
+                      <CTable align="middle" className="mb-0 border" hover responsive>
+                        <CTableHead className="text-nowrap">
+                          <CTableRow>
+                            <CTableHeaderCell className="bg-body-tertiary text-center">
+                              PII
+                            </CTableHeaderCell>
+                            <CTableHeaderCell className="bg-body-tertiary text-center">
+                              Count
+                            </CTableHeaderCell>
+
+
+                          </CTableRow>
+                        </CTableHead>
+                        <CTableBody>
+
+                          {summaryDb.map((itemSummary, index) => (
+                            <CTableRow v-for="item in tableItems" key={index}>
+
+                              <CTableDataCell className="text-center">
+                                {itemSummary.pii_type}
+                              </CTableDataCell>
+                              <CTableDataCell className="text-center">
+                                <div className="small text-body-secondary text-nowrap">
+                                  {itemSummary.count}
+                                </div>
+                              </CTableDataCell>
+
+
+
+
+                            </CTableRow>
+                          ))}
+                        </CTableBody>
+                      </CTable>
+                    </CCol>
+                    <CCol xs>
+                      <GraphPie data={dbPieData} />
+                    </CCol>
+                  </CRow>
+
+
+                  <br />
+
+
+
+
+
+                </CCardBody>
+              </CCard>
+            </CCol>
+
+          </CRow>
+
+
+
+          {Object.keys(fileScanResult).map((key) => (
+
+
+            < CRow >
+              {test(key)}
+              < CCol xs >
+                <CCard className="mb-4">
+                  <CCardHeader>{key}</CCardHeader>
+                  <CCardBody>
+
+
+                    <br />
+
+                    <CTable align="middle" className="mb-0 border" hover responsive>
+                      <CTableHead className="text-nowrap">
+                        <CTableRow>
+                          <CTableHeaderCell className="bg-body-tertiary text-center">
+                            Column
+                          </CTableHeaderCell>
+                          <CTableHeaderCell className="bg-body-tertiary text-center">
+                            PII
+                          </CTableHeaderCell>
+                          <CTableHeaderCell className="bg-body-tertiary text-center">
+                            Prediction
+                          </CTableHeaderCell>
+                          <CTableHeaderCell className="bg-body-tertiary text-center">
+                            Data type
+                          </CTableHeaderCell>
+
+                        </CTableRow>
+                      </CTableHead>
+                      <CTableBody>
+                        {test(fileScanResult[key])}
+                        {fileScanResult[key].map((item, index) => (
+                          <CTableRow v-for="item in tableItems" key={index}>
+                            {test(item)}
+                            <CTableDataCell className="text-center">
+                              {item.column_name}
+                            </CTableDataCell>
+                            <CTableDataCell className="text-center">
+                              <div className="small text-body-secondary text-nowrap">
+                                {item.pii_type}
+                              </div>
+                            </CTableDataCell>
+                            <CTableDataCell>
+                              <div className="d-flex justify-content-between text-nowrap">
+                                <div className="fw-semibold">{item.pii_prediction * 100}%</div>
+                                <div className="ms-3">
+                                  <small className="text-body-secondary">{item.pii_prediction * 100}</small>
+                                </div>
+                              </div>
+                              <CProgress thin color={'success'} value={item.pii_prediction * 100} />
+                            </CTableDataCell>
+                            <CTableDataCell className="text-center">
+                              {item.data_type}
+                            </CTableDataCell>
+
+                          </CTableRow>
+                        ))}
+                      </CTableBody>
+                    </CTable>
+
+
+
+                  </CCardBody>
+                </CCard>
+              </CCol >
+            </CRow >
+
+          ))}
+
+        </div>
+
+      </>
+    )
+
+
   }
 
   const renderAnalyzeResult = (dbName, db) => {
@@ -414,7 +655,7 @@ const Dashboard = () => {
 
     const openSenstivityActionPopup = (item) => {
       setSensitivityActionPopup(true)
-      setSelectedSenitivityCol (item)
+      setSelectedSenitivityCol(item)
 
     }
 
@@ -449,7 +690,7 @@ const Dashboard = () => {
                             <CTableHeaderCell className="bg-body-tertiary text-center">
                               Count
                             </CTableHeaderCell>
-                           
+
 
                           </CTableRow>
                         </CTableHead>
@@ -466,7 +707,7 @@ const Dashboard = () => {
                                   {itemSummary.count}
                                 </div>
                               </CTableDataCell>
-                              
+
 
 
 
@@ -524,9 +765,9 @@ const Dashboard = () => {
                           <CTableHeaderCell className="bg-body-tertiary text-center">
                             Data type
                           </CTableHeaderCell>
-                           <CTableHeaderCell className="bg-body-tertiary text-center">
-                             {hasAccess(loggedUser.role, accessList.canChangeSensitivity) && 'Change Sensitivity'} 
-                            </CTableHeaderCell>
+                          <CTableHeaderCell className="bg-body-tertiary text-center">
+                            {hasAccess(loggedUser.role, accessList.canChangeSensitivity) && 'Change Sensitivity'}
+                          </CTableHeaderCell>
 
                         </CTableRow>
                       </CTableHead>
@@ -556,11 +797,11 @@ const Dashboard = () => {
                               {item.data_type}
                             </CTableDataCell>
                             <CTableDataCell className="text-center table-action-icons">
-                                {/* <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => markNonPii(item)} /> */}
+                              {/* <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => markNonPii(item)} /> */}
                               {hasAccess(loggedUser.role, accessList.canChangeSensitivity) && (
-                                 <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => openSenstivityActionPopup(item)} />
-                              )} 
-                                
+                                <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => openSenstivityActionPopup(item)} />
+                              )}
+
                             </CTableDataCell>
 
                           </CTableRow>
@@ -606,6 +847,7 @@ const Dashboard = () => {
 
       {/* {renderAnalyzeResult()} */}
       {renderDatabasesResult()}
+      {renderFileScanResult()}
 
       <CModal
         backdrop="static"

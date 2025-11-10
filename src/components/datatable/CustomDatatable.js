@@ -88,6 +88,19 @@ const CustomDatatable = ({columns, data, filterColumn})  => {
 
   return (
     <div >
+      <tr key="filter-row">
+        {columns.map(header => (
+          <th key={header.selector}>
+            {
+              header.name
+            }
+            {/* {header.column() ? (
+              <ColumnFilter column={header.column} />
+            ) : null} */}
+          </th>
+        ))}
+      </tr>
+
       
       <DataTable
         columns={columns}

@@ -2,6 +2,7 @@ import { apiBaseUrl } from "./project-constants"
 
 export const apiUrls = {
     processTables : apiBaseUrl + `processTables`,
+    getScanResultByFile : apiBaseUrl + `fileScan`,
     processTablesSelected : apiBaseUrl + `processTablesSelected`,
     getDbList : apiBaseUrl + `databaseList`,
     getDatabaseLastScan : apiBaseUrl + `lastProcessed`,

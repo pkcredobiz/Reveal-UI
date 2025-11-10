@@ -11,6 +11,11 @@
     color: #26667F;
 }
 
+.text-right {
+    text-align: right;
+}
+
+
 .db-name-container {
     display: flex;
 }

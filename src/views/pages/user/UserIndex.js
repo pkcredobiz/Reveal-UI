@@ -166,9 +166,11 @@ const UserIndex = () => {
                               <CCardBody>
                                 
                                 {hasAccess(loggedUser.role, accessList.canCreateUsers) && (
-                                  <button type="button" className="btn btn-primary mb-4" onClick={() => navigate('/userForm')}>
-                                    Add User
-                                  </button>
+                                  <div className='text-right'>
+                                    <button type="button" className="btn btn-primary mb-0" onClick={() => navigate('/userForm')}>
+                                      Add User
+                                    </button>
+                                   </div>
                                 )}
                                
                                 <br />
