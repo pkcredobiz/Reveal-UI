@@ -48,7 +48,7 @@ import { useAppSelector } from '../../store/hooks';
 import { getLoginUser } from '../../store/authReducer';
 import { accessList, hasAccess } from '../../auth/AccessProvider';
 import { formatTime } from '../../utility/commonFunctions';
-
+import Select from 'react-select';
 const exportExcelName = 'sheet - ' + Date.now();
 
 
@@ -363,6 +363,11 @@ const Dashboard = () => {
 
   }
 
+  const handleDbChange = (value) => {
+        // this.setState({obj: this.props.listOption[e.target.value].obj})
+        setDbSelected(value);
+    }
+
   const renderDatabases = () => {
 
     return (
@@ -383,16 +388,25 @@ const Dashboard = () => {
                   <h2>Select Database</h2>
                 </div>
                 <div className="db-name-container">
-                  <CFormSelect size="md" className="mb-3" aria-label="Large select example" onChange={(event) => setDbSelected(event.target.value)}>
+
+                  <Select
+                      value={dbSelected} // Pass the full object here
+                      onChange={handleDbChange}
+                      options={dbList}
+                      getOptionValue={(option) => option.db_name} // Use 'id' as the value key
+                      getOptionLabel={(option) => option.db_name} // Use 'name' as the label key
+                      className="mb-3 select-container"
+                  />
+                  {/* <CFormSelect size="md" className="mb-3" aria-label="Large select example" onChange={(event) => setDbSelected(event.target.value)}>
                     <option>Select</option>
                     <option value={'all'}>All</option>
                     {dbList.map((db, index) => (
 
-                      <option value={db}>{db}</option>
+                      <option value={db.db_name}>{db.db_name}</option>
 
 
                     ))}
-                  </CFormSelect>
+                  </CFormSelect> */}
                 </div>
                 <div >
                   <button className="btn btn-primary" onClick={(event) => onSelectDb(dbSelected)}>Reveal</button>

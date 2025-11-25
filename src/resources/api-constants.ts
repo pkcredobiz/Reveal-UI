@@ -17,6 +17,9 @@ export const apiUrls = {
     updatePiiSensitivity : apiBaseUrl + `setSensitivity`,
     pendingApprovels : apiBaseUrl + `pendingApprovals`,
     pendingMarkRequests : apiBaseUrl + `markNonPII`,
-    approvearkNonPiiRequest : apiBaseUrl + `approveNonPII`,
+    approvearkNonPiiRequest : apiBaseUrl + `approveAction`,
+    getDatabaseRequestApi : apiBaseUrl + `requestDbAccess`,
+    getListDbRequestsUrl : apiBaseUrl + `myDbAccessRequests`,
+    getRequestedDbPasswordUrl : apiBaseUrl + `showPassword`,
     
 }

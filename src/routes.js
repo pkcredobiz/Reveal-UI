@@ -3,9 +3,11 @@ import { roles } from './resources/project-constants'
 
 
 const UserIndex = React.lazy(() => import('./views/pages/user/UserIndex'))
+const DbRequest = React.lazy(() => import('./views/pages/dbRequest/DbRequest'))
 const UserForm = React.lazy(() => import('./views/pages/user/UserForm'))
 const AuditIndex = React.lazy(() => import('./views/pages/audit/AuditIndex'))
 const PendingApprovels = React.lazy(() => import('./views/pages/approvalRequests/PendingApprovels'))
+const MyRequests = React.lazy(() => import('./views/pages/approvalRequests/MyRequests'))
 
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
@@ -62,6 +64,8 @@ const routes = [
   { path: '/', exact: true, name: 'Home' },
   { path: '/dashboard', name: 'Dashboard', roles:[roles.admin, roles.editor, roles.viewer] , element: Dashboard },
   { path: '/userIndex', name: 'UserIndex',roles:[roles.admin, roles.editor, roles.viewer], element: UserIndex },
+  { path: '/dbRequest', name: 'DbRequest',roles:[roles.admin, roles.editor, roles.viewer], element: DbRequest },
+  { path: '/myRequests', name: 'MyRequests',roles:[roles.admin, roles.editor, roles.viewer], element: MyRequests },
   { path: '/userForm', name: 'userForm', roles:[ roles.admin, roles.editor], element: UserForm },
   { path: '/auditIndex', name: 'Audit Index', roles:[ roles.admin], element: AuditIndex },
   { path: '/pendingApprovels', name: 'Pending Approvels', roles:[ roles.admin], element: PendingApprovels },

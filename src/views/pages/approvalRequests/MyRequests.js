@@ -1,0 +1,255 @@
+import React, {useState, useEffect} from 'react'
+import {useNavigate} from 'react-router-dom'
+
+import {
+  CButton,
+  CCol,
+  CCardBody ,
+  CTableHead ,
+  CCardHeader ,
+  CCard,
+  CTable,
+  CRow,
+  CTableRow ,
+  CTableHeaderCell ,
+  CTableBody ,
+  CTableDataCell ,
+  CProgress ,
+  CBadge,
+  CModal,
+  CModalHeader,
+  CModalBody,
+  CModalFooter,
+  CModalTitle,
+} from '@coreui/react'
+import {
+  cilBell,
+  cilCalculator,
+  cilChartPie,
+  cilCursor,
+  cilDescription,
+  cilDrop,
+  cilExternalLink,
+  cilNotes,
+  cilPencil,
+  cilPuzzle,
+  cilPen,
+  cilXCircle,
+} from '@coreui/icons'
+import CIcon from '@coreui/icons-react'
+import { cilMagnifyingGlass } from '@coreui/icons'
+import CustomDatatable from '../../../components/datatable/CustomDatatable'
+import {  deleteUser, getListDbRequests, getRequestedDbPassword } from '../../../services/data-service'
+import { useAppSelector } from '../../../store/hooks'
+import { getLoginUser } from '../../../store/authReducer'
+import { canEdit } from '../../../auth/AccessProvider'
+import { RingLoader } from 'react-spinners'
+import CopyButton from '../../../components/common/CopyButton'
+
+const MyRequests = () => {
+
+    const navigate = useNavigate()
+
+    const loggedUser = useAppSelector(getLoginUser)
+    console.log('loggedUser', loggedUser)
+
+    const [approvels, setApprovels] = useState([])
+    const [loading, setLoading] = useState(false)
+    const [password, setPassword] = useState(false)
+    const [showPasswordPopup, setShowPasswordPopup] = useState(false)
+
+    const fetchList = () => {
+        setLoading(true)
+
+        let temp = {
+          "email": loggedUser.email
+        }
+        getListDbRequests(temp).then((response) => {
+            console.log('response', response)
+            console.log('response.data.logs', response.data?.pending_requests)
+            setApprovels(response.data?.requests)
+            setLoading(false)
+
+        // setLoading(false)
+        })
+    }
+
+    useEffect(() => {
+
+        fetchList()
+
+    }, [])
+
+    const showPassword = (item, action) => {
+        console.log('item', item)
+        let temp = {
+            request_id: item.id,
+            email:loggedUser.email,
+            action: action,
+            remarks: 'Verified by data governance team.',
+            db_name: item.db_name,
+            req_type: item.type
+            
+        }
+        setLoading(true)
+        getRequestedDbPassword(temp).then((response) => {
+            console.log('response', response)
+            setPassword(response.password)
+            setShowPasswordPopup(true)
+            // console.log('response.data.result', response.data.result)
+            // setVisibleSuccess(true)
+            setLoading(false)
+            
+            
+            // setPassword()
+            // fetchList()
+            
+            // setLoading(false)
+        }).catch((error) => {
+            setLoading(false)
+            alert('Error :  ' + error.response?.data?.message)
+            // setErrorMessage('Wrong email or password')
+        })
+    }
+  
+    
+        
+      const columns = [
+        {
+          name: 'Id',
+          selector: row => row.id,
+          sortable: true,
+          grow: 1,
+        },
+        {
+          name: 'Database Name',
+          selector: row => row.db_name,
+          sortable: true,
+          grow: 1,
+        },
+        {
+          name: 'Db Type',
+          selector: row => row.db_type,
+          sortable: true,
+          grow: 1,
+        },
+       
+        {
+          name: 'Requested On',
+          selector: row => row.requested_on,
+          sortable: true,
+          grow: 1,
+        },
+        {
+          name: 'Requester Email',
+          selector: row => row.requester_email,
+          sortable: true,
+           grow: 1,
+        },
+       
+        {
+          name: 'Status',
+          selector: row => row.status,
+          sortable: true,
+          grow: 1,
+        },
+       
+        // {
+        //   name: 'Db Type',
+        //   selector: row => row,
+        //   sortable: true,
+        //   cell: (row) => (
+        //     getUserRole(row)
+        //   ),
+        // },
+        
+        {
+          name: '',
+          // The 'cell' property is a render function that receives the entire row object
+          // cellClassName: 'action-btns-col', 
+          grow: 2,
+          selector: row => row.status,
+          cell: (row) => (
+              // '  View Password'
+              <button type="button" className="btn btn-success mb-2 mr-2" onClick={() => showPassword(row)}>
+                       View Password
+                     </button>
+          
+          ),
+         ignoreRowClick: true, 
+          allowOverflow: true, // Allows the cell content to overflow (useful for buttons)
+          
+        },
+      ];
+    
+    
+   
+
+  return (
+    <>
+    <CRow>
+        <CCol lg className='text-left mb-4'>
+            <CCard className="mb-4">
+                              <CCardHeader>{'My Requests'}</CCardHeader>
+                              <CCardBody>
+
+                                 <CustomDatatable data={approvels} columns={columns}/>
+            
+                                
+            
+            
+            
+                              </CCardBody>
+                            </CCard>
+        </CCol>
+
+        <CRow>
+
+        <div className='loading-container'>
+          <RingLoader
+            color={'#26667F'}
+            loading={loading}
+            // cssOverride={override}
+            size={150}
+            aria-label="Loading Spinner"
+            data-testid="loader"
+          />
+        </div>
+
+        
+      </CRow>
+    
+    </CRow>
+
+    <CModal
+            backdrop="static"
+            visible={showPasswordPopup}
+            onClose={() => setShowPasswordPopup(false)}
+            aria-labelledby="StaticBackdropExampleLabel"
+          >
+            <CModalHeader>
+              <CModalTitle id="StaticBackdropExampleLabel">Password</CModalTitle>
+            </CModalHeader>
+            <CModalBody>
+              <div className="">
+                  {password}  <CopyButton textToCopy={password} />
+              </div>
+              
+            </CModalBody>
+            <CModalFooter>
+              <CButton color="secondary" onClick={() => setShowPasswordPopup(false)}>
+                Close
+              </CButton>
+              
+            </CModalFooter>
+          </CModal>
+
+
+      </>
+      
+      
+    
+  )
+}
+
+export default MyRequests

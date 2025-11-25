@@ -41,6 +41,22 @@ const _nav = [
   },
   {
     component: CNavItem,
+    name: 'Database Access Requests',
+    to: '/dbRequest',
+    icon: <CIcon icon={cilUser} customClassName="nav-icon" />,
+    permission:accessList.canViewUsers
+    
+  },
+  {
+    component: CNavItem,
+    name: 'My Requests',
+    to: '/myRequests',
+    icon: <CIcon icon={cilUser} customClassName="nav-icon" />,
+    permission:accessList.canViewUsers
+    
+  },
+  {
+    component: CNavItem,
     name: 'Audit Logs',
     to: '/auditIndex',
     icon: <CIcon icon={cilBarChart} customClassName="nav-icon" />,
