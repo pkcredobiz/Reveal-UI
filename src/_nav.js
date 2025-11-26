@@ -44,7 +44,7 @@ const _nav = [
     name: 'Database Access Requests',
     to: '/dbRequest',
     icon: <CIcon icon={cilUser} customClassName="nav-icon" />,
-    permission:accessList.canViewUsers
+    permission:accessList.canRequestDb
     
   },
   {
@@ -52,7 +52,7 @@ const _nav = [
     name: 'My Requests',
     to: '/myRequests',
     icon: <CIcon icon={cilUser} customClassName="nav-icon" />,
-    permission:accessList.canViewUsers
+    permission:accessList.canRequestDb
     
   },
   {
@@ -73,6 +73,7 @@ const _nav = [
     permission: accessList.canViewApprovels
     
   },
+  
 
 ]
 

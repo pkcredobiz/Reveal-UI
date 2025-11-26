@@ -85,6 +85,7 @@ const PendingApprovels = () => {
             // console.log('response.data.result', response.data.result)
             // setVisibleSuccess(true)
             setLoading(false)
+            alert('Request Approved ')
             console.log('login page response', response)
             fetchList()
             
@@ -135,6 +136,12 @@ const PendingApprovels = () => {
           sortable: true,
           
         },
+        {
+          name: 'Type',
+          selector: row => row.type,
+          sortable: true,
+          
+        },
        
         {
           name: 'Status',
@@ -143,14 +150,14 @@ const PendingApprovels = () => {
           
         },
        
-        {
-          name: 'Db Type',
-          selector: row => row,
-          sortable: true,
-          cell: (row) => (
-            getUserRole(row)
-          ),
-        },
+        // {
+        //   name: 'Db Type',
+        //   selector: row => row.db_type,
+        //   sortable: true,
+        //   cell: (row) => (
+        //     getUserRole(row)
+        //   ),
+        // },
         
         {
           name: '',
@@ -159,14 +166,14 @@ const PendingApprovels = () => {
             
             <div className='table-action-icons'>
                <div>
-                    <button type="button" className="btn btn-success mb-2 mr-2" onClick={() => approveRequest(item, 'approve')}>
+                    <button type="button" className="btn btn-success mb-2 mr-2" onClick={() => approveRequest(row, 'approve')}>
                       Approve
                     </button>
                 </div>
                 <div>
 
                 
-                    <button type="button" className="btn btn-danger" onClick={() => approveRequest(item, 'reject')}>
+                    <button type="button" className="btn btn-danger" onClick={() => approveRequest(row, 'reject')}>
                         Reject
                     </button>
                 </div>

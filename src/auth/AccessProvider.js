@@ -22,6 +22,7 @@ export const rolesAccess =  {
         [accessList.canViewApprovels] : true,
         [accessList.canViewAuditLog] : true,
         [accessList.canChangeSensitivity] : true,
+        [accessList.canRequestDb] : true,
 
     },
      [roles.editor] : {
@@ -29,10 +30,12 @@ export const rolesAccess =  {
         [accessList.canChangeSensitivity] : true,
         // [accessList.canViewUsers] : true,
         // [accessList.canEditUsers] : true,
+         [accessList.canRequestDb] : true,
     },
     [roles.viewer] : {
         [accessList.canViewDashboard] : true,
         // [accessList.canViewUsers] : true,
+         [accessList.canRequestDb] : true,
     }
 }
 

@@ -94,7 +94,7 @@ const MyRequests = () => {
         setLoading(true)
         getRequestedDbPassword(temp).then((response) => {
             console.log('response', response)
-            setPassword(response.password)
+            setPassword(response.data.password)
             setShowPasswordPopup(true)
             // console.log('response.data.result', response.data.result)
             // setVisibleSuccess(true)

@@ -18,7 +18,7 @@ import { hasAccess } from '../auth/AccessProvider'
 export const AppSidebarNav = ({ items }) => {
 
   const loggedUser = useAppSelector(getLoginUser)
-
+  console.log('loggedUser   AppSidebarNav', loggedUser)
   const navLink = (name, icon, badge, indent = false) => {
     return (
       <>

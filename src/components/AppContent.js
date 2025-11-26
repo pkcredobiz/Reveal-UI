@@ -77,7 +77,7 @@ const AppContent = () => {
     // }
   
     if (isLoading) {
-    return <div>Loading authentication...</div>; 
+    return <div>Authenticating User</div>; 
   }
 
   if(isValid)
