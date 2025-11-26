@@ -38,7 +38,7 @@ const AppHeader = () => {
 
   const loggedUser = useAppSelector(getLoginUser)
 
-  const {logoutUser} = AuthService()
+  const {logoutUser, afterLogout} = AuthService()
   const headerRef = useRef()
   const { colorMode, setColorMode } = useColorModes('coreui-free-react-admin-template-theme')
 
@@ -53,8 +53,9 @@ const AppHeader = () => {
   }, [])
 
   const handleLogout = () => {
-      logoutUser()
-      navigate('/login');
+    // navigate('/login');
+    afterLogout()
+      
   };
 
   return (

@@ -19,7 +19,8 @@ import { cilLockLocked, cilUser } from '@coreui/icons'
 import { RingLoader } from 'react-spinners';
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch } from '../../../store/hooks';
-import { setLoginStatus, setUser } from '../../../store/authReducer';
+import { setLoginStatus, setTokenAuthenticated, setUser } from '../../../store/authReducer';
+import { lsKeys } from '../../../auth/constants';
 
 const Login = () => {
 
@@ -48,9 +49,17 @@ const Login = () => {
         setLoading(false)
         console.log('login page response', response)
         dispatch(setLoginStatus(true));
+        dispatch(setTokenAuthenticated(true));
         dispatch(setUser(response.data))
+        localStorage.setItem(lsKeys.accessToken, response.data.access_token);
+        localStorage.setItem(lsKeys.refreshToken, response.data.refresh_token);
         localStorage.setItem('login', true);
-        localStorage.setItem('user', JSON.stringify(response.data));
+        let user = {
+            email: response.data.email,
+            role: response.data.role
+        };
+        localStorage.setItem('user', JSON.stringify(user));
+        // localStorage.setItem('user', JSON.stringify(response.data));
         navigate('/')
         
         setLoading(false)

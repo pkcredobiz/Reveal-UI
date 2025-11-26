@@ -43,7 +43,7 @@ export const AppSidebarNav = ({ items }) => {
     const { component, name, badge, icon, ...rest } = item
     const Component = component
 
-    if(!hasAccess(loggedUser.role, item.permission))
+    if(!hasAccess(loggedUser?.role, item.permission))
       return false
     // if( item.roles && !item.roles.includes(loggedUser.role)){
     //   return false

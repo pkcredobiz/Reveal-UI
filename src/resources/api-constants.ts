@@ -21,5 +21,6 @@ export const apiUrls = {
     getDatabaseRequestApi : apiBaseUrl + `requestDbAccess`,
     getListDbRequestsUrl : apiBaseUrl + `myDbAccessRequests`,
     getRequestedDbPasswordUrl : apiBaseUrl + `showPassword`,
+    getAccessTokenWithRefreshTokenUrl : apiBaseUrl + `auth/refresh`,
     
 }

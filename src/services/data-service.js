@@ -686,3 +686,59 @@ export function approvearkNonPiiRequest (params) {
 
     });
 }
+
+
+
+
+
+
+
+
+/* Auth functions start here */
+
+
+export function getAccessTokenWithRefreshToken (params) {
+    
+    return new Promise((resolve, reject) => {
+        
+       
+       
+        CustomAxios.post(apiUrls.getAccessTokenWithRefreshTokenUrl, params
+        ).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
+
+export function validateAccessToken (params) {
+    
+    return new Promise((resolve, reject) => {
+        
+       
+       
+        CustomAxios.post(apiUrls.getAccessTokenWithRefreshTokenUrl, params
+        ).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
+
+

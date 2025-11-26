@@ -1,62 +1,132 @@
-import React, { Suspense, useEffect } from 'react'
+import React, { Suspense, useEffect, useState  } from 'react'
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { CContainer, CSpinner } from '@coreui/react'
 
 // routes config
 import routes from '../routes'
 import { AuthMiddleware } from '../auth/AuthMiddleware'
+import { validateAccessToken } from '../services/data-service'
+import { lsKeys } from '../auth/constants'
+import { getTokenAuthenticated } from '../store/authReducer'
+import { useAppSelector } from '../store/hooks'
 
 const AppContent = () => {
 
   const navigate = useNavigate()
 
-    
+    const tokenStatus = useAppSelector(getTokenAuthenticated)
+    console.log('AppContent tokenStatus', tokenStatus)
+    const [isLoading, setIsLoading] = useState(true);
     const isLoggedIn = localStorage.getItem('login');
-    console.log('isLoggedIn', isLoggedIn)
-    if(!isLoggedIn)
-    {
-      navigate('/login')
-    }
-  
-  
-  return (
-    <CContainer className="px-4" lg>
-      <Suspense fallback={<CSpinner color="primary" />}>
-        <Routes>
-          {routes.map((route, idx) => {
-            return (
-              route.element && (
+    const [isValid, setIsValid] = useState(false);
 
-                
-                <Route 
-                  key={idx}
-                  path={route.path}
-                  exact={route.exact}
-                  name={route.name}
-                  element={
-                    <AuthMiddleware 
-                      path={route.path} 
-                      roles={route.roles}>
-                      <route.element /> </AuthMiddleware>}  
-                />
+    useEffect(() => {
+      if(!tokenStatus)
+      {
+
+        console.log('making request refresh from app content')
+       let token = localStorage.getItem(lsKeys.refreshToken)
+        let temp = {
+            refresh_token : token
+        } 
+      validateAccessToken(temp).then((res) => {
+                  console.log('getAccessTokenWithRefreshToken', res)
+                  setIsLoading(false);
+                  if(res.data)
+                  {
+                      setIsValid(true);
+                      localStorage.setItem(lsKeys.accessToken, res.data?.access_token);
+                      localStorage.setItem(lsKeys.refreshToken, res.data?.refresh_token);
+                  }
+                  else
+                  {
+                      
+                      dispatch(setLoginStatus(false))
+                      afterLogout()
+                  }
                   
-                // <Route
-                //   key={idx}
-                //   path={route.path}
-                //   exact={route.exact}
-                //   name={route.name}
-                //   element={<route.element />}
-                // />
+              })
+              .catch((error) => {
+                  setIsLoading(false);
+                  console.log('getStateList error', error)
+                  
+                
+              })
+
+         }
+         else{
+          setIsValid(true)
+          setIsLoading(false)
+         }
+      
+    }, [])
+
+    useEffect(() => {
+      if(tokenStatus)
+      {
+        setIsValid(true)
+        setIsLoading(false)
+      }
+    }, [tokenStatus])
+    
+
+    console.log('isLoggedIn', isLoggedIn)
+    // if(!isLoggedIn)
+    // {
+    //   navigate('/login')
+    // }
+  
+    if (isLoading) {
+    return <div>Loading authentication...</div>; 
+  }
+
+  if(isValid)
+  {
+
+ 
+  
+      return (
+        <CContainer className="px-4" lg>
+          <Suspense fallback={<CSpinner color="primary" />}>
+            <Routes>
+              {routes.map((route, idx) => {
+                return (
+                  route.element && (
+
+                    
+                    <Route 
+                      key={idx}
+                      path={route.path}
+                      exact={route.exact}
+                      name={route.name}
+                      element={
+                        <AuthMiddleware 
+                          path={route.path} 
+                          roles={route.roles}>
+                          <route.element /> </AuthMiddleware>}  
+                    />
+                      
+                    // <Route
+                    //   key={idx}
+                    //   path={route.path}
+                    //   exact={route.exact}
+                    //   name={route.name}
+                    //   element={<route.element />}
+                    // />
 
 
-              )
-            )
-          })}
-          <Route path="/" element={<Navigate to="dashboard" replace />} />
-        </Routes>
-      </Suspense>
-    </CContainer>
-  )
+                  )
+                )
+              })}
+              <Route path="/" element={<Navigate to="dashboard" replace />} />
+            </Routes>
+          </Suspense>
+        </CContainer>
+      )
+
+  }
+
+  return <Navigate to="/login" replace />;
 }
 
 export default React.memo(AppContent)

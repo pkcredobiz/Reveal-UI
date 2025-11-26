@@ -8,7 +8,9 @@ import './scss/style.scss'
 // We use those styles to show code examples, you should remove them in your application.
 import './scss/examples.scss'
 import { useAppDispatch, useAppSelector } from './store/hooks'
-import { setLoginStatus, setUser } from './store/authReducer'
+import { getTokenAuthenticated, setLoginStatus, setUser } from './store/authReducer'
+import { pollingTime } from './auth/constants'
+import AuthService from './auth/AuthService'
 
 // Containers
 const DefaultLayout = React.lazy(() => import('./layout/DefaultLayout'))
@@ -21,12 +23,15 @@ const Page500 = React.lazy(() => import('./views/pages/page500/Page500'))
 
 const App = () => {
 
+  const {  getRefreshAccessToken} = AuthService()
+
   const dispatch = useAppDispatch();
 
   const { isColorModeSet, setColorMode } = useColorModes('coreui-free-react-admin-template-theme')
   const storedTheme = useSelector((state) => state.theme)
   const loginStatus = useAppSelector((state) => state.auth.loginStatus);
-
+  const tokenStatus = useAppSelector(getTokenAuthenticated)
+  
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.href.split('?')[1])
     const theme = urlParams.get('theme') && urlParams.get('theme').match(/^[A-Za-z0-9\s]+/)[0]
@@ -52,6 +57,22 @@ const App = () => {
       dispatch(setLoginStatus(true));
       dispatch(setUser(JSON.parse(user)))
     }
+  }, [])
+
+  useEffect(() => {
+      //On app start to check the user auth
+      
+      console.log('tokenStatus', tokenStatus)
+      // getRefreshAccessToken()
+  }, [])
+
+
+  useEffect(() => {
+    setInterval(() => {
+      console.log('setInterval')
+      getRefreshAccessToken()
+    }, pollingTime);
+    
   }, [])
 
   return (

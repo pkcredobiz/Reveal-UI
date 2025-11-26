@@ -24,7 +24,7 @@ const Page500 = () => {
               <h1 className="float-start display-3 me-4">Unauthorize</h1>
               
               <p className="text-body-secondary float-start">
-                You do not hav access to this page. 
+                You do not have access to this page. 
               </p>
             </span>
             <CButton color="info" onClick={()=> navigate('/')} >Home</CButton>

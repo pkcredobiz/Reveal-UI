@@ -93,7 +93,6 @@ const UserForm = () => {
     let temp = {
       email:formData.email,
       password:formData.password,
-      admin_email: loggedUser?.email,
       role: formData.role
     }
     setLoading(true)
@@ -139,7 +138,6 @@ const UserForm = () => {
         id: user.id,
         email:formData.email,
         password:formData.password,
-        admin_email: loggedUser?.email,
         new_role: formData.role,
         role: user.role,
         
@@ -148,6 +146,12 @@ const UserForm = () => {
     if(formData.password)
         temp.new_password= formData.password
 
+    if(user.email !== formData.email)
+    {
+      temp.new_email= formData.email
+      temp.email = user.email
+    }
+      
     setLoading(true)
     updateUser(temp).then((response) => {
       console.log('response', response)

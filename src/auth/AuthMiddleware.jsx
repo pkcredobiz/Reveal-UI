@@ -13,7 +13,7 @@ export const AuthMiddleware = (props) => {
 
     const user = useAppSelector(getLoginUser);
     console.log('user',user)
-    const isAuthorized = props.roles.includes(user.role);
+    const isAuthorized = props.roles.includes(user?.role);
     console.log('isAuthorized',isAuthorized)
 
     useEffect(() => {

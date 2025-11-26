@@ -1,7 +1,8 @@
 
 import axios from 'axios'
+import { lsKeys } from '../auth/constants'
 // import {API_STATUS_SUCCESS, API_STATUS_ERROR} from '../resources/project-constants'
-// import { lsKeys } from '../authentication/constants'
+
 
 
 const CustomAxios = axios.create()
@@ -16,7 +17,7 @@ CustomAxios.interceptors.response.use(
         console.log('response', response)
 
         return response
-
+        
         
 
         //return Promise.reject(result)
@@ -36,9 +37,9 @@ CustomAxios.interceptors.response.use(
 CustomAxios.interceptors.request.use(
     config => {
         //  config.headers['Content-Type'] = 'application/json';
-        // const token = localStorage.getItem(lsKeys.accessToken)
+        const token = localStorage.getItem(lsKeys.accessToken)
         // const pfToken = localStorage.getItem(lsKeys.pfToken)
-        // config.headers.Authorization = (token != null && token != '' &&  token != undefined && token )? 'Bearer ' + token : '';
+        config.headers.Authorization = (token != null && token != '' &&  token != undefined && token )? 'Bearer ' + token : '';
         // config.headers.pfToken = (pfToken != null && pfToken != '' &&  pfToken != undefined && pfToken )? '' + pfToken : '';
 
         return config;
