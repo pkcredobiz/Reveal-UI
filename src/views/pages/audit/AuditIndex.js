@@ -57,7 +57,7 @@ const AuditIndex = () => {
 
     const fetchList = () => {
         setLoading(true)
-        getAudit(loggedUser.email).then((response) => {
+        getAudit().then((response) => {
             console.log('response', response)
             console.log('response.data.logs', response.data?.logs)
             setUsers(response.data?.logs)

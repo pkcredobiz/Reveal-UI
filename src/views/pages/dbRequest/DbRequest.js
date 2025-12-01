@@ -53,7 +53,7 @@ const DbRequest = () => {
 
     const fetchDbList = () => {
         setLoading(true)
-        getDatabaseList(loggedUser.email).then((response) => {
+        getDatabaseList().then((response) => {
           console.log('response', response)
           console.log('response.data.result', response.data.result)
           setDbList(response.data.result)
@@ -73,8 +73,6 @@ const DbRequest = () => {
 
         let temp = {
             id: loggedUser.id,
-            email: loggedUser.email,
-            admin_email: loggedUser?.email,
             db_name: dbSelected.db_name,
             db_type: dbSelected.db_type,
     

@@ -45,6 +45,7 @@ import { getLoginUser } from '../../../store/authReducer'
 import { canEdit } from '../../../auth/AccessProvider'
 import { RingLoader } from 'react-spinners'
 import CopyButton from '../../../components/common/CopyButton'
+import { removeSecondsFromDatetime } from '../../../utility/commonFunctions'
 
 const MyRequests = () => {
 
@@ -84,7 +85,6 @@ const MyRequests = () => {
         console.log('item', item)
         let temp = {
             request_id: item.id,
-            email:loggedUser.email,
             action: action,
             remarks: 'Verified by data governance team.',
             db_name: item.db_name,
@@ -136,7 +136,7 @@ const MyRequests = () => {
        
         {
           name: 'Requested On',
-          selector: row => row.requested_on,
+          selector: row => removeSecondsFromDatetime(row.requested_on),
           sortable: true,
           grow: 1,
         },
@@ -231,9 +231,29 @@ const MyRequests = () => {
               <CModalTitle id="StaticBackdropExampleLabel">Password</CModalTitle>
             </CModalHeader>
             <CModalBody>
-              <div className="">
-                  {password}  <CopyButton textToCopy={password} />
+              <div class="password-display-container">
+                  <span className="pass-span">{password} </span>
+                  <CopyButton textToCopy={password} />
               </div>
+              
+              {/* <div className="password-body-inner">
+                  <span className="pass-span">{password} </span>
+                  <span className="ml-3"></span>
+                  <CopyButton textToCopy={password} />
+              </div> */}
+              <div class="password-info-card">
+                
+                
+                <div class="info-item valid-days">
+                    <span class="icon">📅</span>
+                    <p>Password will be valid for <strong class="day-count">30</strong> days</p>
+                </div>
+                
+                <div class="info-item visible-days">
+                    <span class="icon">🔒</span>
+                    <p>Password will not be visible after <strong class="day-count warning">5</strong> days</p>
+                </div>
+            </div>
               
             </CModalBody>
             <CModalFooter>

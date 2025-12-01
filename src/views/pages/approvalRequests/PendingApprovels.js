@@ -30,6 +30,7 @@ import {
   cilPuzzle,
   cilPen,
   cilXCircle,
+  cilCheckCircle,
 } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
 import { cilMagnifyingGlass } from '@coreui/icons'
@@ -39,20 +40,21 @@ import { useAppSelector } from '../../../store/hooks'
 import { getLoginUser } from '../../../store/authReducer'
 import { canEdit } from '../../../auth/AccessProvider'
 import { RingLoader } from 'react-spinners'
+import { removeSecondsFromDatetime } from '../../../utility/commonFunctions'
 
 const PendingApprovels = () => {
 
     const navigate = useNavigate()
 
     const loggedUser = useAppSelector(getLoginUser)
-    console.log('loggedUser', loggedUser)
+   
 
     const [approvels, setApprovels] = useState([])
     const [loading, setLoading] = useState(false)
 
     const fetchList = () => {
         setLoading(true)
-        getPendingApprovels(loggedUser.email).then((response) => {
+        getPendingApprovels().then((response) => {
             console.log('response', response)
             console.log('response.data.logs', response.data?.pending_requests)
             setApprovels(response.data?.pending_requests)
@@ -72,7 +74,6 @@ const PendingApprovels = () => {
         console.log('item', item)
         let temp = {
             request_id: item.id,
-            email:loggedUser.email,
             action: action,
             remarks: 'Verified by data governance team.',
             db_name: item.db_name,
@@ -105,40 +106,43 @@ const PendingApprovels = () => {
           name: 'Id',
           selector: row => row.id,
           sortable: true,
+          maxWidth: "100px",
+          minWidth: "80px",
         },
         {
-          name: 'Column Name',
-          selector: row => row.column_name,
+          name: 'Type',
+          selector: row => row.type,
           sortable: true,
           
         },
-        {
-          name: 'Db Type',
-          selector: row => row.db_type,
-          sortable: true,
-          
-        },
-        {
-          name: 'Table Name',
-          selector: row => row.table_name,
-          sortable: true,
-          
-        },
-        {
-          name: 'Requested On',
-          selector: row => row.requested_on,
-          sortable: true,
-          
-        },
-        {
+         {
           name: 'Requester Email',
           selector: row => row.requester_email,
           sortable: true,
           
         },
         {
-          name: 'Type',
-          selector: row => row.type,
+          name: 'Requested On',
+          selector: row => removeSecondsFromDatetime(row.requested_on),
+          sortable: true,
+          //grow: 1
+          
+        },
+         {
+          name: 'Db Type',
+          selector: row => row.db_type,
+          sortable: true,
+          
+        },
+         {
+          name: 'Table Name',
+          selector: row => row.table_name,
+          sortable: true,
+          
+        },
+        {
+          name: 'Column Name',
+          selector: row => row.column_name,
           sortable: true,
           
         },
@@ -165,18 +169,15 @@ const PendingApprovels = () => {
           cell: (row) => (
             
             <div className='table-action-icons'>
-               <div>
-                    <button type="button" className="btn btn-success mb-2 mr-2" onClick={() => approveRequest(row, 'approve')}>
-                      Approve
+               <div className='table-action-icons-pendingapprvl'>
+                    <button type="button" className="btn btn-success mb-2 mr-2 btn-list-action" onClick={() => approveRequest(row, 'approve')}>
+                      <CIcon icon={cilCheckCircle} />
+                    </button>
+                    <button type="button" className="btn btn-danger btn-list-action" onClick={() => approveRequest(row, 'reject')}>
+                        <CIcon icon={cilXCircle} />
                     </button>
                 </div>
-                <div>
-
                 
-                    <button type="button" className="btn btn-danger" onClick={() => approveRequest(row, 'reject')}>
-                        Reject
-                    </button>
-                </div>
             </div>
           ),
           // Setting 'ignoreRowClick' is important so the button click doesn't also trigger a row click event

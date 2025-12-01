@@ -24,3 +24,16 @@ export const formatTime = (datetime) => {
 
 
 }   
+
+export const removeSecondsFromDatetime = (dateStr) => {
+    
+    const dateTimeParts = dateStr.split(' ');
+    const datePart = dateTimeParts[0]; 
+    const timePart = dateTimeParts[1]; 
+    const timeComponents = timePart.split(':');
+    const hours = timeComponents[0]; 
+    const minutes = timeComponents[1]; 
+    const cleanDate = `${datePart} ${hours}:${minutes}`;
+
+    return cleanDate
+}

@@ -126,7 +126,7 @@ const Dashboard = () => {
   }
 
   const fetchDbList = () => {
-    getDatabaseList(loggedUser.email).then((response) => {
+    getDatabaseList().then((response) => {
       console.log('response', response)
       console.log('response.data.result', response.data.result)
       setDbList(response.data.result)
@@ -141,7 +141,7 @@ const Dashboard = () => {
   }
 
   const fetchDatabaseLastScan = () => {
-    getDatabaseLastScan(loggedUser.email).then((response) => {
+    getDatabaseLastScan().then((response) => {
       console.log('response', response)
       console.log('response.data.result', response.data.result)
       setLastScannedTime(response.data.timestamp)
@@ -179,7 +179,6 @@ const Dashboard = () => {
 
     let tempMark = {
       email: loggedUser.email,
-      admin_email: loggedUser?.email,
       db_type: 'postgresql',
       table_name: selectedSenitivityCol.table_name,
       column_name: selectedSenitivityCol.column_name,
@@ -223,7 +222,6 @@ const Dashboard = () => {
 
     let tempMark = {
       email: loggedUser.email,
-      admin_email: loggedUser?.email,
       db_type: 'postgresql',
       table_name: selectedSenitivityCol.table_name,
       column_name: selectedSenitivityCol.column_name,
@@ -294,7 +292,6 @@ const Dashboard = () => {
       let temp = {
         id: loggedUser.id,
         email: loggedUser.email,
-        admin_email: loggedUser?.email,
         doTagging: false,
         doEncryption: false,
 
