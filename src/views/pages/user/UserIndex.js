@@ -159,44 +159,55 @@ const UserIndex = () => {
   
 
   return (
-    <CRow>
-        <CCol lg className='text-left mb-4'>
-            <CCard className="mb-4">
-                              <CCardHeader>{'Users'}</CCardHeader>
-                              <CCardBody>
-                                
-                                {hasAccess(loggedUser.role, accessList.canCreateUsers) && (
-                                  <div className='text-right'>
-                                    <button type="button" className="btn btn-primary mb-0" onClick={() => navigate('/userForm')}>
-                                      Add User
-                                    </button>
-                                   </div>
-                                )}
-                               
-                                <br />
-                                
-                                <CustomDatatable data={users} columns={columns} filterColumn={'email'} />
-
-                               
-            
-            
-                              </CCardBody>
-                            </CCard>
-        </CCol>
-
-         <div className='loading-container'>
-          <RingLoader
-            color={'#26667F'}
-            loading={loading}
-            // cssOverride={override}
-            size={150}
-            aria-label="Loading Spinner"
-            data-testid="loader"
-          />
-        </div>
-
+    <>
+     <CRow>
+                    <CCol className=''>
+                        <h1 className='page-title'>Users</h1>
+                    </CCol>
+                   
+                </CRow>
     
-    </CRow>
+   
+      <CRow>
+          <CCol lg className='text-left mb-4'>
+              <CCard className="mb-4">
+                                
+                                <CCardBody>
+                                  
+                                  {hasAccess(loggedUser.role, accessList.canCreateUsers) && (
+                                    <div className='text-right'>
+                                      <button type="button" className="btn btn-primary mb-0" onClick={() => navigate('/userForm')}>
+                                        Add User
+                                      </button>
+                                    </div>
+                                  )}
+                                
+                                  <br />
+                                  
+                                  <CustomDatatable data={users} columns={columns} filterColumn={'email'} />
+
+                                
+              
+              
+                                </CCardBody>
+                              </CCard>
+          </CCol>
+
+          <div className='loading-container'>
+            <RingLoader
+              color={'#26667F'}
+              loading={loading}
+              // cssOverride={override}
+              size={150}
+              aria-label="Loading Spinner"
+              data-testid="loader"
+            />
+          </div>
+
+      
+      </CRow>
+
+     </>
       
       
     

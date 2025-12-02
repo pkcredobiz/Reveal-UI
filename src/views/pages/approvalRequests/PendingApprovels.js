@@ -191,10 +191,16 @@ const PendingApprovels = () => {
    
 
   return (
+    <>
+       <CRow>
+            <CCol className=''>
+              <h1 className='page-title'>Approvals</h1>
+            </CCol>
+          </CRow>
+   
     <CRow>
         <CCol lg className='text-left mb-4'>
             <CCard className="mb-4">
-                              <CCardHeader>{'Approvals'}</CCardHeader>
                               <CCardBody>
 
                                  <CustomDatatable data={approvels} columns={columns}/>
@@ -224,6 +230,7 @@ const PendingApprovels = () => {
       </CRow>
     
     </CRow>
+     </>
       
       
     

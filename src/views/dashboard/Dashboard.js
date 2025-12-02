@@ -382,7 +382,7 @@ const Dashboard = () => {
               {/* <CCardHeader>{'Users'}</CCardHeader> */}
               <CCardBody>
                 <div>
-                  <h2>Select Database</h2>
+                  <h4>Select Database</h4>
                 </div>
                 <div className="db-name-container">
 
@@ -420,7 +420,7 @@ const Dashboard = () => {
               {/* <CCardHeader>{'Users'}</CCardHeader> */}
               <CCardBody>
                 <div>
-                  <h2>Scan File</h2>
+                  <h4>Scan File</h4>
                 </div>
 
                 <div className='mb-3'>

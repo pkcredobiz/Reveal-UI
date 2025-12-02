@@ -101,9 +101,10 @@ const DbRequest = () => {
     return (
         <>
             <CRow>
-                <CCol md={6} className='text-left mb-4'>
-                    <h2>Create Database Access Request</h2>
+                <CCol className=''>
+                    <h1 className='page-title'>Create Database Access Request</h1>
                 </CCol>
+               
             </CRow>
             <CRow>
                 <CCol md={6} className='text-left mb-4'>
@@ -111,7 +112,7 @@ const DbRequest = () => {
                         {/* <CCardHeader>{'Users'}</CCardHeader> */}
                         <CCardBody>
                         <div>
-                            <h2>Select Database</h2>
+                            <h4>Select Database</h4>
                         </div>
                         <div className="db-name-container">
                             <Select

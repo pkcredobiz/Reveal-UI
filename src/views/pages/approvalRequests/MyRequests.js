@@ -187,10 +187,15 @@ const MyRequests = () => {
 
   return (
     <>
+     <CRow>
+      <CCol className=''>
+        <h1 className='page-title'>My Requests</h1>
+      </CCol>
+    </CRow>
     <CRow>
         <CCol lg className='text-left mb-4'>
             <CCard className="mb-4">
-                              <CCardHeader>{'My Requests'}</CCardHeader>
+                              
                               <CCardBody>
 
                                  <CustomDatatable data={approvels} columns={columns}/>

@@ -30,6 +30,18 @@
     gap: 10px; 
 }
 
+.page-title{
+    
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    
+    color: #333333; /* Dark gray for a professional, soft look on a light background */
+    margin-top: 0;
+    margin-bottom: 10px; 
+    padding-bottom: 20px;
+}
+
 .pass-span {
     flex-grow: 1; 
     padding: 10px;

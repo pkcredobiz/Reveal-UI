@@ -159,10 +159,17 @@ const AuditIndex = () => {
    
 
   return (
+    <>
+    <CRow>
+      <CCol className=''>
+        <h1 className='page-title'>Audit Logs</h1>
+      </CCol>
+    </CRow>
+    
     <CRow>
         <CCol lg className='text-left mb-4'>
             <CCard className="mb-4">
-                              <CCardHeader>{'Audit Logs'}</CCardHeader>
+                              {/* <CCardHeader>{'Audit Logs'}</CCardHeader> */}
                               <CCardBody>
 
 
@@ -194,7 +201,7 @@ const AuditIndex = () => {
       </CRow>
     
     </CRow>
-      
+    </>
       
     
   )
