@@ -214,3 +214,7 @@
 .clear-button:hover {
     background-color: #dee2e6;
 }
+
+.select-container > div {
+    border-radius: 20px;
+}
