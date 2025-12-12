@@ -1,6 +1,7 @@
 import CustomAxios from "../utility/customAxios"
 import { apiUrls } from "../resources/api-constants";
-
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import axiosBaseQuery from '../utility/axiosBaseQuery';
 
 export function getProcessTables(params) {
     
@@ -480,5 +481,23 @@ export function validateAccessToken (params) {
     });
 }
 
+export const dbListApi = createApi({
+  reducerPath: 'dbListApi',
+  baseQuery: axiosBaseQuery(),
+  endpoints: (builder) => ({
+    getDbList: builder.query({
+      query: () => ({
+        url: apiUrls.getDbList,
+        method: 'get',
+      }),
+    }),
+  }),
+})
 
+
+
+
+
+
+export const { useGetDbListQuery } = dbListApi
 

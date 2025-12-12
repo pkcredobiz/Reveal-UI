@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import classNames from 'classnames'
-import { getProcessTables, getDatabaseList, getProcessTablesSelected, updateMarkNonPii, updatePiiSensitivity, getDatabaseLastScan, getScanResultByFile } from '../../services/data-service';
+import { getProcessTables, getDatabaseList, getProcessTablesSelected, updateMarkNonPii, updatePiiSensitivity, getDatabaseLastScan, getScanResultByFile, useGetDbListQuery } from '../../services/data-service';
 import { mapData } from '../../utility/mapper/processTablesMapper';
 import { GraphPie } from '../../components/common/GraphPie';
 import ExportExcel from '../../components/common/ExcelExport'
@@ -61,8 +61,10 @@ const Dashboard = () => {
 
   const { exportToExcel, } = ExportExcel({})
 
+  const { data:dbList, error, isFetching } = useGetDbListQuery()
+
   const [loading, setLoading] = useState([])
-  const [dbList, setDbList] = useState([])
+  // const [dbList, setDbList] = useState([])
   const [summary, setSummary] = useState([])
   const [tables, setTables] = useState({})
   const [databasesResult, setDatabasesResult] = useState({})
@@ -87,6 +89,16 @@ const Dashboard = () => {
 
   }
   const { renderExcelButton } = ExportExcel({ exportExcel: startExcel })
+
+  console.log('useGetDbListQuery data', dbList)
+
+  useEffect(() => {
+  
+      // fetchDbList()
+      console.log('useEffect loading', isFetching)
+      setLoading(isFetching)
+
+  }, [isFetching])
 
 
   const getSummary = (dataMapped) => {
@@ -125,20 +137,20 @@ const Dashboard = () => {
 
   }
 
-  const fetchDbList = () => {
-    getDatabaseList().then((response) => {
-      console.log('response', response)
-      console.log('response.data.result', response.data.result)
-      setDbList(response.data.result)
-      setLoading(false)
+  // const fetchDbList = () => {
+  //   getDatabaseList().then((response) => {
+  //     console.log('response', response)
+  //     console.log('response.data.result', response.data.result)
+  //     setDbList(response.data.result)
+  //     setLoading(false)
 
-      // setLoading(false)
-    }).catch((error) => {
-      setLoading(false)
-      alert('Error :  ' + error.response?.data?.message)
-      // setErrorMessage('Wrong email or password')
-    })
-  }
+  //     // setLoading(false)
+  //   }).catch((error) => {
+  //     setLoading(false)
+  //     alert('Error :  ' + error.response?.data?.message)
+  //     // setErrorMessage('Wrong email or password')
+  //   })
+  // }
 
   const fetchDatabaseLastScan = () => {
     getDatabaseLastScan().then((response) => {
@@ -157,7 +169,7 @@ const Dashboard = () => {
 
   useEffect(() => {
 
-    fetchDbList()
+    // fetchDbList()
     fetchDatabaseLastScan()
 
   }, [])

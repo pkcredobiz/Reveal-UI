@@ -5,6 +5,7 @@ import { RootState } from "./store";
 const initialState = {
     sidebarShow: false,
     theme: 'light',
+    dbList: [],
 }
 
 export const appSlice = createSlice({
@@ -17,12 +18,16 @@ export const appSlice = createSlice({
         },
         setTheme : (state, action) => {
             state.theme = action.payload;
+        },
+        setDbList : (state, action) => {
+            state.dbList = action.payload;
         }
     }
 })
 
-export const {setSiderbarShow, setTheme} = appSlice.actions;
+export const {setSiderbarShow, setTheme, setDbList} = appSlice.actions;
 
 export const getSidebarShow = (state) => state.app.sidebarShow;
+export const getDbList = (state) => state.app.dbList;
 
 export default appSlice.reducer;

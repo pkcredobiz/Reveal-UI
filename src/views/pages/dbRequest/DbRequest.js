@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react'
 import {useNavigate} from 'react-router-dom'
-import { getDatabaseList, getDatabaseRequest, getProcessTables } from '../../../services/data-service'
+import { getDatabaseList, getDatabaseRequest, getProcessTables, useGetDbListQuery } from '../../../services/data-service'
 import { getLoginUser } from '../../../store/authReducer'
 import { useAppSelector } from '../../../store/hooks'
 import Select from 'react-select';
@@ -39,16 +39,30 @@ import { RingLoader } from 'react-spinners'
 const DbRequest = () => {
 
     const loggedUser = useAppSelector(getLoginUser)
-    const [dbList, setDbList] = useState([])
+    // const [dbList, setDbList] = useState([])
     const [dbSelected, setDbSelected] = useState([])
-    const [loading, setLoading] = useState(false)
+    const [isLoading, setIsLoading] = useState(true)
+
+    const { data:dbList, error, isFetching } = useGetDbListQuery()
+
+    console.log('useGetDbListQuery data', dbList)
 
     useEffect(() => {
 
-        fetchDbList()
+        // fetchDbList()
         
 
     }, [])
+
+    useEffect(() => {
+
+        // fetchDbList()
+        console.log('useEffect loading', isFetching)
+        setIsLoading(isFetching)
+
+    }, [isFetching])
+
+
 
 
     const fetchDbList = () => {
@@ -147,7 +161,7 @@ const DbRequest = () => {
                     <div className='loading-container'>
                         <RingLoader
                             color={'#26667F'}
-                            loading={loading}
+                            loading={isLoading}
                             // cssOverride={override}
                             size={150}
                             aria-label="Loading Spinner"
