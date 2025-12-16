@@ -1,0 +1,32 @@
+
+
+.table-main-container{
+    color: rgba(0, 0, 0, 0.87);
+    font-size: 14px;
+    font-weight: 400;
+}
+.pagination-container {
+    color: rgba(0, 0, 0, 0.54);
+    font-size: 13px;
+    gap: 40px;
+}
+.pagination-btns-container {
+    display: flex;
+}
+.pagination-btns-container button {
+    border: 0px;
+}
+.pagination-btns-container .disabled{
+    color: rgba(0, 0, 0, .18);
+    fill: rgba(0, 0, 0, .18);
+}
+
+.pagination-btns-container .active{
+    color: rgba(0, 0, 0, .54);
+    fill: rgba(0, 0, 0, .54);
+    background-color: transparent;
+}
+.pagination-container select{
+    color: rgba(0, 0, 0, 0.54);
+    border: 0;
+}

@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react'
+import React, {useState, useEffect, useMemo} from 'react'
 import {useNavigate} from 'react-router-dom'
 import './audit.css'
 import {
@@ -39,6 +39,7 @@ import { useAppSelector } from '../../../store/hooks'
 import { getLoginUser } from '../../../store/authReducer'
 import { canEdit } from '../../../auth/AccessProvider'
 import { RingLoader } from 'react-spinners'
+import CustomDatatable2 from '../../../components/datatable/CustomDatatable2'
 
 
 const actionTypes = {
@@ -128,33 +129,32 @@ const AuditIndex = () => {
       selector: row => row.timestamp,
       sortable: true,
     },
-    // {
-    //   name: 'Actions',
-    //   // The 'cell' property is a render function that receives the entire row object
-    //   cell: (row) => (
-    //     <>
-    //       {/* Pass the row data to your handler function */}
-    //       <button 
-    //         onClick={() => handleEdit(row)} 
-    //         style={{ marginRight: '8px', cursor: 'pointer' }}
-    //       >
-    //         Edit
-    //       </button>
-    //       <button 
-    //         onClick={() => handleDelete(row)}
-    //         style={{ cursor: 'pointer' }}
-    //       >
-    //         Delete
-    //       </button>
-    //     </>
-    //   ),
-    //   // Setting 'ignoreRowClick' is important so the button click doesn't also trigger a row click event
-    //   ignoreRowClick: true, 
-    //   allowOverflow: true, // Allows the cell content to overflow (useful for buttons)
-    //   button: true, // Optional: for styling purposes in some libraries
-    // },
+    
   ];
 
+
+  
+    const columns2 = useMemo(
+      () => [
+      { header: 'Id', accessorKey: 'id' },
+      { 
+        header: 'Role',
+        accessorKey: 'action',
+        cell: ({ getValue } ) => (
+          renderAction(getValue())
+          
+        ),
+  
+       },
+      { header: 'User', accessorKey: 'user_email' },
+      { header: 'Details', accessorKey: 'details' },
+      { header: 'Role', accessorKey: 'role' },
+      { header: 'Timestamp', accessorKey: 'timestamp' },
+      
+      
+      ],
+      []
+    );
   
    
 
@@ -173,9 +173,9 @@ const AuditIndex = () => {
                               <CCardBody>
 
 
-                                <CustomDatatable data={users} columns={columns} filterColumn={'action'}/>
+                                {/* <CustomDatatable data={users} columns={columns} filterColumn={'action'}/> */}
 
-                               
+                                <CustomDatatable2 columns={columns2} data={users} />
             
             
             

@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react'
+import React, {useState, useEffect, useMemo} from 'react'
 import {useNavigate} from 'react-router-dom'
 
 import {
@@ -41,6 +41,7 @@ import { getLoginUser } from '../../../store/authReducer'
 import { canEdit } from '../../../auth/AccessProvider'
 import { RingLoader } from 'react-spinners'
 import { removeSecondsFromDatetime } from '../../../utility/commonFunctions'
+import CustomDatatable2 from '../../../components/datatable/CustomDatatable2'
 
 const PendingApprovels = () => {
 
@@ -99,6 +100,51 @@ const PendingApprovels = () => {
     }
   
 
+    
+    const columns2 = useMemo(
+      () => [
+      { header: 'Id', accessorKey: 'id' },
+      { header: 'Type', accessorKey: 'type' },
+      { header: 'Requester Email', accessorKey: 'requester_email' },
+      { 
+        header: 'Requested On',
+        accessorKey: 'requested_on',
+        cell: ({ getValue } ) => (
+          removeSecondsFromDatetime(getValue())
+        ),
+      },
+      { header: 'Db Type', accessorKey: 'db_type' },
+      { header: 'Table Name', accessorKey: 'table_name' },
+      { header: 'Column Name', accessorKey: 'column_name' },
+      { header: 'Status', accessorKey: 'status' },
+      { 
+        header: 'Action',
+        accessorKey: 'status',
+        cell: ({row}) => {
+          return (
+            
+            
+            <div className='table-action-icons'>
+               <div className='table-action-icons-pendingapprvl'>
+                    <button type="button" className="btn btn-success mb-2 mr-2 btn-list-action" onClick={() => approveRequest(row.original, 'approve')}>
+                      <CIcon icon={cilCheckCircle} />
+                    </button>
+                    <button type="button" className="btn btn-danger btn-list-action" onClick={() => approveRequest(row.original, 'reject')}>
+                        <CIcon icon={cilXCircle} />
+                    </button>
+                </div>
+                
+            </div>
+         
+          )
+        }
+      },
+      
+      
+      ],
+      []
+    );
+    
     
         
       const columns = [
@@ -203,10 +249,9 @@ const PendingApprovels = () => {
             <CCard className="mb-4">
                               <CCardBody>
 
-                                 <CustomDatatable data={approvels} columns={columns}/>
+                                {/* <CustomDatatable data={approvels} columns={columns}/> */}
             
-                                
-            
+                                <CustomDatatable2 columns={columns2} data={approvels} />
             
             
                               </CCardBody>

@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react'
+import React, {useState, useEffect, useMemo} from 'react'
 import {useNavigate} from 'react-router-dom'
 
 import {
@@ -46,6 +46,7 @@ import { canEdit } from '../../../auth/AccessProvider'
 import { RingLoader } from 'react-spinners'
 import CopyButton from '../../../components/common/CopyButton'
 import { removeSecondsFromDatetime } from '../../../utility/commonFunctions'
+import CustomDatatable2 from '../../../components/datatable/CustomDatatable2'
 
 const MyRequests = () => {
 
@@ -114,73 +115,126 @@ const MyRequests = () => {
   
     
         
-      const columns = [
-        {
-          name: 'Id',
-          selector: row => row.id,
-          sortable: true,
-          grow: 1,
-        },
-        {
-          name: 'Database Name',
-          selector: row => row.db_name,
-          sortable: true,
-          grow: 1,
-        },
-        {
-          name: 'Db Type',
-          selector: row => row.db_type,
-          sortable: true,
-          grow: 1,
-        },
+      // const columns = [
+      //   {
+      //     name: 'Id',
+      //     selector: row => row.id,
+      //     sortable: true,
+      //     grow: 1,
+      //   },
+      //   {
+      //     name: 'Database Name',
+      //     selector: row => row.db_name,
+      //     sortable: true,
+      //     grow: 1,
+      //   },
+      //   {
+      //     name: 'Db Type',
+      //     selector: row => row.db_type,
+      //     sortable: true,
+      //     grow: 1,
+      //   },
        
-        {
-          name: 'Requested On',
-          selector: row => removeSecondsFromDatetime(row.requested_on),
-          sortable: true,
-          grow: 1,
-        },
-        {
-          name: 'Requester Email',
-          selector: row => row.requester_email,
-          sortable: true,
-           grow: 1,
-        },
+      //   {
+      //     name: 'Requested On',
+      //     selector: row => removeSecondsFromDatetime(row.requested_on),
+      //     sortable: true,
+      //     grow: 1,
+      //   },
+      //   {
+      //     name: 'Requester Email',
+      //     selector: row => row.requester_email,
+      //     sortable: true,
+      //      grow: 1,
+      //   },
        
-        {
-          name: 'Status',
-          selector: row => row.status,
-          sortable: true,
-          grow: 1,
-        },
+      //   {
+      //     name: 'Status',
+      //     selector: row => row.status,
+      //     sortable: true,
+      //     grow: 1,
+      //   },
        
-        // {
-        //   name: 'Db Type',
-        //   selector: row => row,
-        //   sortable: true,
-        //   cell: (row) => (
-        //     getUserRole(row)
-        //   ),
-        // },
+      //   // {
+      //   //   name: 'Db Type',
+      //   //   selector: row => row,
+      //   //   sortable: true,
+      //   //   cell: (row) => (
+      //   //     getUserRole(row)
+      //   //   ),
+      //   // },
         
+      //   {
+      //     name: '',
+      //     // The 'cell' property is a render function that receives the entire row object
+      //     // cellClassName: 'action-btns-col', 
+      //     grow: 2,
+      //     selector: row => row.status,
+      //     cell: (row) => (
+      //         // '  View Password'
+      //         <button type="button" className="btn btn-success mb-2 mr-2" onClick={() => showPassword(row)}>
+      //                  View Password
+      //                </button>
+          
+      //     ),
+      //    ignoreRowClick: true, 
+      //     allowOverflow: true, // Allows the cell content to overflow (useful for buttons)
+          
+      //   },
+      // ];
+    
+        
+      const columns2 = useMemo(
+            () => [
         {
-          name: '',
-          // The 'cell' property is a render function that receives the entire row object
-          // cellClassName: 'action-btns-col', 
-          grow: 2,
-          selector: row => row.status,
-          cell: (row) => (
-              // '  View Password'
-              <button type="button" className="btn btn-success mb-2 mr-2" onClick={() => showPassword(row)}>
+          header: 'Id',
+          accessorKey: 'id',
+          size: 80,
+        },
+        {
+          header: 'Database Name',
+          accessorKey: 'db_name',
+        },
+        {
+          header: 'Db Type',
+          accessorKey: 'db_type',
+        },
+       
+        { 
+          header: 'Requested On',
+          accessorKey: 'requested_on',
+          cell: ({ getValue } ) => (
+            removeSecondsFromDatetime(getValue())
+          ),
+        },
+        {
+          header: 'Requester Email',
+          accessorKey: 'requester_email',
+        },
+       
+        {
+          header: 'Status',
+          accessorKey: 'status',
+        },
+       
+        { 
+                header: ' ',
+                accessorKey: 'status',
+                size: 130,
+                
+                cell: ({row}) => {
+                  return (
+                    <button type="button" className="btn btn-success mb-2 mr-2" onClick={() => showPassword(row.original)}>
                        View Password
                      </button>
           
-          ),
-         ignoreRowClick: true, 
-          allowOverflow: true, // Allows the cell content to overflow (useful for buttons)
-          
-        },
-      ];
+                  )
+                }
+              },
+        
+       
+      ], []
+    )
     
     
    
@@ -198,7 +252,8 @@ const MyRequests = () => {
                               
                               <CCardBody>
 
-                                 <CustomDatatable data={approvels} columns={columns}/>
+                                 {/* <CustomDatatable data={approvels} columns={columns}/> */}
+                                 <CustomDatatable2 columns={columns2} data={approvels} />
             
                                 
             

@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react'
+import React, {useState, useEffect, useMemo} from 'react'
 import {useNavigate} from 'react-router-dom'
 
 import {
@@ -39,6 +39,7 @@ import { useAppSelector } from '../../../store/hooks'
 import { getLoginUser } from '../../../store/authReducer'
 import { accessList, canEdit, hasAccess } from '../../../auth/AccessProvider'
 import { RingLoader } from 'react-spinners'
+import CustomDatatable2 from '../../../components/datatable/CustomDatatable2'
 
 const UserIndex = () => {
 
@@ -69,6 +70,7 @@ const UserIndex = () => {
     }, [])
   
     const editUser = (user) => {
+      console.log('user', user)
         // alert('fdsfds')
         navigate('/userForm',  { state: { user: user } })
 
@@ -76,6 +78,7 @@ const UserIndex = () => {
 
     const deleteSelectedUser = (user) => {
         // alert('fdsfds')
+      setLoading(true)
       let temp = {
           id: user.id,
           email:user.email,
@@ -87,14 +90,14 @@ const UserIndex = () => {
           console.log('response', response)
           // console.log('response.data.result', response.data.result)
           // setVisibleSuccess(true)
-          // setLoading(false)
+          setLoading(false)
           console.log('login page response', response)
           alert('User Deleted')
           fetchUsers()
             
           // setLoading(false)
         }).catch((error) => {
-         
+          setLoading(false)
           alert('Error :  ' + error.response?.data?.message)
           // setErrorMessage('Wrong email or password')
         })
@@ -102,10 +105,10 @@ const UserIndex = () => {
     }
     
 
-    const getUserRole = (row) => {
-        if(row.role == 'Administrator')
+    const getUserRole = (role) => {
+        if(role == 'Administrator')
             return <CBadge color="primary">Administrator</CBadge>
-        else if(row.role == 'Editor')
+        else if(role == 'Editor')
             return <CBadge color="success">Editor</CBadge>
         else 
             return <CBadge color="warning">Viewer</CBadge>
@@ -113,47 +116,77 @@ const UserIndex = () => {
 
 
     
-  const columns = [
-    {
-      name: 'Id',
-      selector: row => row.id,
-      sortable: true,
-      maxWidth: '20px'
-    },
-    {
-      name: 'Email',
-      selector: row => row.email,
-      sortable: true,
-      maxWidth: '300px'
+  // const columns = [
+  //   {
+  //     name: 'Id',
+  //     selector: row => row.id,
+  //     sortable: true,
+  //     maxWidth: '20px'
+  //   },
+  //   {
+  //     name: 'Email',
+  //     selector: row => row.email,
+  //     sortable: true,
+  //     maxWidth: '300px'
       
-    },
+  //   },
    
-    {
-      name: 'Role',
-      selector: row => row,
-      sortable: true,
-      cell: (row) => (
-        getUserRole(row)
-      ),
-      maxWidth: '200px'
-    },
+  //   {
+  //     name: 'Role',
+  //     selector: row => row,
+  //     sortable: true,
+  //     cell: (row) => (
+  //       getUserRole(row)
+  //     ),
+  //     maxWidth: '200px'
+  //   },
     
-    {
-      name: 'Action',
-      // The 'cell' property is a render function that receives the entire row object
-      cell: (row) => (
+  //   {
+  //     name: 'Action',
+  //     // The 'cell' property is a render function that receives the entire row object
+  //     cell: (row) => (
         
-        <div className='table-action-icons'>
-          {hasAccess(loggedUser.role, accessList.canEditUsers) && <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => editUser(row)} /> }
-          {hasAccess(loggedUser.role, accessList.canDeleteUsers) && <CIcon icon={cilXCircle} customClassName="nav-icon" onClick={() => deleteSelectedUser(row)}/>}
-        </div>
+  //       <div className='table-action-icons'>
+  //         {hasAccess(loggedUser.role, accessList.canEditUsers) && <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => editUser(row)} /> }
+  //         {hasAccess(loggedUser.role, accessList.canDeleteUsers) && <CIcon icon={cilXCircle} customClassName="nav-icon" onClick={() => deleteSelectedUser(row)}/>}
+  //       </div>
+  //     ),
+  //     // Setting 'ignoreRowClick' is important so the button click doesn't also trigger a row click event
+  //     ignoreRowClick: true, 
+  //     allowOverflow: true, // Allows the cell content to overflow (useful for buttons)
+  //     button: true, // Optional: for styling purposes in some libraries
+  //   },
+  // ];
+
+  const columns2 = useMemo(
+    () => [
+    { header: 'Id', accessorKey: 'id' },
+    { header: 'Email', accessorKey: 'email' },
+    { 
+      header: 'Role',
+      accessorKey: 'role',
+      cell: ({ getValue } ) => (
+        getUserRole(getValue())
       ),
-      // Setting 'ignoreRowClick' is important so the button click doesn't also trigger a row click event
-      ignoreRowClick: true, 
-      allowOverflow: true, // Allows the cell content to overflow (useful for buttons)
-      button: true, // Optional: for styling purposes in some libraries
-    },
-  ];
+
+     },
+     {
+      header: 'Action',
+      cell: ({row }) => {
+        return (
+          <div className='table-action-icons'>
+            {hasAccess(loggedUser.role, accessList.canEditUsers) && <CIcon icon={cilPen} customClassName="nav-icon" onClick={() => editUser(row.original)} /> }
+            {hasAccess(loggedUser.role, accessList.canDeleteUsers) && <CIcon icon={cilXCircle} customClassName="nav-icon" onClick={() => deleteSelectedUser(row.original)}/>}
+          </div>
+        )
+      }
+     }
+    
+    ],
+    []
+  );
+  
+ 
 
 
   
@@ -184,7 +217,9 @@ const UserIndex = () => {
                                 
                                   <br />
                                   
-                                  <CustomDatatable data={users} columns={columns} filterColumn={'email'} />
+                                  {/* <CustomDatatable data={users} columns={columns} filterColumn={'email'} /> */}
+
+                                  <CustomDatatable2 columns={columns2} data={users} />
 
                                 
               
