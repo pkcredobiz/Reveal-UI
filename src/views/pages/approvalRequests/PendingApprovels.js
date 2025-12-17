@@ -119,7 +119,6 @@ const PendingApprovels = () => {
       { header: 'Status', accessorKey: 'status' },
       { 
         header: 'Action',
-        accessorKey: 'status',
         cell: ({row}) => {
           return (
             

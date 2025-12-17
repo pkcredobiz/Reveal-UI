@@ -219,7 +219,6 @@ const MyRequests = () => {
        
         { 
                 header: ' ',
-                accessorKey: 'status',
                 size: 130,
                 
                 cell: ({row}) => {

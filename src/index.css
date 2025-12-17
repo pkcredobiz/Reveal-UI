@@ -199,6 +199,12 @@
     
 }
 
+.search-input-2 {
+     border: 1px solid #ced4da;
+    border-radius: 20px; 
+    padding-left: 6px !important;
+}
+
 
 .clear-button {
     height: 28px;

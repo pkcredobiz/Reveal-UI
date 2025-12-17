@@ -66,11 +66,26 @@ function ColumnFilter({ column }) {
   const columnFilterValue = column.getFilterValue()
 
   return (
+
+    //  <div class="search-container">
+    //       <input
+    //         id="search"
+    //         type="text"
+    //         placeholder={`Filter...`}
+    //         aria-label="Search Input"
+    //         value={columnFilterValue ?? ""}
+    //         onChange={(e) => column.setFilterValue(e.target.value)}
+    //         className='search-input'
+    //       />
+          
+    //     </div>
+
     <input
       type="text"
       value={columnFilterValue ?? ""}
       onChange={(e) => column.setFilterValue(e.target.value)}
       placeholder={`Filter...`}
+      className='search-input-2'
       style={{
         width: "100%",
         padding: "4px",
