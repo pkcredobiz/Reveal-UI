@@ -1,0 +1,52 @@
+.card-soft {
+    background: #fff;
+    border: 1px solid #e7e9f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(20,20,43,.04);
+}
+.kpi-card {
+    padding: 18px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    min-height: 86px;
+}
+.kpi-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #fff;
+}
+.badge-soft {
+    border-radius: 999px;
+    padding: 7px 10px;
+    font-weight: 700;
+    font-size: .82rem;
+}
+.badge-drift {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    color: #9a3412;
+}
+.badge-clean {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+}
+.pill {
+    border: 1px solid #e7e9f0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    background: #fff;
+    cursor: pointer;
+}
+.pill.active {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    color: #1d4ed8;
+}

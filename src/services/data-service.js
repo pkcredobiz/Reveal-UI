@@ -26,6 +26,7 @@ export function getProcessTables(params) {
     })
 }
 
+
 export function getScanResultByFile(params) {
     
     return new Promise((resolve, reject) => {
@@ -78,6 +79,30 @@ export function getProcessTablesSelected(dbName) {
         });
     })
 }
+
+export function getDbSchemdaDrifts(dbName) {
+    
+    return new Promise((resolve, reject) => {
+        console.log('apiUrls.processTables', dbName)
+        CustomAxios.get(apiUrls.getDbSchemdaDrifts,  { params: {db: dbName }  }).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
 
 
 export function getDatabaseList() {
@@ -493,6 +518,80 @@ export const dbListApi = createApi({
     }),
   }),
 })
+
+
+
+export function getMetadataTables(dbName) {
+    
+    return new Promise((resolve, reject) => {
+        console.log('apiUrls.processTables', dbName)
+        CustomAxios.get(apiUrls.getMetadataTables,  { params: {db: dbName }  }).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
+export function getMetadataSync(dbName) {
+    
+    return new Promise((resolve, reject) => {
+        console.log('apiUrls.processTables', dbName)
+        CustomAxios.get(apiUrls.getMetadataSync,  { params: {db: dbName }  }).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
+
+export function syncMetadata() {
+    
+    return new Promise((resolve, reject) => {
+       
+        
+        let temp = {
+            temp:'',
+            
+        }
+        
+        CustomAxios.post(apiUrls.syncMetadata, temp).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+
+        });
+    })
+}
+
 
 
 

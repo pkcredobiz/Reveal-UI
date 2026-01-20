@@ -22,5 +22,9 @@ export const apiUrls = {
     getListDbRequestsUrl : apiBaseUrl + `myDbAccessRequests`,
     getRequestedDbPasswordUrl : apiBaseUrl + `showPassword`,
     getAccessTokenWithRefreshTokenUrl : apiBaseUrl + `auth/refresh`,
+    getDbSchemdaDrifts : apiBaseUrl + `schemaDrift/history`,
+    getMetadataTables : apiBaseUrl + `metadata/tables`,
+    getMetadataSync : apiBaseUrl + `metadata/sync/status`,
+    syncMetadata : apiBaseUrl + `metadata/sync`,
     
 }

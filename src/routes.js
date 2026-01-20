@@ -8,6 +8,10 @@ const UserForm = React.lazy(() => import('./views/pages/user/UserForm'))
 const AuditIndex = React.lazy(() => import('./views/pages/audit/AuditIndex'))
 const PendingApprovels = React.lazy(() => import('./views/pages/approvalRequests/PendingApprovels'))
 const MyRequests = React.lazy(() => import('./views/pages/approvalRequests/MyRequests'))
+const SchemaDrift = React.lazy(() => import('./views/pages/schemaDrift/SchemaDrift'))
+
+const MetadataTables = React.lazy(() => import('./views/pages/metadata/MetadataTables'))
+const MetadataSync = React.lazy(() => import('./views/pages/metadata/MetadataSync'))
 
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
@@ -69,6 +73,10 @@ const routes = [
   { path: '/userForm', name: 'userForm', roles:[ roles.admin, roles.editor], element: UserForm },
   { path: '/auditIndex', name: 'Audit Index', roles:[ roles.admin], element: AuditIndex },
   { path: '/pendingApprovels', name: 'Pending Approvels', roles:[ roles.admin], element: PendingApprovels },
+  { path: '/schemaDrift', name: 'Schema Drift', roles:[ roles.admin], element: SchemaDrift },
+  { path: '/metadataTables', name: 'Metadata Tables', roles:[ roles.admin], element: MetadataTables },
+  { path: '/metadataSync', name: 'Metadata Sync', roles:[ roles.admin], element: MetadataSync },
+
 
 
 

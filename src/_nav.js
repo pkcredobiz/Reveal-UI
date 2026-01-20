@@ -14,6 +14,11 @@ import {
   cilSpeedometer,
   cilUser,
   cilCheckCircle,
+  cilLayers,
+  cilHistory,
+  cilSync,
+  cilTablet,
+  cilSearch,
 } from '@coreui/icons'
 import { CNavGroup, CNavItem, CNavTitle } from '@coreui/react'
 import { roles } from './resources/project-constants'
@@ -73,6 +78,55 @@ const _nav = [
     permission: accessList.canViewApprovels
     
   },
+  
+  {
+    component: CNavItem,
+    name: 'SchemaDrift',
+    to: '/schemaDrift',
+    icon: <CIcon icon={cilCheckCircle} customClassName="nav-icon" />,
+    permission: accessList.canViewApprovels
+    
+  },
+
+  {
+    component: CNavGroup,
+    name: 'Metadata',
+    to: '/metadata',
+    icon: <CIcon icon={cilLayers} customClassName="nav-icon" />,
+    items: [
+      {
+        component: CNavItem,
+        name: 'Tables',
+        to: '/metadataTables',
+        icon: <CIcon icon={cilTablet} customClassName="nav-icon" />,
+      },
+      {
+        component: CNavItem,
+        name: 'Search',
+        to: '/metadata/search',
+        icon: <CIcon icon={cilSearch} customClassName="nav-icon" />,
+      },
+      {
+        component: CNavItem,
+        name: 'Lineage',
+        to: '/metadata/lineage',
+        icon: <CIcon icon={cilLayers} customClassName="nav-icon" />,
+      },
+      {
+        component: CNavItem,
+        name: 'Sync',
+        to: '/metadataSync',
+        icon: <CIcon icon={cilSync} customClassName="nav-icon" />,
+      },
+      {
+        component: CNavItem,
+        name: 'Audit Trail',
+        to: '/metadata/audit-trail',
+        icon: <CIcon icon={cilHistory} customClassName="nav-icon" />,
+      },
+    ],
+  },
+
   
 
 ]

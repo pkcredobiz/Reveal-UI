@@ -76,6 +76,15 @@ const UserIndex = () => {
 
     }
 
+    //  useEffect(() => {
+      
+    //       // fetchDbList()
+    //       console.log('useEffect loading', isFetching)
+    //       setLoading(isFetching)
+    
+    //   }, [isFetching])
+    
+
     const deleteSelectedUser = (user) => {
         // alert('fdsfds')
       setLoading(true)

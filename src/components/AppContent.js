@@ -70,6 +70,14 @@ const AppContent = () => {
     }, [tokenStatus])
     
 
+    // To disable tempraroy authentication token
+    // useEffect(() => { 
+    //   setIsValid(true) 
+    //   setIsLoading(false)
+    // }, [] )
+    
+    // ENd here
+
     console.log('isLoggedIn', isLoggedIn)
     // if(!isLoggedIn)
     // {
