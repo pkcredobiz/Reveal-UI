@@ -544,6 +544,30 @@ export function getMetadataTables(dbName) {
     })
 }
 
+
+export function getMetadataTableDetail(params) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.get(apiUrls.getMetadataTableDetail,  { params: params  }).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
 export function getMetadataSync(dbName) {
     
     return new Promise((resolve, reject) => {

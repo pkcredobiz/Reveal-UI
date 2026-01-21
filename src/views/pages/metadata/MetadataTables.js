@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useState, useEffect  } from 'react'
 import {
   CButton,
   CCard,
@@ -13,7 +13,7 @@ import {
 import CIcon from '@coreui/icons-react'
 import { cilMagnifyingGlass } from '@coreui/icons'
 import './index.css'
-import { getMetadataTables,  useGetDbListQuery } from '../../../services/data-service'
+import { getMetadataTables,  useGetDbListQuery, getMetadataTableDetail } from '../../../services/data-service'
 import Select from 'react-select';
 import CustomDatatable2 from '../../../components/datatable/CustomDatatable2'
 import { RingLoader } from 'react-spinners'
@@ -122,7 +122,15 @@ const MetadataTables = () => {
           <div className="card-soft p-3">
            
 
-             <CustomDatatable2 columns={columns2} data={SchemaDrift} />
+            <CustomDatatable2 
+              columns={columns2}
+              data={SchemaDrift} 
+              renderSubComponent={({ row }) => (
+                console.log("Row in Subcomponent:", row),
+                <MetadataDetails row={row} database={dbSelected.db_name} />
+              )}
+
+            />
 
 
           </div>
@@ -149,6 +157,104 @@ const MetadataTables = () => {
     </div>
   )
 }
+
+
+const MetadataDetails = ({ row, database }) => {
+  const [loading, setLoading] = useState(true);
+  const [details, setDetails] = useState(null);
+  const [error, setError] = useState(null);
+
+  const getTableDetail = () => {
+      setLoading(true)
+      let temp = {
+        db: database,
+        table_name: row.original.name
+      }
+      getMetadataTableDetail(temp).then((response) => {
+        setLoading(false)
+        console.log("Schema Drift Response:", response?.data?.data)
+        setDetails(response?.data?.data)
+        console.log("Schema Drift Response tables:",   response?.data?.tables)
+
+        // setLoading(false)
+      }).error((err) => {
+        setError("Failed to load metadata. Please try again.");
+      })
+  }
+
+
+  useEffect(() => {
+    const fetchTableDetails = async () => {
+      getTableDetail()
+    };
+
+    fetchTableDetails();
+  }, [row.id]); // Re-run if the row ID changes
+
+  // 1. Loading State
+  if (loading) {
+    return (
+      <div className="loader-container">
+        <div className="spinner"></div>
+        <p>Fetching metadata...</p>
+      </div>
+    );
+  }
+
+  // 2. Error State
+  if (error) {
+    return <div className="error-message">{error}</div>;
+  }
+
+  // 3. Success State (Data loaded)
+  return (
+    <div className="metadata-container">
+      <div className="metadata-header">
+        <h3>Table: {details?.tableName || row.original.name}</h3>
+        <div className="owner-info">
+          <strong>Owner:</strong> {details?.owner || "N/A"}
+          {details?.tags?.map(tag => (
+            <span key={tag} className="badge">{tag}</span>
+          ))}
+        </div>
+        <div className="stats-row">
+          Rows: {details?.rowCount} | Size: {details?.size} | Last Updated: {details?.lastUpdated}
+        </div>
+      </div>
+
+      <div className="columns-section">
+        <h4>Columns</h4>
+        <table className="inner-table">
+          <thead>
+            <tr>
+              <th>Column Name</th>
+              <th>Data Type</th>
+              <th>Nullable</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            {details?.columns?.map((col, i) => (
+              <tr key={i}>
+                <td>{col.name}</td>
+                <td>{col.type}</td>
+                <td>{col.nullable}</td>
+                <td>{col.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="action-footer">
+        <button className="btn-purple">View Lineage</button>
+        <button className="btn-purple">Edit Metadata</button>
+        <button className="btn-purple">View Samples</button>
+        <button className="btn-purple">Quality Report</button>
+      </div>
+    </div>
+  );
+};
 
 
 export default MetadataTables

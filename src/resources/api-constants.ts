@@ -26,5 +26,6 @@ export const apiUrls = {
     getMetadataTables : apiBaseUrl + `metadata/tables`,
     getMetadataSync : apiBaseUrl + `metadata/sync/status`,
     syncMetadata : apiBaseUrl + `metadata/sync`,
+    getMetadataTableDetail : apiBaseUrl + `metadata/tabledetails`,
     
 }

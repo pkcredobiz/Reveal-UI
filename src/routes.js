@@ -12,6 +12,7 @@ const SchemaDrift = React.lazy(() => import('./views/pages/schemaDrift/SchemaDri
 
 const MetadataTables = React.lazy(() => import('./views/pages/metadata/MetadataTables'))
 const MetadataSync = React.lazy(() => import('./views/pages/metadata/MetadataSync'))
+const SqlLinting = React.lazy(() => import('./views/pages/metadata/SqlLinting'))
 
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
@@ -76,6 +77,7 @@ const routes = [
   { path: '/schemaDrift', name: 'Schema Drift', roles:[ roles.admin], element: SchemaDrift },
   { path: '/metadataTables', name: 'Metadata Tables', roles:[ roles.admin], element: MetadataTables },
   { path: '/metadataSync', name: 'Metadata Sync', roles:[ roles.admin], element: MetadataSync },
+  { path: '/sqlLinting', name: 'SQL Linting', roles:[ roles.admin], element: SqlLinting },
 
 
 

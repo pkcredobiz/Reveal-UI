@@ -121,7 +121,13 @@ const _nav = [
       {
         component: CNavItem,
         name: 'Audit Trail',
-        to: '/metadata/audit-trail',
+        to: '/audit-trail',
+        icon: <CIcon icon={cilHistory} customClassName="nav-icon" />,
+      },
+      {
+        component: CNavItem,
+        name: 'SQL Linting',
+        to: '/sqlLinting',
         icon: <CIcon icon={cilHistory} customClassName="nav-icon" />,
       },
     ],

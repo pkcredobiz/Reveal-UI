@@ -1,11 +1,4 @@
-// import React, { useState, useEffect, useMemo } from 'react';
-// import {
-//   useReactTable,
-//   getCoreRowModel,
-//   getFilteredRowModel,
-//   getPaginationRowModel,
-//   flexRender,
-// } from '@tanstack/react-table';
+
 import './datatable.css'
 
 function DebouncedInput({
@@ -46,40 +39,13 @@ function DebouncedInput({
 }
 
 
-// const DATA = [
-//   { id: 1, firstName: 'Tanner', lastName: 'Linsley', age: 24, status: 'In Relationship' },
-//   { id: 2, firstName: 'Tandy', lastName: 'Miller', age: 40, status: 'Single' },
-//   { id: 3, firstName: 'Joe', lastName: 'Dirte', age: 45, status: 'Complicated' },
-//   { id: 4, firstName: 'Kevin', lastName: 'Vandy', age: 24, status: 'Single' },
-//   { id: 5, firstName: 'Kieran', lastName: 'Gentry', age: 34, status: 'Single' },
-//   { id: 6, firstName: 'Bob', lastName: 'Smith', age: 52, status: 'Married' },
-//   { id: 7, firstName: 'Alice', lastName: 'Johnson', age: 29, status: 'Single' },
-//   { id: 8, firstName: 'Charlie', lastName: 'Brown', age: 22, status: 'In Relationship' },
-//   { id: 9, firstName: 'David', lastName: 'Williams', age: 35, status: 'Married' },
-//   { id: 10, firstName: 'Eve', lastName: 'Davis', age: 31, status: 'Complicated' },
-//   { id: 11, firstName: 'Frank', lastName: 'Miller', age: 41, status: 'Single' },
-//   { id: 12, firstName: 'Grace', lastName: 'Wilson', age: 28, status: 'Married' },
-// ];
-
 
 function ColumnFilter({ column }) {
   const columnFilterValue = column.getFilterValue()
 
   return (
 
-    //  <div class="search-container">
-    //       <input
-    //         id="search"
-    //         type="text"
-    //         placeholder={`Filter...`}
-    //         aria-label="Search Input"
-    //         value={columnFilterValue ?? ""}
-    //         onChange={(e) => column.setFilterValue(e.target.value)}
-    //         className='search-input'
-    //       />
-          
-    //     </div>
-
+ 
     <input
       type="text"
       value={columnFilterValue ?? ""}
@@ -97,23 +63,67 @@ function ColumnFilter({ column }) {
 }
 
 
-import React from "react"
+import React, { useMemo, useState  } from "react"
 import {
   useReactTable,
   getCoreRowModel,
   getFilteredRowModel,
   getPaginationRowModel,
+  getExpandedRowModel, 
   flexRender,
 } from "@tanstack/react-table"
 
-export default function CustomDatatable2({ data, columns }) {
+export default function CustomDatatable2({ data, columns, renderSubComponent }) {
+
+  const [expanded, setExpanded] = useState({})
+
+  const tableColumns = useMemo(() => {
+    if (!renderSubComponent) return columns;
+
+    return [
+      ...columns,
+      {
+        id: "expander",
+        header: () => null,
+        size: 40,
+        cell: ({ row }) => (
+          <button
+            type="button"
+            // onClick={() => setExpanded(row.getIsExpanded() ? {} : { [row.id]: true })}
+            onClick={row.getToggleExpandedHandler()}
+            style={{ cursor: "pointer", background: "none", border: "none" }}
+          >
+            {row.getIsExpanded() ? (
+              
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21l-12-18h24z"/>
+              </svg>
+            ) : (
+              
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12l-18 12v-24z"/>
+              </svg>
+            )}
+          </button>
+        )
+      },
+      
+    ];
+  }, [columns, renderSubComponent]);
+
   const table = useReactTable({
     data,
-    columns,
-    state: {},
-    getCoreRowModel: getCoreRowModel(),
+    columns: tableColumns,
+    state: {
+      expanded,
+    },
+    onExpandedChange: setExpanded,
+   getCoreRowModel: getCoreRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
+    getExpandedRowModel: getExpandedRowModel(), 
+    getRowCanExpand: () => !!renderSubComponent,
+    getRowId: (row) => row.id,
   })
 
   return (
@@ -156,24 +166,38 @@ export default function CustomDatatable2({ data, columns }) {
 
         <tbody>
           {table.getRowModel().rows.map((row) => (
-            <tr key={row.id}>
-              {row.getVisibleCells().map((cell) => (
-                <td
-                  key={cell.id}
-                  style={{
-                    padding: "8px",
-                    borderBottom: "1px solid #eee",
-                    width: cell.column.getSize(),
-                  }}
-                  
-                >
-                  {flexRender(
-                    cell.column.columnDef.cell,
-                    cell.getContext()
-                  )}
-                </td>
-              ))}
-            </tr>
+            <>
+              <tr key={row.id}>
+                {row.getVisibleCells().map((cell) => (
+                  <td
+                    key={cell.id}
+                    style={{
+                      padding: "8px",
+                      borderBottom: "1px solid #eee",
+                      width: cell.column.getSize(),
+                    }}
+                    
+                  >
+                    {flexRender(
+                      cell.column.columnDef.cell,
+                      cell.getContext()
+                    )}
+                  </td>
+                ))}
+              </tr>
+
+            
+                {row.getIsExpanded() && (
+                  <tr>
+                    {/* This cell spans all columns */}
+                    <td colSpan={row.getVisibleCells().length} style={{ padding: "10px", background: "#f1f1f1" }}>
+                      {renderSubComponent({ row })}
+                    </td>
+                  </tr>
+                )}
+
+              </>
+
           ))}
         </tbody>
       </table>
