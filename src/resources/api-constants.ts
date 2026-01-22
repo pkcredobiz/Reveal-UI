@@ -27,5 +27,9 @@ export const apiUrls = {
     getMetadataSync : apiBaseUrl + `metadata/sync/status`,
     syncMetadata : apiBaseUrl + `metadata/sync`,
     getMetadataTableDetail : apiBaseUrl + `metadata/tabledetails`,
+    getSqlReview : apiBaseUrl + `sql/review`,
+    approveSqlLint : apiBaseUrl + `sql/review/decision`,
+    getSqlLintingList : apiBaseUrl + `sql/get-reviews`,
+    getSqlLintDetail : apiBaseUrl + `sql/get-review-by-id`,
     
 }

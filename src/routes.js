@@ -12,7 +12,8 @@ const SchemaDrift = React.lazy(() => import('./views/pages/schemaDrift/SchemaDri
 
 const MetadataTables = React.lazy(() => import('./views/pages/metadata/MetadataTables'))
 const MetadataSync = React.lazy(() => import('./views/pages/metadata/MetadataSync'))
-const SqlLinting = React.lazy(() => import('./views/pages/metadata/SqlLinting'))
+const SqlLinting = React.lazy(() => import('./views/pages/sqlLinting/SqlLinting'))
+const SqlLintingList = React.lazy(() => import('./views/pages/sqlLinting/SqlLintingList'))
 
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
 const Colors = React.lazy(() => import('./views/theme/colors/Colors'))
@@ -78,6 +79,7 @@ const routes = [
   { path: '/metadataTables', name: 'Metadata Tables', roles:[ roles.admin], element: MetadataTables },
   { path: '/metadataSync', name: 'Metadata Sync', roles:[ roles.admin], element: MetadataSync },
   { path: '/sqlLinting', name: 'SQL Linting', roles:[ roles.admin], element: SqlLinting },
+  { path: '/sqlLintingList', name: 'SQL Linting List', roles:[ roles.admin], element: SqlLintingList },
 
 
 

@@ -36,7 +36,11 @@ const MetadataTables = () => {
 
   const getDatabaseDrift = (db) => {
       setLoading(true)
-      getMetadataTables(dbSelected.db_name).then((response) => {
+      let params = {
+        db: dbSelected.db_name,
+        dbtype : dbSelected.db_type,
+      } 
+      getMetadataTables( params).then((response) => {
         setLoading(false)
         console.log("Schema Drift Response:", response?.data)
         setSchemaDrift(response?.data?.tables)
@@ -127,7 +131,7 @@ const MetadataTables = () => {
               data={SchemaDrift} 
               renderSubComponent={({ row }) => (
                 console.log("Row in Subcomponent:", row),
-                <MetadataDetails row={row} database={dbSelected.db_name} />
+                <MetadataDetails row={row} database={dbSelected} />
               )}
 
             />
@@ -167,7 +171,8 @@ const MetadataDetails = ({ row, database }) => {
   const getTableDetail = () => {
       setLoading(true)
       let temp = {
-        db: database,
+        db: database.db_name,
+        dbtype : database.db_type,
         table_name: row.original.name
       }
       getMetadataTableDetail(temp).then((response) => {
@@ -189,9 +194,9 @@ const MetadataDetails = ({ row, database }) => {
     };
 
     fetchTableDetails();
-  }, [row.id]); // Re-run if the row ID changes
+  }, [row.id]); 
 
-  // 1. Loading State
+
   if (loading) {
     return (
       <div className="loader-container">
@@ -201,12 +206,12 @@ const MetadataDetails = ({ row, database }) => {
     );
   }
 
-  // 2. Error State
+  
   if (error) {
     return <div className="error-message">{error}</div>;
   }
 
-  // 3. Success State (Data loaded)
+  
   return (
     <div className="metadata-container">
       <div className="metadata-header">

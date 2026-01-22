@@ -521,11 +521,11 @@ export const dbListApi = createApi({
 
 
 
-export function getMetadataTables(dbName) {
+export function getMetadataTables(params ) {
     
     return new Promise((resolve, reject) => {
-        console.log('apiUrls.processTables', dbName)
-        CustomAxios.get(apiUrls.getMetadataTables,  { params: {db: dbName }  }).then((response) => {
+        
+        CustomAxios.get(apiUrls.getMetadataTables,  { params: params }).then((response) => {
             
             resolve(response)
              //setPost(response.data);
@@ -592,6 +592,7 @@ export function getMetadataSync(dbName) {
 }
 
 
+
 export function syncMetadata() {
     
     return new Promise((resolve, reject) => {
@@ -617,7 +618,93 @@ export function syncMetadata() {
 }
 
 
+export function getSqlReview(params) {
+    
+    return new Promise((resolve, reject) => {
+       
+      
+        CustomAxios.post(apiUrls.getSqlReview, params).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
 
+
+        });
+    })
+}
+
+
+export function approveSqlLint(params) {
+    
+    return new Promise((resolve, reject) => {
+       
+      
+        CustomAxios.post(apiUrls.approveSqlLint, params).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+
+        });
+    })
+}
+
+
+
+export function getSqlLintingList() {
+    
+    return new Promise((resolve, reject) => {
+        console.log('apiUrls.processTables')
+        CustomAxios.get(apiUrls.getSqlLintingList ).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
+
+export function getSqlLintDetail(params) {
+    
+    return new Promise((resolve, reject) => {
+        console.log('apiUrls.processTables')
+        CustomAxios.get(apiUrls.getSqlLintDetail ,  { params: params } ).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
 
 
 

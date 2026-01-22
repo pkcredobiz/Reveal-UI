@@ -124,12 +124,28 @@ const _nav = [
         to: '/audit-trail',
         icon: <CIcon icon={cilHistory} customClassName="nav-icon" />,
       },
+     
+    ],
+  },
+  {
+    component: CNavGroup,
+    name: 'SQL Linting',
+    to: '/sqlLintingList',
+    icon: <CIcon icon={cilLayers} customClassName="nav-icon" />,
+    items: [
       {
         component: CNavItem,
-        name: 'SQL Linting',
-        to: '/sqlLinting',
-        icon: <CIcon icon={cilHistory} customClassName="nav-icon" />,
+        name: 'List',
+        to: '/sqlLintingList',
+        icon: <CIcon icon={cilTablet} customClassName="nav-icon" />,
       },
+      {
+        component: CNavItem,
+        name: 'New Linting Rule',
+        to: '/sqlLinting',
+        icon: <CIcon icon={cilSearch} customClassName="nav-icon" />,
+      },
+      
     ],
   },
 
