@@ -215,7 +215,7 @@ const MetadataDetails = ({ row, database }) => {
   return (
     <div className="metadata-container">
       <div className="metadata-header">
-        <h3>Table: {details?.tableName || row.original.name}</h3>
+        <h3>Table:<b> {details?.tableName || row.original.name} </b></h3>
         <div className="owner-info">
           <strong>Owner:</strong> {details?.owner || "N/A"}
           {details?.tags?.map(tag => (
@@ -223,7 +223,7 @@ const MetadataDetails = ({ row, database }) => {
           ))}
         </div>
         <div className="stats-row">
-          Rows: {details?.rowCount} | Size: {details?.size} | Last Updated: {details?.lastUpdated}
+          Rows: <b>{details?.rowCount}</b> | Size: <b>{details?.size}</b> | Last Updated: <b>{details?.lastUpdated}</b>
         </div>
       </div>
 
@@ -253,7 +253,6 @@ const MetadataDetails = ({ row, database }) => {
 
       <div className="action-footer">
         <button className="btn-purple">View Lineage</button>
-        <button className="btn-purple">Edit Metadata</button>
         <button className="btn-purple">View Samples</button>
         <button className="btn-purple">Quality Report</button>
       </div>

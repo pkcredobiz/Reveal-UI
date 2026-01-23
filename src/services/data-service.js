@@ -103,6 +103,28 @@ export function getDbSchemdaDrifts(dbName) {
     })
 }
 
+export function getDbSchemdaDriftMetrices(dbName) {
+    
+    return new Promise((resolve, reject) => {
+        console.log('apiUrls.processTables', dbName)
+        CustomAxios.get(apiUrls.getDbSchemdaDriftMetrices,  { params: {db: dbName }  }).then((response) => {
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
 
 
 export function getDatabaseList() {

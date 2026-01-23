@@ -141,7 +141,7 @@ const _nav = [
       },
       {
         component: CNavItem,
-        name: 'New Linting Rule',
+        name: 'Analyze SQL',
         to: '/sqlLinting',
         icon: <CIcon icon={cilSearch} customClassName="nav-icon" />,
       },

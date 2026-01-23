@@ -31,5 +31,6 @@ export const apiUrls = {
     approveSqlLint : apiBaseUrl + `sql/review/decision`,
     getSqlLintingList : apiBaseUrl + `sql/get-reviews`,
     getSqlLintDetail : apiBaseUrl + `sql/get-review-by-id`,
+    getDbSchemdaDriftMetrices : apiBaseUrl + `schemaDrift/metrics`,
     
 }

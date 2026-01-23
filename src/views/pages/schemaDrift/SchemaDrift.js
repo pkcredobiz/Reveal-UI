@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react'
 import {
   CButton,
+  CCard,
+  CCardBody,
   CCol,
   CContainer,
   CFormInput,
@@ -11,7 +13,7 @@ import {
 import CIcon from '@coreui/icons-react'
 import { cilMagnifyingGlass } from '@coreui/icons'
 import './index.css'
-import { getDbSchemdaDrifts, getProcessTablesSelected, useGetDbListQuery } from '../../../services/data-service'
+import { getDbSchemdaDrifts, getProcessTablesSelected, useGetDbListQuery, getDbSchemdaDriftMetrices } from '../../../services/data-service'
 import Select from 'react-select';
 import CustomDatatable2 from '../../../components/datatable/CustomDatatable2'
 import { RingLoader } from 'react-spinners'
@@ -24,11 +26,13 @@ const SchemaDrift = () => {
   const [dbSelected, setDbSelected] = useState('');
   const [SchemaDrift, setSchemaDrift] = useState([]);
   const [loading, setLoading] = useState(false)
+  const [metrices, setMetrices] = useState()
 
-  const handleDbChange = (value) => {
+  const handleDbChange = () => {
         // this.setState({obj: this.props.listOption[e.target.value].obj})
-        setDbSelected(value);
-        getDatabaseDrift(value.db_name)
+        // setDbSelected(value);
+        getDatabaseDrift(dbSelected.db_name)
+        gettMetrices(dbSelected.db_name)
 
   }
 
@@ -39,6 +43,16 @@ const SchemaDrift = () => {
         console.log("Schema Drift Response:", response?.data)
         setSchemaDrift(response?.data?.drift_events)
         console.log("Schema Drift Response drift_events:", response?.data?.drift_events)
+
+        // setLoading(false)
+      })
+  }
+  const gettMetrices = (db) => {
+      getDbSchemdaDriftMetrices(db).then((response) => {
+        setLoading(false)
+        console.log("Schema Drift Response:", response?.data)
+        setMetrices(response?.data?.metrics)
+        console.log("Schema Drift Response drift_events:", response?.data?.metrics)
 
         // setLoading(false)
       })
@@ -91,32 +105,55 @@ const SchemaDrift = () => {
           </div>
         </div>
 
-        <div className="d-flex gap-2">
-          {/* <select className="form-select rounded-4">
-            <option>Reveal_Audit</option>
-            <option>Production_Audit</option>
-          </select> */}
-
-          <Select
-              value={dbSelected} // Pass the full object here
-              onChange={handleDbChange}
-              options={dbList}
-              getOptionValue={(option) => option.db_name} // Use 'id' as the value key
-              getOptionLabel={(option) => option.db_name} // Use 'name' as the label key
-              className="mb-3 select-container"
-          />
-          
-          {/* <button className="btn btn-light border rounded-4 px-3">
-            <i className="bi bi-person-circle me-2"></i>User
-          </button> */}
-        </div>
+        
       </div>
 
+       <div className="row g-3 mb-3">
+              <div className="col-lg-12">
+      
+                 <CCard className="mb-4">
+                    {/* <CCardHeader>{'Users'}</CCardHeader> */}
+                    <CCardBody>
+                      <div>
+                        <h4>Select Database</h4>
+                      </div>
+                      <div className="db-name-container">
+       
+                        <Select
+                            value={dbSelected} // Pass the full object here
+                            onChange={setDbSelected}
+                            options={dbList}
+                            getOptionValue={(option) => option.db_name} // Use 'id' as the value key
+                            getOptionLabel={(option) => option.db_name} // Use 'name' as the label key
+                            className="mb-3 select-container"
+                        />
+                        {/* <CFormSelect size="md" className="mb-3" aria-label="Large select example" onChange={(event) => setDbSelected(event.target.value)}>
+                          <option>Select</option>
+                          <option value={'all'}>All</option>
+                          {dbList.map((db, index) => (
+      
+                            <option value={db.db_name}>{db.db_name}</option>
+      
+      
+                          ))}
+                        </CFormSelect> */}
+                      </div>
+                      <div >
+                        <button className="btn btn-primary" onClick={handleDbChange}>Select Database</button>
+                      </div>
+                    </CCardBody>
+                  </CCard>
+      
+      
+                 
+              </div>
+            </div>
+
       <div className="row g-3 mb-3">
-        <Kpi color="#2563eb" icon="bi-bar-chart" title="Total Changes" value="14" />
-        <Kpi color="#16a34a" icon="bi-check2" title="Approved" value="8" />
-        <Kpi color="#ef4444" icon="bi-x-lg" title="Rejected" value="3" />
-        <Kpi color="#f59e0b" icon="bi-clock" title="Pending" value="3" />
+        <Kpi color="#2563eb" icon="bi-bar-chart" title="Total Changes" value={metrices?.total_drifts || '0'} />
+        <Kpi color="#16a34a" icon="bi-check2" title="Approved" value={metrices?.approved || '0'} />
+        <Kpi color="#ef4444" icon="bi-x-lg" title="Rejected" value={metrices?.rejected || '0'} />
+        <Kpi color="#f59e0b" icon="bi-clock" title="Pending" value={metrices?.pending || '0'}  />
       </div>
 
       
