@@ -87,6 +87,14 @@ const _nav = [
     permission: accessList.canViewApprovels
     
   },
+  {
+    component: CNavItem,
+    name: 'Schema Timeline',
+    to: '/schemaTimeline',
+    icon: <CIcon icon={cilCheckCircle} customClassName="nav-icon" />,
+    permission: accessList.canViewApprovels
+    
+  },
 
   {
     component: CNavGroup,
@@ -103,7 +111,7 @@ const _nav = [
       {
         component: CNavItem,
         name: 'Search',
-        to: '/metadata/search',
+        to: '/metadataSearch',
         icon: <CIcon icon={cilSearch} customClassName="nav-icon" />,
       },
       {

@@ -32,5 +32,11 @@ export const apiUrls = {
     getSqlLintingList : apiBaseUrl + `sql/get-reviews`,
     getSqlLintDetail : apiBaseUrl + `sql/get-review-by-id`,
     getDbSchemdaDriftMetrices : apiBaseUrl + `schemaDrift/metrics`,
+    postApproveSqlReviewRequest : apiBaseUrl + `sql/review/decision`,
+    postApproveSSchemaDriftRequest : apiBaseUrl + `approveSchemaDrift`,
+    getMetadataSearch : apiBaseUrl + `metadata/search`,
+    getDbSchemdaTimeline : apiBaseUrl + `schema/versions/timeline`,
+    getCompareSchemaScan : apiBaseUrl + `schema/versions/diff`,
+    getMetadataColumnLineage : apiBaseUrl + `metadata/lineage`,
     
 }

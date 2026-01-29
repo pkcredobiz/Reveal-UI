@@ -9,9 +9,11 @@ const AuditIndex = React.lazy(() => import('./views/pages/audit/AuditIndex'))
 const PendingApprovels = React.lazy(() => import('./views/pages/approvalRequests/PendingApprovels'))
 const MyRequests = React.lazy(() => import('./views/pages/approvalRequests/MyRequests'))
 const SchemaDrift = React.lazy(() => import('./views/pages/schemaDrift/SchemaDrift'))
+const SchemaTimeline = React.lazy(() => import('./views/pages/schemaDrift/SchemaTimeline'))
 
 const MetadataTables = React.lazy(() => import('./views/pages/metadata/MetadataTables'))
 const MetadataSync = React.lazy(() => import('./views/pages/metadata/MetadataSync'))
+const MetadataSearch = React.lazy(() => import('./views/pages/metadata/MetadataSearch'))
 const SqlLinting = React.lazy(() => import('./views/pages/sqlLinting/SqlLinting'))
 const SqlLintingList = React.lazy(() => import('./views/pages/sqlLinting/SqlLintingList'))
 
@@ -75,8 +77,10 @@ const routes = [
   { path: '/userForm', name: 'userForm', roles:[ roles.admin, roles.editor], element: UserForm },
   { path: '/auditIndex', name: 'Audit Index', roles:[ roles.admin], element: AuditIndex },
   { path: '/pendingApprovels', name: 'Pending Approvels', roles:[ roles.admin], element: PendingApprovels },
+  { path: '/schemaTimeline', name: 'Schema Timeline', roles:[ roles.admin], element: SchemaTimeline },
   { path: '/schemaDrift', name: 'Schema Drift', roles:[ roles.admin], element: SchemaDrift },
-  { path: '/metadataTables', name: 'Metadata Tables', roles:[ roles.admin], element: MetadataTables },
+  { path: '/metadataSearch', name: 'Metadata Search', roles:[ roles.admin], element: MetadataSearch },
+  { path: '/metadataTables', name: 'Metadata Search', roles:[ roles.admin], element: MetadataTables },
   { path: '/metadataSync', name: 'Metadata Sync', roles:[ roles.admin], element: MetadataSync },
   { path: '/sqlLinting', name: 'SQL Linting', roles:[ roles.admin], element: SqlLinting },
   { path: '/sqlLintingList', name: 'SQL Linting List', roles:[ roles.admin], element: SqlLintingList },

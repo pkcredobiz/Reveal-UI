@@ -80,6 +80,29 @@ export function getProcessTablesSelected(dbName) {
     })
 }
 
+export function getDbSchemdaTimeline(dbName) {
+    
+    return new Promise((resolve, reject) => {
+        console.log('apiUrls.getDbSchemdaTimeline', dbName)
+        CustomAxios.get(apiUrls.getDbSchemdaTimeline,  { params: {db: dbName }  }).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
 export function getDbSchemdaDrifts(dbName) {
     
     return new Promise((resolve, reject) => {
@@ -108,6 +131,28 @@ export function getDbSchemdaDriftMetrices(dbName) {
     return new Promise((resolve, reject) => {
         console.log('apiUrls.processTables', dbName)
         CustomAxios.get(apiUrls.getDbSchemdaDriftMetrices,  { params: {db: dbName }  }).then((response) => {
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
+export function getCompareSchemaScan(params) {
+    
+    return new Promise((resolve, reject) => {
+        console.log('apiUrls.getCompareSchemaScan', params)
+        CustomAxios.get(apiUrls.getCompareSchemaScan,  { params: params  }).then((response) => {
             resolve(response)
              //setPost(response.data);
         })
@@ -475,6 +520,48 @@ export function approvearkNonPiiRequest (params) {
     });
 }
 
+export function postApproveSqlReviewRequest (params) {
+    
+    return new Promise((resolve, reject) => {
+        
+       
+       
+        CustomAxios.post(apiUrls.postApproveSqlReviewRequest, params
+        ).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
+export function postApproveSchemaDriftRequest (params) {
+    
+    return new Promise((resolve, reject) => {
+        
+       
+        CustomAxios.post(apiUrls.postApproveSSchemaDriftRequest, params
+        ).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+     
+}
+
 
 
 
@@ -566,12 +653,59 @@ export function getMetadataTables(params ) {
     })
 }
 
+export function getMetadataSearch(params ) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.get(apiUrls.getMetadataSearch,  { params: params }).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
 
 export function getMetadataTableDetail(params) {
     
     return new Promise((resolve, reject) => {
         
         CustomAxios.get(apiUrls.getMetadataTableDetail,  { params: params  }).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
+
+export function getMetadataColumnLineage(params) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.get(apiUrls.getMetadataColumnLineage,  { params: params  }).then((response) => {
             
             resolve(response)
              //setPost(response.data);

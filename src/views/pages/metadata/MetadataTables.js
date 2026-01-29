@@ -13,10 +13,14 @@ import {
 import CIcon from '@coreui/icons-react'
 import { cilMagnifyingGlass } from '@coreui/icons'
 import './index.css'
-import { getMetadataTables,  useGetDbListQuery, getMetadataTableDetail } from '../../../services/data-service'
+import { getMetadataTables,  useGetDbListQuery, getMetadataTableDetail,  getMetadataColumnLineage} from '../../../services/data-service'
 import Select from 'react-select';
 import CustomDatatable2 from '../../../components/datatable/CustomDatatable2'
 import { RingLoader } from 'react-spinners'
+import LineageModel from './LineageModel'
+
+
+
 
 const MetadataTables = () => {
 
@@ -26,6 +30,7 @@ const MetadataTables = () => {
   const [dbSelected, setDbSelected] = useState('');
   const [SchemaDrift, setSchemaDrift] = useState([]);
   const [loading, setLoading] = useState(false)
+
 
   const handleDbChange = (value) => {
         // this.setState({obj: this.props.listOption[e.target.value].obj})
@@ -144,6 +149,7 @@ const MetadataTables = () => {
       </div>
 
      
+      
 
         <div className='loading-container'>
             <RingLoader
@@ -166,7 +172,9 @@ const MetadataTables = () => {
 const MetadataDetails = ({ row, database }) => {
   const [loading, setLoading] = useState(true);
   const [details, setDetails] = useState(null);
+  const [lineage, setLineage] = useState(null);
   const [error, setError] = useState(null);
+  const [showModal, setShowModal] = useState(false);
 
   const getTableDetail = () => {
       setLoading(true)
@@ -211,6 +219,18 @@ const MetadataDetails = ({ row, database }) => {
     return <div className="error-message">{error}</div>;
   }
 
+  const handleShowLineageModal = (col) => {
+
+      setLineage({
+        db: database.db_name,
+        column : col.name,
+        table: row.original.name
+      })
+      setShowModal(true);
+      
+    
+  }
+
   
   return (
     <div className="metadata-container">
@@ -236,6 +256,7 @@ const MetadataDetails = ({ row, database }) => {
               <th>Data Type</th>
               <th>Nullable</th>
               <th>Description</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
@@ -245,17 +266,29 @@ const MetadataDetails = ({ row, database }) => {
                 <td>{col.type}</td>
                 <td>{col.nullable}</td>
                 <td>{col.description}</td>
+                <td>
+                     <button className="btn-purple"   onClick={() => handleShowLineageModal(col)}>View Lineage</button>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
+      
+
       <div className="action-footer">
-        <button className="btn-purple">View Lineage</button>
+       
         <button className="btn-purple">View Samples</button>
         <button className="btn-purple">Quality Report</button>
       </div>
+
+        <LineageModel
+          visible={showModal}
+          onClose={() => setShowModal(false)}
+          data={lineage}
+        />
+
     </div>
   );
 };

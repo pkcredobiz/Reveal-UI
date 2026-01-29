@@ -35,7 +35,7 @@ import {
 import CIcon from '@coreui/icons-react'
 import { cilMagnifyingGlass } from '@coreui/icons'
 import CustomDatatable from '../../../components/datatable/CustomDatatable'
-import { approvearkNonPiiRequest, deleteUser, getPendingApprovels, getUsers } from '../../../services/data-service'
+import { approvearkNonPiiRequest, deleteUser, getPendingApprovels, getUsers, postApproveSchemaDriftRequest, postApproveSqlReviewRequest } from '../../../services/data-service'
 import { useAppSelector } from '../../../store/hooks'
 import { getLoginUser } from '../../../store/authReducer'
 import { canEdit } from '../../../auth/AccessProvider'
@@ -71,9 +71,9 @@ const PendingApprovels = () => {
 
     }, [])
 
-    const approveRequest = (item, action) => {
-        console.log('item', item)
-        let temp = {
+
+    const approvearkNonPiiRequestFun = (item, action) => {
+         let temp = {
             request_id: item.id,
             action: action,
             remarks: 'Verified by data governance team.',
@@ -97,6 +97,84 @@ const PendingApprovels = () => {
             alert('Error :  ' + error.response?.data?.message)
             // setErrorMessage('Wrong email or password')
         })
+    }
+
+    
+    const approveSqlReviewRequest = (item, action) => {
+         let params = {
+            review_id: item.id,
+            reason: "waste",
+            action:action,
+
+        }
+        setLoading(true)
+        postApproveSqlReviewRequest(params).then((response) => {
+            console.log('response', response)
+            // console.log('response.data.result', response.data.result)
+            // setVisibleSuccess(true)
+            setLoading(false)
+            alert('Request Approved ')
+            console.log('login page response', response)
+            fetchList()
+            
+            // setLoading(false)
+        }).catch((error) => {
+            setLoading(false)
+            alert('Error :  ' + error.response?.data?.message)
+            // setErrorMessage('Wrong email or password')
+        })
+    }
+
+    const approveSchemaDriftrequest = (item, action) => {
+         let temp = {
+            request_id: item.id,
+            action: action,
+            remarks: 'Verified by data governance team.',
+           
+            
+        }
+        setLoading(true)
+        postApproveSchemaDriftRequest(temp).then((response) => {
+            console.log('response', response)
+            // console.log('response.data.result', response.data.result)
+            // setVisibleSuccess(true)
+            setLoading(false)
+            alert('Request Approved ')
+            console.log('login page response', response)
+            fetchList()
+            
+            // setLoading(false)
+        }).catch((error) => {
+            setLoading(false)
+            alert('Error :  ' + error.response?.data?.message)
+            // setErrorMessage('Wrong email or password')
+        })
+    }
+
+
+
+
+
+    const approveRequest = (item, action) => {
+
+      switch (item.type) {
+        case  '':
+          approvearkNonPiiRequestFun(item, action);
+          break;
+        case  'sql_review':
+          approveSqlReviewRequest(item, action);
+          break;
+        case  'schema_drift':
+          approveSchemaDriftrequest(item, action);
+          break;
+      
+      
+        default:
+          break;
+      }
+     
+        // console.log('item', item)
+       
     }
   
 
@@ -145,7 +223,7 @@ const PendingApprovels = () => {
     );
     
     
-        
+      /*  
       const columns = [
         {
           name: 'Id',
@@ -231,6 +309,8 @@ const PendingApprovels = () => {
           button: true, // Optional: for styling purposes in some libraries
         },
       ];
+
+      */
     
     
    

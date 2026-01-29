@@ -234,7 +234,7 @@ const SqlLinting = () => {
                 
                 <div className="card shadow-sm border-0">
                     <div className="card-body p-3 d-flex flex-wrap gap-2">
-                        <button className="btn btn-success fw-medium px-4" disabled={!lintResult} onClick={() => sqlAction('approve')}>Approve</button>
+                        <button className="btn btn-success fw-medium px-4 m-0" disabled={!lintResult} onClick={() => sqlAction('approve')}>Approve</button>
                         <button className="btn btn-primary fw-medium px-4" disabled={!lintResult?.violations.some(v => v.auto_fix)}>Auto-Fix</button>
                         <button className="btn btn-danger fw-medium px-4" disabled={!lintResult} onClick={() => sqlAction('reject')}>Reject</button>
                         <button className="btn btn-light text-dark border fw-medium px-4">Request Changes</button>
