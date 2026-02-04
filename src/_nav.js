@@ -23,6 +23,7 @@ import {
 import { CNavGroup, CNavItem, CNavTitle } from '@coreui/react'
 import { roles } from './resources/project-constants'
 import { accessList } from './auth/AccessProvider'
+import DataQualityDashboard from './views/pages/dataQuality/DataQualityDashboard'
 
 const _nav = [
   {
@@ -93,6 +94,14 @@ const _nav = [
     to: '/schemaTimeline',
     icon: <CIcon icon={cilCheckCircle} customClassName="nav-icon" />,
     permission: accessList.canViewApprovels
+    
+  },
+  {
+    component: CNavItem,
+    name: 'Data Quality Dashboard',
+    to: '/dataQualityDashboard',
+    icon: <CIcon icon={cilChartPie} customClassName="nav-icon" />,
+    permission: accessList.canViewDataQuality
     
   },
 

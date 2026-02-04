@@ -283,6 +283,7 @@ const ScanSelectButton = ({ scan, selectedScans, setSelectedScans }) => {
       variant={isSelected ? "solid" : "outline"}
       disabled={isDisabled}
       onClick={handleClick}
+      className={isSelected ? 'select-button selected' : 'select-button'}
     >
       {isSelected ? "Selected ✓" : "Select"}
     </CButton>

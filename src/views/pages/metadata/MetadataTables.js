@@ -280,7 +280,7 @@ const MetadataDetails = ({ row, database }) => {
       <div className="action-footer">
        
         <button className="btn-purple">View Samples</button>
-        <button className="btn-purple">Quality Report</button>
+        <button className="btn-purple">Quality Analysis</button>
       </div>
 
         <LineageModel

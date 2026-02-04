@@ -653,6 +653,30 @@ export function getMetadataTables(params ) {
     })
 }
 
+
+export function getDataQualityResult(params ) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.post(apiUrls.getDataQualityResult, params).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
 export function getMetadataSearch(params ) {
     
     return new Promise((resolve, reject) => {

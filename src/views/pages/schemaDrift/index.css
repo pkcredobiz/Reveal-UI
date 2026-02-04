@@ -50,3 +50,18 @@
     border-color: #c7d2fe;
     color: #1d4ed8;
 }
+
+
+.select-button {
+    color: #000;
+    background-color: #e2e8f0 ;
+    border: 0; 
+
+}
+
+.select-button.selected{
+    color: #fff;
+    background-color: green;
+    border: 0;
+
+}
