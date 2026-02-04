@@ -23,7 +23,7 @@ import {
 import { CNavGroup, CNavItem, CNavTitle } from '@coreui/react'
 import { roles } from './resources/project-constants'
 import { accessList } from './auth/AccessProvider'
-import DataQualityDashboard from './views/pages/dataQuality/DataQualityDashboard'
+
 
 const _nav = [
   {
