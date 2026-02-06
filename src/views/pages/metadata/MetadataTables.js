@@ -224,11 +224,23 @@ const MetadataDetails = ({ row, database }) => {
       setLineage({
         db: database.db_name,
         column : col.name,
-        table: row.original.name
+        table: row.original.name,
+        type: 'lineage'
       })
       setShowModal(true);
       
     
+  }
+
+  const handleShowSamples= (tableName) => {
+      setLineage({
+        db: database.db_name,
+        dbtype : database.db_type,
+        table: tableName,
+        type: 'sample'
+      })
+      setShowModal(true);
+      
   }
 
   
@@ -279,8 +291,8 @@ const MetadataDetails = ({ row, database }) => {
 
       <div className="action-footer">
        
-        <button className="btn-purple">View Samples</button>
-        <button className="btn-purple">Quality Analysis</button>
+        <button className="btn-purple" onClick={() => handleShowSamples(row.original.name)}>View Samples</button>
+        {/* <button className="btn-purple">Quality Analysis</button> */}
       </div>
 
         <LineageModel

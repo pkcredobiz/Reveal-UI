@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronRight, Database, Table } from 'lucide-react';
 import './index.css'; // Import the CSS file above
-import RuleSelector from './RuleSElector';
+import RuleSelector from './RuleSelector';
 import DataQualityResult from './DataQualityResult';
 import { getMetadataTables, useGetDbListQuery } from '../../../services/data-service';
 import { CCard, CCardBody } from '@coreui/react';
@@ -94,6 +94,11 @@ export default function DatabaseForm({ defaultData, saveData, next }) {
 
 
   const handleNext = () => {
+    if(Object.keys(selectedMap).length === 0) {
+      alert("Please select at least one column to proceed.");
+      return;
+    }
+    
     saveData(selectedMap); 
     next();
   };
@@ -244,7 +249,7 @@ export default function DatabaseForm({ defaultData, saveData, next }) {
           </div>
 
             <button style={styles.primaryBtn} onClick={handleNext}>
-                Next →
+                Review Quality →
             </button>
 
 

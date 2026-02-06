@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import DatabaseForm from "./DatabaseForm";
-import RuleSelector from "./RuleSElector";
+import RuleSelector from "./RuleSelector";
 import DataQualityResult from "./DataQualityResult";
 
 export default function MultiStepForm() {

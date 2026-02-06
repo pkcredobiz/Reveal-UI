@@ -139,7 +139,6 @@ const styles = {
     border: "1px solid #ccc",
   },
   primaryBtn: {
-    marginTop: "10px",
     width: "100%",
     padding: "10px",
     borderRadius: "6px",

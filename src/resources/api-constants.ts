@@ -38,6 +38,7 @@ export const apiUrls = {
     getDbSchemdaTimeline : apiBaseUrl + `schema/versions/timeline`,
     getCompareSchemaScan : apiBaseUrl + `schema/versions/diff`,
     getMetadataColumnLineage : apiBaseUrl + `metadata/lineage`,
-    getDataQualityResult : apiBaseUrl + `/data-quality/apply-rule`,
+    getDataQualityResult : apiBaseUrl + `data-quality/apply-rule`,
+    getMetadataTableSamples : apiBaseUrl + `sample-data`,
     
 }

@@ -654,6 +654,30 @@ export function getMetadataTables(params ) {
 }
 
 
+export function getMetadataTableSamples(params ) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.get(apiUrls.getMetadataTableSamples,  { params: params }).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
+
 export function getDataQualityResult(params ) {
     
     return new Promise((resolve, reject) => {
