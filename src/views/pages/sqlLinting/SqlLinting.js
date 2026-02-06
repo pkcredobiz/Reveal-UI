@@ -19,18 +19,18 @@ const SqlLinting = () => {
     const [lintResult, setLintResult] = useState(null);
 
     const [loading, setLoading] = useState(false);
-    const { data:dbList, error, isFetching } = useGetDbListQuery()
-    
+    const { data: dbList, error, isFetching } = useGetDbListQuery()
+
     const [dbSelected, setDbSelected] = useState('');
 
     const handleRunLinting = () => {
-        if(!dbSelected){
+        if (!dbSelected) {
             alert("Please select a database first.")
             return
         }
 
         setLoading(true)
-        
+
         let params = {
             "db_name": dbSelected.db_name,
             "sql": queryInput,
@@ -44,10 +44,10 @@ const SqlLinting = () => {
 
             // setLoading(false)
         })
-       
+
     };
 
-   
+
     const getSeverityColor = (severity) => {
         switch (severity) {
             case 'CRITICAL': return 'text-danger';
@@ -58,69 +58,69 @@ const SqlLinting = () => {
     };
 
     const handleDbChange = (value) => {
-      
+
         setDbSelected(value);
     }
 
 
     useEffect(() => {
-    
-       
+
+
         console.log('useEffect loading', isFetching)
         setLoading(isFetching)
 
     }, [isFetching])
 
     const sqlAction = (action) => {
-       
+
 
         let params = {
             review_id: lintResult.review_id,
             reason: "waste",
-            action:action,
+            action: action,
 
         }
         setLoading(true)
         approveSqlLint(params).then((response) => {
-            console.log("SQL Action Response:", response?.data) 
+            console.log("SQL Action Response:", response?.data)
             setLoading(false)
             alert(`SQL ${action}d successfully!`)
         })
     }
-    
+
     return (
         <div className="min-vh-100 bg-light p-4 font-sans">
             <div className="container" style={{ maxWidth: '1200px' }}>
 
-              
+
                 <div className="row g-4 mb-4">
                     <div className="col-12 col-lg-12">
 
-                         <CCard className="mb-4">
+                        <CCard className="mb-4">
                             {/* <CCardHeader>{'Users'}</CCardHeader> */}
                             <CCardBody>
-                            <div>
-                                <h4>Select Database</h4>
-                            </div>
-                            <div className="db-name-container">
-                                 <Select
-                                        value={dbSelected} 
+                                <div>
+                                    <h4>Select Database</h4>
+                                </div>
+                                <div className="db-name-container">
+                                    <Select
+                                        value={dbSelected}
                                         onChange={handleDbChange}
                                         options={dbList}
-                                        getOptionValue={(option) => option.db_name} 
+                                        getOptionValue={(option) => option.db_name}
                                         getOptionLabel={(option) => option.db_name}
                                         className="mb-3 select-container"
                                     />
-                                
-                            </div>
-                           
+
+                                </div>
+
                             </CCardBody>
                         </CCard>
-                       
-                       
+
+
                     </div>
                 </div>
-                  
+
                 <div className="d-flex justify-content-between align-items-center mb-4">
                     <h1 className="h3 fw-bold text-dark m-0">SQL Review</h1>
                     {lintResult && (
@@ -136,7 +136,7 @@ const SqlLinting = () => {
                 </div>
 
                 <div className="row g-4 mb-4">
-                    
+
                     <div className="col-12 col-lg-8">
                         <div className="card shadow-sm border-0 h-100">
                             <div className="card-header bg-white border-bottom py-3">
@@ -161,7 +161,7 @@ const SqlLinting = () => {
                         </div>
                     </div>
 
-                   
+
                     <div className="col-12 col-lg-4">
                         <div className="card shadow-sm border-0 h-100">
                             <div className="card-body p-4">
@@ -170,15 +170,15 @@ const SqlLinting = () => {
                                     <ul className="list-unstyled mb-4">
                                         {lintResult.violations.map((v, idx) => (
                                             <li key={idx} className="d-flex align-items-start gap-2 mb-3">
-                                                <CIcon 
-                                                    icon={v.severity === 'CRITICAL' ? cilX : cilWarning} 
-                                                    className={`${getSeverityColor(v.severity)} flex-shrink-0`} 
-                                                    height={20} 
+                                                <CIcon
+                                                    icon={v.severity === 'CRITICAL' ? cilX : cilWarning}
+                                                    className={`${getSeverityColor(v.severity)} flex-shrink-0`}
+                                                    height={20}
                                                 />
                                                 <div>
                                                     <div className="fw-bold small text-uppercase text-muted">{v.category}</div>
                                                     <span className="text-secondary d-block">{v.message}</span>
-                                                    {v.auto_fix && <span className="badge bg-success-light text-success border border-success mt-1" style={{fontSize: '0.7rem'}}>Auto-fix available</span>}
+                                                    {v.auto_fix && <span className="badge bg-success-light text-success border border-success mt-1" style={{ fontSize: '0.7rem' }}>Auto-fix available</span>}
                                                 </div>
                                             </li>
                                         ))}
@@ -191,7 +191,7 @@ const SqlLinting = () => {
                     </div>
                 </div>
 
-               
+
                 {lintResult && (
                     <div className="row g-4 mb-4">
                         <div className="col-md-6">
@@ -229,9 +229,89 @@ const SqlLinting = () => {
                             </div>
                         </div>
                     </div>
+
+
                 )}
 
-                
+                {lintResult?.sensitivity && (
+                    <div className="row g-4 mb-4">
+                        <div className="col-12">
+                            <div className="card shadow-sm border-0">
+                                <div className="card-body p-4">
+                                    <h5 className="card-title fw-bold mb-3 d-flex align-items-center gap-2">
+                                        <CIcon icon={cilShieldAlt} className="text-danger" height={20} />
+                                        Data Sensitivity Analysis
+                                    </h5>
+
+                                    {/* Top Summary */}
+                                    <div className="d-flex flex-wrap gap-4 mb-4">
+                                        <div>
+                                            <div className="text-muted small">Sensitive Data Present</div>
+                                            <div className={`fw-bold ${lintResult.sensitivity.is_sensitive ? 'text-danger' : 'text-success'}`}>
+                                                {lintResult.sensitivity.is_sensitive ? 'YES' : 'NO'}
+                                            </div>
+                                        </div>
+
+                                        <div className="border-start ps-4">
+                                            <div className="text-muted small">Max Sensitivity</div>
+                                            <div className="fw-bold text-warning">
+                                                {lintResult.sensitivity.max_sensitivity}
+                                            </div>
+                                        </div>
+
+                                        <div className="border-start ps-4">
+                                            <div className="text-muted small">Detection Confidence</div>
+                                            <div className="fw-bold text-primary">
+                                                {lintResult.sensitivity.confidence}%
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Impacted Columns Table */}
+                                    <h6 className="fw-semibold mb-3">Impacted Columns</h6>
+
+                                    <div className="table-responsive">
+                                        <table className="table table-sm align-middle">
+                                            <thead className="table-light">
+                                                <tr>
+                                                    <th>Table</th>
+                                                    <th>Column</th>
+                                                    <th>Sensitivity</th>
+                                                    <th>Confidence</th>
+                                                    <th>Source</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {lintResult.sensitivity.impacted_columns.map((col, idx) => (
+                                                    <tr key={idx}>
+                                                        <td className="fw-medium">{col.table}</td>
+                                                        <td>{col.column}</td>
+                                                        <td>
+                                                            <span className="badge bg-danger bg-opacity-10 text-danger border border-danger">
+                                                                {col.effective_sensitivity}
+                                                            </span>
+                                                        </td>
+                                                        <td>{col.confidence}%</td>
+                                                        <td>
+                                                            {col.sources?.map((src, i) => (
+                                                                <div key={i} className="small text-muted">
+                                                                    {src.table}.{src.column} ({src.sensitivity})
+                                                                </div>
+                                                            ))}
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
+
                 <div className="card shadow-sm border-0">
                     <div className="card-body p-3 d-flex flex-wrap gap-2">
                         <button className="btn btn-success fw-medium px-4 m-0" disabled={!lintResult} onClick={() => sqlAction('approve')}>Approve</button>
@@ -245,15 +325,15 @@ const SqlLinting = () => {
 
             <div className='loading-container'>
                 <RingLoader
-                color={'#26667F'}
-                loading={loading}
-                // cssOverride={override}
-                size={150}
-                aria-label="Loading Spinner"
-                data-testid="loader"
+                    color={'#26667F'}
+                    loading={loading}
+                    // cssOverride={override}
+                    size={150}
+                    aria-label="Loading Spinner"
+                    data-testid="loader"
                 />
             </div>
-            
+
         </div>
     );
 };
