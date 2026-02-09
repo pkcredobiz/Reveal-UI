@@ -6,7 +6,8 @@ import DataQualityResult from './DataQualityResult';
 import { getMetadataTables, useGetDbListQuery } from '../../../services/data-service';
 import { CCard, CCardBody } from '@coreui/react';
 import Select from 'react-select';
-import { RingLoader } from 'react-spinners';
+import Loader from '../../../components/loader/Loader';
+
 
 /* ---------------- STEP 1 ---------------- */
 export default function DatabaseForm({ defaultData, saveData, next }) {
@@ -261,16 +262,7 @@ export default function DatabaseForm({ defaultData, saveData, next }) {
         </div>
       </div>
 
-       <div className='loading-container'>
-                  <RingLoader
-                    color={'#26667F'}
-                    loading={loading}
-                    // cssOverride={override}
-                    size={150}
-                    aria-label="Loading Spinner"
-                    data-testid="loader"
-                  />
-                </div>
+     <Loader isLoading={loading} />
 
 
     </div>

@@ -16,8 +16,9 @@ import './index.css'
 import { getSqlLintingList,   getMetadataTableDetail } from '../../../services/data-service'
 
 import CustomDatatable2 from '../../../components/datatable/CustomDatatable2'
-import { RingLoader } from 'react-spinners'
+
 import SqlLintDetail from './SqlLintDetail'
+import Loader from '../../../components/loader/Loader'
 
 const SqlLintingList = () => {
 
@@ -112,17 +113,7 @@ const SqlLintingList = () => {
       </div>
 
      
-
-        <div className='loading-container'>
-            <RingLoader
-              color={'#26667F'}
-              loading={loading}
-              // cssOverride={override}
-              size={150}
-              aria-label="Loading Spinner"
-              data-testid="loader"
-            />
-          </div>
+    <Loader isLoading={loading} />
 
     </div>
       </CContainer>

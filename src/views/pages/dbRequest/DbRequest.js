@@ -33,7 +33,8 @@ import {
   CAlert,
 
 } from '@coreui/react'
-import { RingLoader } from 'react-spinners'
+import Loader from '../../../components/loader/Loader'
+
 
 
 const DbRequest = () => {
@@ -158,16 +159,7 @@ const DbRequest = () => {
         
         
                     </CCol>
-                    <div className='loading-container'>
-                        <RingLoader
-                            color={'#26667F'}
-                            loading={isLoading}
-                            // cssOverride={override}
-                            size={150}
-                            aria-label="Loading Spinner"
-                            data-testid="loader"
-                        />
-                    </div>
+                   <Loader isLoading={isLoading} />
 
             </CRow>
         </>

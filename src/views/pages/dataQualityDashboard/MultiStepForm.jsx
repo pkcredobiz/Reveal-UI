@@ -14,7 +14,7 @@ export default function MultiStepForm() {
     city: "",
   });
 
-  const [selectedRules, setSelectedRules] = useState([]);
+  const [selectedRules, setSelectedRules] = useState(['NOT_NULL', 'PRIMARY_KEY_NOT_NULL', 'UNIQUE_VALUE', 'EMAIL_REGEX', 'PRICE_RANGE']);
   const [selectedCols, setSelectedCols] = useState([]);
 
 

@@ -5,7 +5,7 @@ import { mapData } from '../../utility/mapper/processTablesMapper';
 import { GraphPie } from '../../components/common/GraphPie';
 import ExportExcel from '../../components/common/ExcelExport'
 import generatePDF from 'react-to-pdf';
-import { RingLoader } from "react-spinners";
+
 import './dashboard.css';
 
 import {
@@ -49,6 +49,7 @@ import { getLoginUser } from '../../store/authReducer';
 import { accessList, hasAccess } from '../../auth/AccessProvider';
 import { formatTime } from '../../utility/commonFunctions';
 import Select from 'react-select';
+import Loader from '../../components/loader/Loader';
 const exportExcelName = 'sheet - ' + Date.now();
 
 
@@ -852,16 +853,7 @@ const Dashboard = () => {
 
       <CRow>
 
-        <div className='loading-container'>
-          <RingLoader
-            color={'#26667F'}
-            loading={loading}
-            // cssOverride={override}
-            size={150}
-            aria-label="Loading Spinner"
-            data-testid="loader"
-          />
-        </div>
+        <Loader isLoading={loading} />
 
         <CCol lg className='text-left mb-4'>
           {renderDatabases()}

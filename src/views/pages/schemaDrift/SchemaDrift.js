@@ -16,7 +16,8 @@ import './index.css'
 import { getDbSchemdaDrifts, getProcessTablesSelected, useGetDbListQuery, getDbSchemdaDriftMetrices } from '../../../services/data-service'
 import Select from 'react-select';
 import CustomDatatable2 from '../../../components/datatable/CustomDatatable2'
-import { RingLoader } from 'react-spinners'
+import Loader from '../../../components/loader/Loader'
+
 
 const SchemaDrift = () => {
 
@@ -92,9 +93,9 @@ const SchemaDrift = () => {
     
 
   return (
-    <div className="bg-body-tertiary min-vh-100 d-flex flex-row ">
+    <div className="bg-body-tertiary min-vh-100 flex-row ">
       <CContainer>
-        <div className="container py-4" style={{ background: "#f6f7fb" }}>
+        <div className=" py-4" style={{ background: "#f6f7fb" }}>
     
 
       <div className="d-flex justify-content-between align-items-center mb-4">
@@ -172,18 +173,8 @@ const SchemaDrift = () => {
       </div>
 
      
-
-        <div className='loading-container'>
-            <RingLoader
-              color={'#26667F'}
-              loading={loading}
-              // cssOverride={override}
-              size={150}
-              aria-label="Loading Spinner"
-              data-testid="loader"
-            />
-          </div>
-
+      <Loader isLoading={loading} />
+       
     </div>
       </CContainer>
     </div>

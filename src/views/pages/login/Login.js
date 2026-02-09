@@ -16,11 +16,12 @@ import {
 } from '@coreui/react'
 import CIcon from '@coreui/icons-react'
 import { cilLockLocked, cilUser } from '@coreui/icons'
-import { RingLoader } from 'react-spinners';
+
 import { useNavigate } from 'react-router-dom';
 import { useAppDispatch } from '../../../store/hooks';
 import { setLoginStatus, setTokenAuthenticated, setUser } from '../../../store/authReducer';
 import { lsKeys } from '../../../auth/constants';
+import Loader from '../../../components/loader/Loader';
 
 const Login = () => {
 
@@ -77,16 +78,7 @@ const Login = () => {
 
       <CRow>
 
-        <div className='loading-container'>
-          <RingLoader
-            color={'#26667F'}
-            loading={loading}
-            // cssOverride={override}
-            size={150}
-            aria-label="Loading Spinner"
-            data-testid="loader"
-          />
-        </div>
+       <Loader isLoading={loading} />
 
         
       </CRow>

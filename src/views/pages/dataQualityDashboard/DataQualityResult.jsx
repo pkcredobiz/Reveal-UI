@@ -2,7 +2,8 @@ import React, { useEffect , useState} from 'react';
 import { CheckCircle2, AlertCircle, BarChart3, Database, HardDrive } from 'lucide-react';
 import './index.css';
 import { getDataQualityResult } from '../../../services/data-service';
-import { RingLoader } from 'react-spinners';
+import Loader from '../../../components/loader/Loader';
+
 
 
 const DataQualityResult = ({ data, back}) => {
@@ -203,16 +204,7 @@ const DataQualityResult = ({ data, back}) => {
         ← Edit
       </button>
 
-       <div className='loading-container'>
-                  <RingLoader
-                    color={'#26667F'}
-                    loading={loading}
-                    // cssOverride={override}
-                    size={150}
-                    aria-label="Loading Spinner"
-                    data-testid="loader"
-                  />
-                </div>
+      <Loader isLoading={loading} />
 
     </div>
   );

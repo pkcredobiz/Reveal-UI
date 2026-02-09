@@ -38,8 +38,8 @@ import { deleteUser, getUsers } from '../../../services/data-service'
 import { useAppSelector } from '../../../store/hooks'
 import { getLoginUser } from '../../../store/authReducer'
 import { accessList, canEdit, hasAccess } from '../../../auth/AccessProvider'
-import { RingLoader } from 'react-spinners'
 import CustomDatatable2 from '../../../components/datatable/CustomDatatable2'
+import Loader from '../../../components/loader/Loader'
 
 const UserIndex = () => {
 
@@ -237,16 +237,9 @@ const UserIndex = () => {
                               </CCard>
           </CCol>
 
-          <div className='loading-container'>
-            <RingLoader
-              color={'#26667F'}
-              loading={loading}
-              // cssOverride={override}
-              size={150}
-              aria-label="Loading Spinner"
-              data-testid="loader"
-            />
-          </div>
+         
+          
+          <Loader isLoading={loading} />
 
       
       </CRow>

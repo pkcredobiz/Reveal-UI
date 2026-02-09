@@ -98,7 +98,7 @@ const _nav = [
   },
   {
     component: CNavItem,
-    name: 'Data Quality Dashboard',
+    name: 'Data Quality',
     to: '/dataQualityDashboard',
     icon: <CIcon icon={cilChartPie} customClassName="nav-icon" />,
     permission: accessList.canViewDataQuality
@@ -122,12 +122,6 @@ const _nav = [
         name: 'Search',
         to: '/metadataSearch',
         icon: <CIcon icon={cilSearch} customClassName="nav-icon" />,
-      },
-      {
-        component: CNavItem,
-        name: 'Lineage',
-        to: '/metadata/lineage',
-        icon: <CIcon icon={cilLayers} customClassName="nav-icon" />,
       },
       {
         component: CNavItem,

@@ -22,7 +22,8 @@ import {
 import { createUser, updateUser } from '../../../services/data-service';
 import { useAppSelector } from '../../../store/hooks';
 import { getLoginUser } from '../../../store/authReducer';
-import { RingLoader } from 'react-spinners';
+import Loader from '../../../components/loader/Loader';
+
 
 const UserForm = () => {
 
@@ -315,16 +316,7 @@ const UserForm = () => {
         </CCard>
       </CCol>
 
-      <div className='loading-container'>
-          <RingLoader
-            color={'#26667F'}
-            loading={loading}
-            // cssOverride={override}
-            size={150}
-            aria-label="Loading Spinner"
-            data-testid="loader"
-          />
-        </div>
+      <Loader isLoading={loading} />
 
 
      

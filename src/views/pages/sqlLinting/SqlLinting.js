@@ -11,8 +11,9 @@ import {
 import CIcon from '@coreui/icons-react';
 import Select from 'react-select';
 import { approveSqlLint, getSqlReview, useGetDbListQuery } from '../../../services/data-service';
-import { RingLoader } from 'react-spinners';
+
 import { CCard, CCardBody } from '@coreui/react';
+import Loader from '../../../components/loader/Loader';
 
 const SqlLinting = () => {
     const [queryInput, setQueryInput] = useState(`SELECT * FROM users`);
@@ -323,16 +324,7 @@ const SqlLinting = () => {
             </div>
 
 
-            <div className='loading-container'>
-                <RingLoader
-                    color={'#26667F'}
-                    loading={loading}
-                    // cssOverride={override}
-                    size={150}
-                    aria-label="Loading Spinner"
-                    data-testid="loader"
-                />
-            </div>
+          <Loader isLoading={loading} />
 
         </div>
     );
