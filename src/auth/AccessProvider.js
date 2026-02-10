@@ -10,6 +10,9 @@ export const accessList = {
     canViewApprovels: 'canViewApprovels',
     canViewAuditLog: 'canViewAuditLog',
     canChangeSensitivity: 'canChangeSensitivity',
+    canViewDataQuality: 'canViewDataQuality',
+    isAdminOnly: 'isAdminOnly',
+    isEditorOnly: 'isEditorOnly',
 }
 
 export const rolesAccess =  {
@@ -23,6 +26,10 @@ export const rolesAccess =  {
         [accessList.canViewAuditLog] : true,
         [accessList.canChangeSensitivity] : true,
         [accessList.canRequestDb] : true,
+        [accessList.canViewDataQuality] : true,
+        [accessList.isAdminOnly] : true,
+        [accessList.isEditorOnly] : true,
+
 
     },
      [roles.editor] : {
@@ -31,10 +38,13 @@ export const rolesAccess =  {
         // [accessList.canViewUsers] : true,
         // [accessList.canEditUsers] : true,
          [accessList.canRequestDb] : true,
+         [accessList.canViewDataQuality] : true,
+         [accessList.isEditorOnly] : true,
     },
     [roles.viewer] : {
         [accessList.canViewDashboard] : true,
         // [accessList.canViewUsers] : true,
+         [accessList.canViewDataQuality] : true,
          [accessList.canRequestDb] : true,
     }
 }

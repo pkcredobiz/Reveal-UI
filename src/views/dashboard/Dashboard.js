@@ -382,11 +382,11 @@ const Dashboard = () => {
 
     return (
       <>
-        <CRow>
+        
           {lastScannedTime && <CAlert color="success"><b>Last Scanned: </b> {formatTime(lastScannedTime)} </CAlert>}
 
 
-        </CRow>
+        
 
         <CRow>
 
@@ -436,7 +436,7 @@ const Dashboard = () => {
                   <h4>Scan File</h4>
                 </div>
 
-                <div className='mb-3'>
+                <div className='mb-4'>
                   <input type="file" onChange={(e) => handleFileChange(e)} />
                   {selectedFile && <p>Selected File: {selectedFile.name}</p>}
                   {/* Upload button will go here */}
@@ -465,7 +465,7 @@ const Dashboard = () => {
     return (
       <>
         {Object.keys(databasesResult).length > 0 && showResult && <h2>Result</h2>}
-        <CAccordion activeItemKey={1}>
+        <CAccordion activeItemKey={1} className='db-list-accordian'>
           {Object.keys(databasesResult).map((db) => (
 
 

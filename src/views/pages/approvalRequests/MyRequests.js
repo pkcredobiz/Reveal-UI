@@ -297,12 +297,12 @@ const MyRequests = () => {
                 
                 <div class="info-item valid-days">
                     <span class="icon">📅</span>
-                    <p>Password will be valid for <strong class="day-count">30</strong> days</p>
+                    <p> Password will be valid for <strong class="day-count">30</strong> days</p>
                 </div>
                 
                 <div class="info-item visible-days">
                     <span class="icon">🔒</span>
-                    <p>Password will not be visible after <strong class="day-count warning">5</strong> days</p>
+                    <p> Password will not be visible after <strong class="day-count warning">5</strong> days</p>
                 </div>
             </div>
               

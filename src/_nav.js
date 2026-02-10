@@ -85,7 +85,7 @@ const _nav = [
     name: 'SchemaDrift',
     to: '/schemaDrift',
     icon: <CIcon icon={cilCheckCircle} customClassName="nav-icon" />,
-    permission: accessList.canViewApprovels
+    permission: accessList.isEditorOnly
     
   },
   {
@@ -93,7 +93,7 @@ const _nav = [
     name: 'Schema Timeline',
     to: '/schemaTimeline',
     icon: <CIcon icon={cilCheckCircle} customClassName="nav-icon" />,
-    permission: accessList.canViewApprovels
+    permission: accessList.isEditorOnly
     
   },
   {
@@ -110,30 +110,35 @@ const _nav = [
     name: 'Metadata',
     to: '/metadata',
     icon: <CIcon icon={cilLayers} customClassName="nav-icon" />,
+    permission: accessList.isEditorOnly,
     items: [
       {
         component: CNavItem,
         name: 'Tables',
         to: '/metadataTables',
         icon: <CIcon icon={cilTablet} customClassName="nav-icon" />,
+        permission: accessList.isEditorOnly,
       },
       {
         component: CNavItem,
         name: 'Search',
         to: '/metadataSearch',
         icon: <CIcon icon={cilSearch} customClassName="nav-icon" />,
+        permission: accessList.isEditorOnly,
       },
       {
         component: CNavItem,
         name: 'Sync',
         to: '/metadataSync',
         icon: <CIcon icon={cilSync} customClassName="nav-icon" />,
+        permission: accessList.isEditorOnly,
       },
       {
         component: CNavItem,
         name: 'Audit Trail',
         to: '/audit-trail',
         icon: <CIcon icon={cilHistory} customClassName="nav-icon" />,
+        permission: accessList.isEditorOnly,
       },
      
     ],
@@ -143,18 +148,21 @@ const _nav = [
     name: 'SQL Linting',
     to: '/sqlLintingList',
     icon: <CIcon icon={cilLayers} customClassName="nav-icon" />,
+    permission: accessList.isEditorOnly,
     items: [
       {
         component: CNavItem,
         name: 'List',
         to: '/sqlLintingList',
         icon: <CIcon icon={cilTablet} customClassName="nav-icon" />,
+        permission: accessList.isEditorOnly,
       },
       {
         component: CNavItem,
         name: 'Analyze SQL',
         to: '/sqlLinting',
         icon: <CIcon icon={cilSearch} customClassName="nav-icon" />,
+        permission: accessList.isEditorOnly,
       },
       
     ],

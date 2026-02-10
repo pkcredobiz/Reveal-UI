@@ -114,7 +114,7 @@ const MetadataTables = () => {
                   </CFormSelect> */}
                 </div>
                 <div >
-                  <button className="btn btn-primary" onClick={(event) => getDatabaseDrift()}>Select Database</button>
+                  <button className="btn btn-primary" onClick={(event) => getDatabaseDrift()}>Search Metadata</button>
                 </div>
               </CCardBody>
             </CCard>

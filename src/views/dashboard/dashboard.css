@@ -84,3 +84,9 @@
   box-shadow: 0 0 15px ; /* Glow effect */
   transform: scale(1.05); /* Extra emphasis */
 }
+
+.db-list-accordian .accordion-button {
+   
+    background-color: var(--cui-accordion-active-bg);
+    
+}

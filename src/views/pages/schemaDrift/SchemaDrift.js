@@ -94,7 +94,7 @@ const SchemaDrift = () => {
 
   return (
     <div className="bg-body-tertiary min-vh-100 flex-row ">
-      <CContainer>
+      
         <div className=" py-4" style={{ background: "#f6f7fb" }}>
     
 
@@ -176,7 +176,7 @@ const SchemaDrift = () => {
       <Loader isLoading={loading} />
        
     </div>
-      </CContainer>
+     
     </div>
   )
 }

@@ -129,6 +129,7 @@ const MetadataSearch = () => {
                       placeholder="Search table name..."
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
+                      className='search-input'
                     />
                   </CInputGroup>
                 </div>

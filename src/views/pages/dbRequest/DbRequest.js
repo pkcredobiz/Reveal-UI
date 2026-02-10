@@ -42,7 +42,7 @@ const DbRequest = () => {
     const loggedUser = useAppSelector(getLoginUser)
     // const [dbList, setDbList] = useState([])
     const [dbSelected, setDbSelected] = useState([])
-    const [isLoading, setIsLoading] = useState(true)
+    const [loading, setLoading] = useState(true)
 
     const { data:dbList, error, isFetching } = useGetDbListQuery()
 
@@ -59,7 +59,7 @@ const DbRequest = () => {
 
         // fetchDbList()
         console.log('useEffect loading', isFetching)
-        setIsLoading(isFetching)
+        setLoading(isFetching)
 
     }, [isFetching])
 
@@ -159,7 +159,7 @@ const DbRequest = () => {
         
         
                     </CCol>
-                   <Loader isLoading={isLoading} />
+                   <Loader isLoading={loading} />
 
             </CRow>
         </>
