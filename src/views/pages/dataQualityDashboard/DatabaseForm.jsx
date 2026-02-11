@@ -10,7 +10,7 @@ import Loader from '../../../components/loader/Loader';
 
 
 /* ---------------- STEP 1 ---------------- */
-export default function DatabaseForm({ defaultData, saveData, next }) {
+export default function DatabaseForm({ defaultData, saveData,saveDbData, dbData, parentDbSel, saveParentDbSel, next }) {
   const [localData, setLocalData] = useState({
     name: defaultData.name,
     email: defaultData.email,
@@ -19,16 +19,17 @@ export default function DatabaseForm({ defaultData, saveData, next }) {
 
 
   const { data: dbList, error, isFetching } = useGetDbListQuery()
-   const [dbSelected, setDbSelected] = useState('');
+   const [dbSelected, setDbSelected] = useState(parentDbSel ? parentDbSel : '');
     const [selectedMap, setSelectedMap] = useState(defaultData);
     const [expandedTables, setExpandedTables] = useState({});
     const [selectedRules, setSelectedRules] = useState([]);
-    const [tables, setTables] = useState({});
+    const [tables, setTables] = useState(dbData ? dbData : {});
     const [loading, setLoading] = useState(false)
 
     const handleDbChange = (value) => {
         // this.setState({obj: this.props.listOption[e.target.value].obj})
         setDbSelected(value);
+        saveParentDbSel(value)
         // getDatabaseDrift(value.db_name)
     
       }
@@ -44,6 +45,8 @@ export default function DatabaseForm({ defaultData, saveData, next }) {
           setLoading(false)
           console.log("Schema Drift Response:", response?.data)
           setTables(response?.data)
+          saveDbData(response?.data)
+
           console.log("Schema Drift Response tables:", response?.data)
     
           // setLoading(false)
@@ -130,8 +133,7 @@ export default function DatabaseForm({ defaultData, saveData, next }) {
               </div>
 
               <button className="btn primary-btn btn-db-select" onClick={(event) => getDatabaseTables()}>
-                <span class="btn-icon">🗄️</span>
-                Connect
+                Select Database
               </button>
              </div>
           </div>

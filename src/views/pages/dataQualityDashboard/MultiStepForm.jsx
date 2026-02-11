@@ -17,6 +17,9 @@ export default function MultiStepForm() {
   const [selectedRules, setSelectedRules] = useState(['NOT_NULL', 'PRIMARY_KEY_NOT_NULL', 'UNIQUE_VALUE', 'EMAIL_REGEX', 'PRICE_RANGE']);
   const [selectedCols, setSelectedCols] = useState([]);
 
+  const [dbData, setDbData] = useState(null)
+  const [dbSelected, setDbSelected] = useState(null)
+
 
   const next = () => setStep((s) => s + 1);
   const back = () => setStep((s) => s - 1);
@@ -34,6 +37,10 @@ export default function MultiStepForm() {
           <DatabaseForm
             defaultData={selectedCols}
             saveData={setSelectedCols}
+            saveDbData={setDbData}
+            dbData={dbData}
+            parentDbSel={dbSelected}
+            saveParentDbSel={setDbSelected}
             next={next}
           />
         )}
