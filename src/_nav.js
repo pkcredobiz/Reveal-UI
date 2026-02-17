@@ -104,6 +104,14 @@ const _nav = [
     permission: accessList.canViewDataQuality
     
   },
+  {
+    component: CNavItem,
+    name: 'Database Audit Logs',
+    to: '/dbAuditLogs',
+    icon: <CIcon icon={cilChartPie} customClassName="nav-icon" />,
+    permission: accessList.isViewerOnly
+    
+  },
 
   {
     component: CNavGroup,

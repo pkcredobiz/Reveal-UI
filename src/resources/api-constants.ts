@@ -40,5 +40,6 @@ export const apiUrls = {
     getMetadataColumnLineage : apiBaseUrl + `metadata/lineage`,
     getDataQualityResult : apiBaseUrl + `data-quality/apply-rule`,
     getMetadataTableSamples : apiBaseUrl + `sample-data`,
+    getDbAudit : apiBaseUrl + `db-audit-logs`,
     
 }

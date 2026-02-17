@@ -26,6 +26,7 @@
     "@coreui/react": "^5.7.1",
     "@coreui/react-chartjs": "^3.0.0",
     "@coreui/utils": "^2.0.2",
+    "@monaco-editor/react": "^4.7.0",
     "@popperjs/core": "^2.11.8",
     "@reduxjs/toolkit": "^2.9.2",
     "@tanstack/react-table": "^8.21.3",

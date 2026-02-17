@@ -13,6 +13,7 @@ export const accessList = {
     canViewDataQuality: 'canViewDataQuality',
     isAdminOnly: 'isAdminOnly',
     isEditorOnly: 'isEditorOnly',
+    isViewerOnly: 'isViewerOnly',
 }
 
 export const rolesAccess =  {
@@ -29,6 +30,7 @@ export const rolesAccess =  {
         [accessList.canViewDataQuality] : true,
         [accessList.isAdminOnly] : true,
         [accessList.isEditorOnly] : true,
+        [accessList.isViewerOnly] : true,
 
 
     },
@@ -40,12 +42,14 @@ export const rolesAccess =  {
          [accessList.canRequestDb] : true,
          [accessList.canViewDataQuality] : true,
          [accessList.isEditorOnly] : true,
+         [accessList.isViewerOnly] : false,
     },
     [roles.viewer] : {
         [accessList.canViewDashboard] : true,
         // [accessList.canViewUsers] : true,
          [accessList.canViewDataQuality] : true,
          [accessList.canRequestDb] : true,
+         [accessList.isViewerOnly] : true,
     }
 }
 

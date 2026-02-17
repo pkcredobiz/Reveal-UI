@@ -89,6 +89,21 @@ const SqlLinting = () => {
         })
     }
 
+    const getRiskBadgeClass = (level) => {
+        switch (level) {
+            case 'LOW':
+                return 'bg-success bg-opacity-10 text-success border border-success';
+            case 'MEDIUM':
+                return 'bg-warning bg-opacity-10 text-warning border border-warning';
+            case 'HIGH':
+                return 'bg-danger bg-opacity-10 text-danger border border-danger';
+            case 'CRITICAL':
+                return 'bg-dark text-white';
+            default:
+                return 'bg-secondary bg-opacity-10 text-secondary border border-secondary';
+        }
+    };
+
     return (
         <div className="min-vh-100 bg-light p-4 font-sans">
             <div className="container" style={{ maxWidth: '1200px' }}>
@@ -229,9 +244,112 @@ const SqlLinting = () => {
                                 </div>
                             </div>
                         </div>
+
                     </div>
 
 
+                )}
+
+                {lintResult?.risk_validation && (
+                    <div className="row g-4 mb-4">
+                        <div className="col-12">
+                            <div className="card shadow-sm border-0">
+                                <div className="card-body p-4">
+                                    <h5 className="card-title fw-bold mb-4 d-flex align-items-center gap-2">
+                                        <CIcon icon={cilShieldAlt} className="text-primary" height={20} />
+                                        Risk Validation
+                                    </h5>
+
+                                    {/* Top Summary */}
+                                    <div className="d-flex flex-wrap gap-4 mb-4">
+
+                                        <div>
+                                            <div className="text-muted small">Risk Level</div>
+                                            <span className={`badge ${getRiskBadgeClass(lintResult.risk_validation.risk_level)}`}>
+                                                {lintResult.risk_validation.risk_level}
+                                            </span>
+                                        </div>
+
+                                        <div className="border-start ps-4">
+                                            <div className="text-muted small">Risk Score</div>
+                                            <div className="fw-bold">
+                                                {lintResult.risk_validation.risk_score}
+                                            </div>
+                                        </div>
+
+                                        <div className="border-start ps-4">
+                                            <div className="text-muted small">Statement Type</div>
+                                            <div className="fw-bold">
+                                                {lintResult.risk_validation.statement_type}
+                                            </div>
+                                        </div>
+
+                                        <div className="border-start ps-4">
+                                            <div className="text-muted small">Reversible</div>
+                                            <span className={`badge ${lintResult.risk_validation.reversible
+                                                ? 'bg-success bg-opacity-10 text-success border border-success'
+                                                : 'bg-danger bg-opacity-10 text-danger border border-danger'
+                                                }`}>
+                                                {lintResult.risk_validation.reversible ? 'Yes' : 'No'}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    {/* Operation Details */}
+                                    {lintResult.risk_validation.operation && (
+                                        <div className="mb-4">
+                                            <h6 className="fw-semibold mb-2">Operation Details</h6>
+                                            <div className="row">
+                                                <div className="col-md-6">
+                                                    <div className="text-muted small">Type</div>
+                                                    <div className="fw-medium">
+                                                        {lintResult.risk_validation.operation.type}
+                                                    </div>
+                                                </div>
+                                                <div className="col-md-6">
+                                                    <div className="text-muted small">Column</div>
+                                                    <div className="fw-medium">
+                                                        {lintResult.risk_validation.operation.column}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {/* Recommendations */}
+                                    {lintResult.risk_validation.recommendations?.length > 0 && (
+                                        <div className="mb-4">
+                                            <h6 className="fw-semibold mb-2">Recommendations</h6>
+                                            <ul className="mb-0">
+                                                {lintResult.risk_validation.recommendations.map((rec, idx) => (
+                                                    <li key={idx} className="text-secondary">
+                                                        {rec}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+
+                                    {/* Rollback SQL */}
+                                    {lintResult.risk_validation.rollback_sql && (
+                                        <div>
+                                            <h6 className="fw-semibold mb-2">Rollback SQL</h6>
+                                            <div
+                                                className="p-3 rounded text-white font-monospace"
+                                                style={{
+                                                    backgroundColor: '#0f172a',
+                                                    fontSize: '0.85rem'
+                                                }}
+                                            >
+                                                {lintResult.risk_validation.rollback_sql}
+                                            </div>
+                                        </div>
+                                    )}
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 )}
 
                 {lintResult?.sensitivity && (
@@ -324,10 +442,13 @@ const SqlLinting = () => {
             </div>
 
 
-          <Loader isLoading={loading} />
+            <Loader isLoading={loading} />
 
         </div>
     );
 };
+
+
+
 
 export default SqlLinting;

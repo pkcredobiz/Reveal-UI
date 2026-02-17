@@ -18,6 +18,7 @@ const SqlLinting = React.lazy(() => import('./views/pages/sqlLinting/SqlLinting'
 const SqlLintingList = React.lazy(() => import('./views/pages/sqlLinting/SqlLintingList'))
 
 const DataQualityDashboard = React.lazy(() => import('./views/pages/dataQualityDashboard/MultiStepForm'))
+const DbAuditLogs = React.lazy(() => import('./views/pages/dbAudit/dbAudit'))
 // const DataQualityDashboard2 = React.lazy(() => import('./views/pages/dataQualityDashboard/MultiStepForm'))
 
 const Dashboard = React.lazy(() => import('./views/dashboard/Dashboard'))
@@ -39,6 +40,7 @@ const routes = [
   { path: '/sqlLinting', name: 'SQL Linting', roles:[ roles.admin, roles.editor], element: SqlLinting },
   { path: '/sqlLintingList', name: 'SQL Linting List', roles:[ roles.admin, roles.editor], element: SqlLintingList },
   { path: '/dataQualityDashboard', name: 'Data Quality Dashboard', roles:[ roles.admin, roles.editor, roles.viewer], element: DataQualityDashboard },
+  { path: '/dbAuditLogs', name: 'DB Audit Logs', roles:[ roles.admin, roles.editor, roles.viewer], element: DbAuditLogs },
   // { path: '/DataQualityDashboard2', name: 'Data Quality Dashboard', roles:[ roles.admin], element: DataQualityDashboard },
 
 

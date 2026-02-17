@@ -434,6 +434,24 @@ export function getAudit() {
     });
 }
 
+export function getDbAudit(params) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.get(apiUrls.getDbAudit, {params:params}).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
 export function getPendingApprovels() {
     
     return new Promise((resolve, reject) => {
