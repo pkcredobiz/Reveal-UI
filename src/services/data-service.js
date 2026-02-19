@@ -672,6 +672,30 @@ export function getMetadataTables(params ) {
 }
 
 
+export function getDbRishDashboardData(params ) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.get(apiUrls.getDbRishDashboardData,  { params: params }).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
+
 export function getMetadataTableSamples(params ) {
     
     return new Promise((resolve, reject) => {

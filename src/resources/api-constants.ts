@@ -41,5 +41,6 @@ export const apiUrls = {
     getDataQualityResult : apiBaseUrl + `data-quality/apply-rule`,
     getMetadataTableSamples : apiBaseUrl + `sample-data`,
     getDbAudit : apiBaseUrl + `db-audit-logs`,
+    getDbRishDashboardData : apiBaseUrl + `risk-dashboard`,
     
 }

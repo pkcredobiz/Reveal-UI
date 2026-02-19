@@ -39,6 +39,17 @@ const _nav = [
   },
   {
     component: CNavItem,
+    name: 'Risk Dashboard',
+    to: '/riskDashboard',
+    icon: <CIcon icon={cilSpeedometer} customClassName="nav-icon" />,
+    permission:accessList.canViewDashboard
+    // badge: {
+    //   color: 'info',
+    //   text: 'NEW',
+    // },
+  },
+  {
+    component: CNavItem,
     name: 'Users',
     to: '/userIndex',
     icon: <CIcon icon={cilUser} customClassName="nav-icon" />,
