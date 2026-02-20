@@ -30,8 +30,8 @@ export default function RiskBreakdown({ breakdown }) {
                         {risks.map(risk => (
                             <tr key={risk.name}>
                                 <td>{risk.name}</td>
-                                <td>{risk.score}</td>
-                                <td>{risk.weight}</td>
+                                <td>{risk.weighted_score}</td>
+                                <td>{(risk.weight * 100).toFixed(0)}%</td>
                                 <td style={{ width: "40%" }}>
                                    
                                     <div className="progress">

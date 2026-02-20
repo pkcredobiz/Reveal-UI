@@ -25,7 +25,7 @@ export default function RiskCards({ breakdown }) {
                                     </h6>
 
                                     <h3 className="fw-bold mb-0">
-                                        {risk.score}
+                                        {risk.score} / 100
                                     </h3>
                                 </div>
 
@@ -39,7 +39,7 @@ export default function RiskCards({ breakdown }) {
                                 {risk.name}
                             </h6>
 
-                            <h3>{risk.score}</h3>
+                            
 
                             {risk.details.error &&
                                 <span className="badge bg-light text-dark mt-2">
