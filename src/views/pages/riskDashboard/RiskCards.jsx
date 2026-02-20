@@ -35,9 +35,7 @@ export default function RiskCards({ breakdown }) {
                             </div>
 
 
-                            <h6 className="text-muted text-uppercase">
-                                {risk.name}
-                            </h6>
+                           
 
                             
 
