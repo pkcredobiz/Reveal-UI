@@ -18,6 +18,7 @@ import Loader from '../../../components/loader/Loader';
 const SqlLinting = () => {
     const [queryInput, setQueryInput] = useState(`SELECT * FROM users`);
     const [lintResult, setLintResult] = useState(null);
+    const [lintResultError, setLintResultError] = useState(null);
 
     const [loading, setLoading] = useState(false);
     const { data: dbList, error, isFetching } = useGetDbListQuery()
@@ -42,8 +43,14 @@ const SqlLinting = () => {
             console.log("Schema Drift Response:", response?.data)
             setLintResult(response?.data)
             console.log("Schema Drift Response tables:", response?.data)
+            setLintResultError(null)
 
             // setLoading(false)
+        }).catch((error) => {
+            setLoading(false)
+            console.error("Error fetching SQL review:", error)
+            setLintResult(null)
+            setLintResultError(error?.response?.data)
         })
 
     };
@@ -285,6 +292,13 @@ const SqlLinting = () => {
                                         </div>
 
                                         <div className="border-start ps-4">
+                                            <div className="text-muted small">Rows Affected</div>
+                                            <div className="fw-bold text-danger">
+                                                {lintResult.risk_validation.rows_affected?.toLocaleString() ?? 'N/A'}
+                                            </div>
+                                        </div>
+
+                                        <div className="border-start ps-4">
                                             <div className="text-muted small">Reversible</div>
                                             <span className={`badge ${lintResult.risk_validation.reversible
                                                 ? 'bg-success bg-opacity-10 text-success border border-success'
@@ -293,6 +307,8 @@ const SqlLinting = () => {
                                                 {lintResult.risk_validation.reversible ? 'Yes' : 'No'}
                                             </span>
                                         </div>
+
+                                       
                                     </div>
 
                                     {/* Operation Details */}
@@ -312,6 +328,24 @@ const SqlLinting = () => {
                                                         {lintResult.risk_validation.operation.column}
                                                     </div>
                                                 </div>
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {lintResult.risk_validation.impacting_stored_procedures?.length > 0 && (
+                                        <div className="mb-4">
+                                            <h6 className="fw-semibold mb-3">Impacting Stored Procedures</h6>
+
+                                            <div className="d-flex flex-wrap gap-2">
+                                                {lintResult.risk_validation.impacting_stored_procedures.map((proc, idx) => (
+                                                    <span
+                                                        key={idx}
+                                                        className="badge bg-warning bg-opacity-10 text-warning border border-warning px-3 py-2"
+                                                        style={{ fontSize: '0.85rem' }}
+                                                    >
+                                                        {proc}
+                                                    </span>
+                                                ))}
                                             </div>
                                         </div>
                                     )}
@@ -429,6 +463,51 @@ const SqlLinting = () => {
                         </div>
                     </div>
                 )}
+
+
+                {lintResultError?.status === 'error' && (
+                    <div className="row g-4 mb-4">
+                        <div className="col-12">
+                            <div className="card border-0 shadow-sm">
+                                <div className="card-body p-4">
+
+                                    {/* Header */}
+                                    <div className="d-flex align-items-center gap-3 mb-3">
+                                        <div
+                                            className="d-flex align-items-center justify-content-center rounded-circle bg-danger bg-opacity-10"
+                                            style={{ width: 50, height: 50 }}
+                                        >
+                                            <CIcon icon={cilX} className="text-danger" height={24} />
+                                        </div>
+
+                                        <div>
+                                            <h5 className="fw-bold text-danger mb-1">
+                                                SQL Execution Error
+                                            </h5>
+                                            <span className="badge bg-danger bg-opacity-10 text-danger border border-danger">
+                                                {lintResultError.type}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    {/* Error Message */}
+                                    <div
+                                        className="p-3 rounded font-monospace"
+                                        style={{
+                                            backgroundColor: '#1e293b',
+                                            color: '#f8fafc',
+                                            fontSize: '0.9rem'
+                                        }}
+                                    >
+                                        {lintResultError.message}
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
 
 
                 <div className="card shadow-sm border-0">
