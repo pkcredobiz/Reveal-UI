@@ -36,6 +36,10 @@ const MetadataSync = () => {
         console.log("Schema Drift Response databases:", response?.data?.databases)
 
         // setLoading(false)
+      }).catch((error) => {
+        setLoading(false)
+        console.log("Error fetching data:", error)
+        alert("Error while fetching data")
       })
   }
   const syncMetadataClick = () => {
@@ -48,6 +52,10 @@ const MetadataSync = () => {
         
          getDatabaseDrift()
         // setLoading(false)
+      }).catch((error) => {
+        setLoading(false)
+        console.log("Error fetching data:", error)
+        alert("Error while fetching data")
       })
   }
 

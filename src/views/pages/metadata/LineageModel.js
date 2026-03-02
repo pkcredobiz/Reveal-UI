@@ -63,7 +63,7 @@ const LineageModel = ({ visible, onClose, data }) => {
         //   setShowModal(true);
   
           // setLoading(false)
-        }).error((err) => {
+        }).catch((err) => {
           setError("Failed to load metadata. Please try again.");
         })
   

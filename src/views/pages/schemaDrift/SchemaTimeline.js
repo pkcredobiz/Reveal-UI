@@ -52,6 +52,10 @@ const SchemaTimeline = () => {
         console.log("Schema Drift Response drift_events:", response?.data?.timeline)
 
         // setLoading(false)
+      }).catch((error) => {
+        setLoading(false)
+        console.log("Error fetching data:", error)
+        alert("Error while fetching data")
       })
   }
 

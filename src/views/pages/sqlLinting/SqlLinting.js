@@ -15,8 +15,9 @@ import { approveSqlLint, getSqlReview, useGetDbListQuery } from '../../../servic
 import { CCard, CCardBody } from '@coreui/react';
 import Loader from '../../../components/loader/Loader';
 
-const SqlLinting = () => {
-    const [queryInput, setQueryInput] = useState(`SELECT * FROM users`);
+const SqlLinting = ({query}) => {
+    console.log("Received query:", query)
+    const [queryInput, setQueryInput] = useState(query || `SELECT * FROM users`);
     const [lintResult, setLintResult] = useState(null);
     const [lintResultError, setLintResultError] = useState(null);
 
@@ -93,6 +94,10 @@ const SqlLinting = () => {
             console.log("SQL Action Response:", response?.data)
             setLoading(false)
             alert(`SQL ${action}d successfully!`)
+        }).catch((error) => {
+          setLoading(false)
+          console.log("Error fetching data:", error)
+          alert("Error while fetching data")
         })
     }
 

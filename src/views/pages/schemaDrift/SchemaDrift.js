@@ -46,6 +46,10 @@ const SchemaDrift = () => {
         console.log("Schema Drift Response drift_events:", response?.data?.drift_events)
 
         // setLoading(false)
+      }).catch((error) => {
+        setLoading(false)
+        console.log("Error fetching data:", error)
+        alert("Error while fetching data")
       })
   }
   const gettMetrices = (db) => {
@@ -56,6 +60,10 @@ const SchemaDrift = () => {
         console.log("Schema Drift Response drift_events:", response?.data?.metrics)
 
         // setLoading(false)
+      }).catch((error) => {
+        setLoading(false)
+        console.log("Error fetching data:", error)
+        alert("Error while fetching data")
       })
   }
 

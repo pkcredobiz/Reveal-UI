@@ -74,6 +74,10 @@ const MyRequests = () => {
             setLoading(false)
 
         // setLoading(false)
+        }).catch((error) => {
+          setLoading(false)
+          console.log("Error fetching data:", error)
+          alert("Error while fetching data")
         })
     }
 

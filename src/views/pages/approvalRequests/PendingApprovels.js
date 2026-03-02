@@ -63,6 +63,10 @@ const PendingApprovels = () => {
             setLoading(false)
 
         // setLoading(false)
+        }).catch((error) => {
+          setLoading(false)
+          console.log("Error fetching data:", error)
+          alert("Error while fetching data")
         })
     }
 
@@ -177,12 +181,30 @@ const PendingApprovels = () => {
         // console.log('item', item)
        
     }
+
+    const showId = (row) => {
+      console.log('row', row)
+      switch (row.original.type) {
+        case  'sql_review':  
+          return row.original.display_id;
+        default:
+          return row.original.id;
+      }
+
+    }
   
 
     
     const columns2 = useMemo(
       () => [
-      { header: 'Id', accessorKey: 'id' },
+      // { header: 'Id', accessorKey: 'id' },
+      { 
+        header: 'ID',
+        // accessorKey: 'id',
+        cell: ({ row } ) => (
+          showId(row)
+        ),
+      },
       { header: 'Type', accessorKey: 'type' },
       { header: 'Requester Email', accessorKey: 'requester_email' },
       { 

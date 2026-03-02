@@ -50,6 +50,10 @@ export default function DatabaseForm({ defaultData, saveData,saveDbData, dbData,
           console.log("Schema Drift Response tables:", response?.data)
     
           // setLoading(false)
+        }).catch((error) => {
+          setLoading(false)
+          console.log("Error fetching data:", error)
+          alert("Error while fetching data")
         })
       }
     
@@ -172,7 +176,7 @@ export default function DatabaseForm({ defaultData, saveData,saveDbData, dbData,
                         <span className="table-name">{table.name}</span>
 
                         {selectedCount > 0 && (
-                          <span className="badge">{selectedCount} selected</span>
+                          <span className="badge-custom">{selectedCount} selected</span>
                         )}
                       </div>
 

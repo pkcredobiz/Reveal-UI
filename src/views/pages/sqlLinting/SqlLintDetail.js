@@ -10,14 +10,15 @@ import {
     cilInfo
 } from '@coreui/icons';
 import CIcon from '@coreui/icons-react';
-import { getSqlLintDetail } from '../../../services/data-service';
+import { approveSqlLint, getSqlLintDetail } from '../../../services/data-service';
 
-const SqlLintDetail = ({ data }) => {
+const SqlLintDetail = ({ data, onStatusChange }) => {
 
     const [loading, setLoading] = useState(true);
     const [details, setDetails] = useState(null);
     const [review, setReview] = useState();
     const [error, setError] = useState(null);
+    const [statusPending, setStatusPending] = useState(true)
 
     const getTableDetail = () => {
           setLoading(true)
@@ -28,6 +29,7 @@ const SqlLintDetail = ({ data }) => {
             setLoading(false)
             console.log("Schema Drift Response:", response?.data?.review)
             setReview(response?.data?.review)
+            setStatusPending(response?.data?.review?.status == 'PENDING')
             console.log("Schema Drift Response tables:",   response?.data?.review)
     
             // setLoading(false)
@@ -49,8 +51,8 @@ const SqlLintDetail = ({ data }) => {
       if (loading) {
         return (
           <div className="loader-container">
-            <div className="spinner"></div>
-            <p>Fetching Details...</p>
+            <div className="spinner bg-blue-spinner"></div>
+            {/* <p>Fetching Details...</p> */}
           </div>
         );
       }
@@ -81,8 +83,52 @@ const SqlLintDetail = ({ data }) => {
         }
     };
 
+    const sqlAction = (action) => {
+
+
+        let params = {
+            review_id: review.review_id,
+            reason: "waste",
+            action: action,
+
+        }
+        setLoading(true)
+        approveSqlLint(params).then((response) => {
+            console.log("SQL Action Response:", response?.data)
+            setLoading(false)
+            setStatusPending(false)
+            onStatusChange(action)
+            alert(`SQL ${action}d successfully!`)
+        }).catch((error) => {
+            setLoading(false)
+            console.log("Error fetching data:", error)
+            alert("Error while fetching data")
+        })
+    }
+
     return (
         <div className="bg-light p-3 border-top border-bottom" style={{ fontSize: '0.85rem' }}>
+
+        <div className='container-fluid'>
+
+        
+
+         <div className="row g-3 mb-4">
+                
+                {statusPending && (
+                    <div className="col-12 border-end">
+                            <div className="card shadow-sm border-0">
+                                <div className="card-body p-3 d-flex flex-wrap gap-2">
+                                    <button className="btn btn-success fw-medium px-4 m-0" onClick={() => sqlAction('approve')}>Approve</button>
+                                    <button className="btn btn-danger fw-medium px-4" onClick={() => sqlAction('reject')}>Reject</button>
+                                    
+                                </div>
+                            </div>
+                    </div>
+                )}
+            </div>
+           
+            
             <div className="row g-3">
                 
                
@@ -143,13 +189,15 @@ const SqlLintDetail = ({ data }) => {
                                         )}
                                     </div>
                                 </div>
-                                <span className={`badge ${v.severity === 'HIGH' ? 'bg-warning text-dark' : 'bg-info text-dark'} ms-2`} style={{ fontSize: '0.7rem' }}>
+                                <span className={`badge-custom ${v.severity === 'HIGH' ? 'bg-warning text-dark' : 'bg-info text-dark'} ms-2`} style={{ fontSize: '0.7rem' }}>
                                     {v.severity}
                                 </span>
                             </div>
                         ))}
                     </div>
                 </div>
+
+            </div>
 
             </div>
 

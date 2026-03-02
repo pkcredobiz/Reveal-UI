@@ -42,6 +42,10 @@ const DataQualityResult = ({ data, back}) => {
               console.log("Schema Drift Response tables:", response?.data)
         
               // setLoading(false)
+            }).catch((error) => {
+              setLoading(false)
+              console.log("Error fetching data:", error)
+              alert("Error while fetching data")
             })
 
       }

@@ -53,6 +53,10 @@ const MetadataTables = () => {
         console.log("Schema Drift Response tables:", response?.data?.tables)
 
         // setLoading(false)
+      }).catch((error) => {
+        setLoading(false)
+        console.log("Error fetching data:", error)
+        alert("Error while fetching data")
       })
   }
 
@@ -243,7 +247,7 @@ const MetadataDetails = ({ row, database }) => {
         <div className="owner-info">
           <strong>Owner:</strong> {details?.owner || "N/A"}
           {details?.tags?.map(tag => (
-            <span key={tag} className="badge">{tag}</span>
+            <span key={tag} className="badge-custom">{tag}</span>
           ))}
         </div>
         <div className="stats-row">

@@ -39,6 +39,12 @@ const MetadataSearch = () => {
   }
 
   const getDatabaseDrift = (db) => {
+
+      if(!search.trim() || !dbSelected){
+        alert("Please select database and enter search term")
+        return
+      }
+
       setLoading(true)
       let params = {
         db: dbSelected.db_name,
@@ -52,6 +58,10 @@ const MetadataSearch = () => {
         console.log("Schema Drift Response tables:", response?.data?.results)
 
         // setLoading(false)
+      }).catch((error) => {
+        setLoading(false)
+        console.log("Error fetching schema drift:", error)
+        alert("Error: " + error?.message)
       })
   }
 
@@ -126,7 +136,7 @@ const MetadataSearch = () => {
                       <CIcon icon={cilMagnifyingGlass} />
                     </CInputGroupText>
                     <CFormInput
-                      placeholder="Search table name..."
+                      placeholder="Search"
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       className='search-input'

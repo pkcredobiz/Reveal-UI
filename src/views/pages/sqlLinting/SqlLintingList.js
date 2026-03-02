@@ -1,5 +1,6 @@
 import React, { useMemo, useState, useEffect  } from 'react'
 import {
+  CBadge,
   CButton,
   CCard,
   CCardBody,
@@ -45,8 +46,28 @@ const SqlLintingList = () => {
         console.log("Schema Drift Response tables:", response?.data?.reviews)
 
         // setLoading(false)
+      }).catch((error) => {
+        setLoading(false)
+        console.log("Error fetching data:", error)
+        alert("Error while fetching data")
       })
   }
+
+  const renderAction = (action) => {
+
+      switch(action){
+        case 'REJECTED':
+          return <CBadge color="danger" shape="rounded-pill">{action} </CBadge>
+        case 'APPROVED': 
+          return <CBadge color="success" shape="rounded-pill">{action} </CBadge>
+        case 'PENDING': 
+          return <CBadge color="primary" shape="rounded-pill">{action} </CBadge>
+        default: 
+          return action
+      }
+
+     
+    }
 
 
     const columns2 = useMemo(
@@ -55,7 +76,15 @@ const SqlLintingList = () => {
       { header: 'SQL Preview', accessorKey: 'sql_preview' },
       { header: 'Created By', accessorKey: 'created_by' },
       { header: 'Severity Score', accessorKey: 'severity_score' },
-      { header: 'Status', accessorKey: 'status' },
+      { 
+        header: 'Status',
+        accessorKey: 'status',
+        cell: ({ getValue } ) => (
+          renderAction(getValue())
+          
+        ),
+  
+       },
       { header: 'Cost Score', accessorKey: 'cost_score' },
       { header: 'Table Name', accessorKey: 'created_at' },
      
@@ -69,6 +98,26 @@ const SqlLintingList = () => {
     getList();
   }, [])
     
+
+  const handleStatusChange = (status, review_id) => {
+
+      console.log("Status Change Triggered:", status, review_id)
+
+      let statusAction = status == 'approve' ? 'APPROVED' : 'REJECTED'
+      let statusHtml = renderAction(statusAction)
+      console.log("Status HTML:", statusHtml)
+    
+
+      // Update the status in the parent component's state
+      setSchemaDrift(prevState => 
+        prevState.map(item =>
+          item.review_id === review_id ? { ...item, status: statusHtml  } : item
+        )
+      );
+  }
+
+  
+
 
   return (
     <div className="bg-body-tertiary min-vh-100 d-flex flex-row ">
@@ -100,7 +149,7 @@ const SqlLintingList = () => {
               data={SchemaDrift} 
               renderSubComponent={({ row }) => (
                 console.log("Row in Subcomponent:", row),
-                <SqlLintDetail data={row} />
+                <SqlLintDetail data={row} onStatusChange={(status) => handleStatusChange(status, row.original.review_id)} />
               )}
 
             />
