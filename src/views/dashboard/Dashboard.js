@@ -470,7 +470,7 @@ const Dashboard = () => {
 
 
 
-            <CAccordionItem itemKey={1}>
+            <CAccordionItem itemKey={1} className='mb-3'>
               <CAccordionHeader><h3>{db}</h3></CAccordionHeader>
               <CAccordionBody>
                 {renderAnalyzeResult(db, databasesResult[db])}

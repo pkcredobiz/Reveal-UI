@@ -42,5 +42,7 @@ export const apiUrls = {
     getMetadataTableSamples : apiBaseUrl + `sample-data`,
     getDbAudit : apiBaseUrl + `db-audit-logs`,
     getDbRishDashboardData : apiBaseUrl + `risk-dashboard`,
+    approveDbAccessRequest : apiBaseUrl + `approveDbAccess`,
+    getSqlLintingFullDetailById : apiBaseUrl + `sql/review-details`,
     
 }

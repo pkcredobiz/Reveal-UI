@@ -10,14 +10,21 @@ import {
 } from '@coreui/icons';
 import CIcon from '@coreui/icons-react';
 import Select from 'react-select';
-import { approveSqlLint, getSqlReview, useGetDbListQuery } from '../../../services/data-service';
+import { approveSqlLint, getSqlLintingFullDetailById, getSqlReview, useGetDbListQuery } from '../../../services/data-service';
 
 import { CCard, CCardBody } from '@coreui/react';
 import Loader from '../../../components/loader/Loader';
+import { useLocation } from 'react-router-dom';
 
 const SqlLinting = ({query}) => {
     console.log("Received query:", query)
-    const [queryInput, setQueryInput] = useState(query || `SELECT * FROM users`);
+    
+    const location = useLocation();
+
+
+    
+
+    const [queryInput, setQueryInput] = useState(`SELECT * FROM users`);
     const [lintResult, setLintResult] = useState(null);
     const [lintResultError, setLintResultError] = useState(null);
 
@@ -55,6 +62,42 @@ const SqlLinting = ({query}) => {
         })
 
     };
+
+    useEffect(() => {
+        console.log('location.state in SqlLinting:', location.state)
+        const {id, query, db} = location.state || {}
+
+        console.log('Extracted id:', id)
+        console.log('Extracted query:', query)
+        console.log('Extracted db:', db)
+        if(location.state)
+        {
+            setLoading(true)
+            setQueryInput(query)
+
+            const dbObject = dbList?.find(databse => databse.db_name === db);
+            if(dbObject) {
+                setDbSelected(dbObject)
+            }
+
+            let params = {
+                review_id: id,
+              
+            }
+            setLoading(true)
+            getSqlLintingFullDetailById(params).then((response) => {
+                console.log("SQL Action Response:", response?.data)
+                setLoading(false)
+                setLintResult(response?.data?.review)
+                console.log("Schema Drift Response tables:", response?.data)
+                // setLintResultError(null)
+            }).catch((error) => {
+            setLoading(false)
+            console.log("Error fetching data:", error)
+            alert("Error while fetching data")
+            })
+        }
+    }, [])
 
 
     const getSeverityColor = (severity) => {
@@ -115,6 +158,11 @@ const SqlLinting = ({query}) => {
                 return 'bg-secondary bg-opacity-10 text-secondary border border-secondary';
         }
     };
+    
+    const canApproveReject = () => {
+        return (lintResult && lintResult?.approval_status == 'PENDING');
+
+    }
 
     return (
         <div className="min-vh-100 bg-light p-4 font-sans">
@@ -517,9 +565,9 @@ const SqlLinting = ({query}) => {
 
                 <div className="card shadow-sm border-0">
                     <div className="card-body p-3 d-flex flex-wrap gap-2">
-                        <button className="btn btn-success fw-medium px-4 m-0" disabled={!lintResult} onClick={() => sqlAction('approve')}>Approve</button>
+                        <button className="btn btn-success fw-medium px-4 m-0" disabled={!canApproveReject()} onClick={() => sqlAction('approve')}>Approve</button>
                         <button className="btn btn-primary fw-medium px-4" disabled={!lintResult?.violations.some(v => v.auto_fix)}>Auto-Fix</button>
-                        <button className="btn btn-danger fw-medium px-4" disabled={!lintResult} onClick={() => sqlAction('reject')}>Reject</button>
+                        <button className="btn btn-danger fw-medium px-4" disabled={!canApproveReject()} onClick={() => sqlAction('reject')}>Reject</button>
                         <button className="btn btn-light text-dark border fw-medium px-4">Request Changes</button>
                     </div>
                 </div>

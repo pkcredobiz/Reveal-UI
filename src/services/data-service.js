@@ -538,6 +538,28 @@ export function approvearkNonPiiRequest (params) {
     });
 }
 
+
+export function approveDbAccessRequest (params) {
+    
+    return new Promise((resolve, reject) => {
+        
+       
+       
+        CustomAxios.post(apiUrls.approveDbAccessRequest, params
+        ).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
 export function postApproveSqlReviewRequest (params) {
     
     return new Promise((resolve, reject) => {
@@ -903,6 +925,30 @@ export function approveSqlLint(params) {
     })
 }
 
+
+
+export function getSqlLintingFullDetailById(params) {
+    
+    return new Promise((resolve, reject) => {
+        console.log('apiUrls.processTables')
+        CustomAxios.get(apiUrls.getSqlLintingFullDetailById, { params: params } ).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
 
 
 export function getSqlLintingList() {
