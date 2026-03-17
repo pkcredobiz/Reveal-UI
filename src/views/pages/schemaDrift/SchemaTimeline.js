@@ -80,7 +80,7 @@ const SchemaTimeline = () => {
 
     const columns2 = useMemo(
         () => [
-        { header: 'Version Id', accessorKey: 'version_id' },
+        { header: 'Version Id', accessorKey: 'version' },
         { header: 'Approved By', accessorKey: 'approved_by' },
         { header: 'Is Baseline', accessorKey: 'is_baseline' },
         { header: 'Table cOunt', accessorKey: 'table_count' },

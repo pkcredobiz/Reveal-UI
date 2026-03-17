@@ -44,7 +44,7 @@ const PendingApprovels = () => {
     const showId = (row) => {
         switch (row.original.type) {
             case 'sql_review': 
-              return <span className="link-primary" onClick={() => goToSqlDetails(row)}>{row.original.display_id}</span>
+              return <span role="button" className="link-primary text-decoration-underline" onClick={() => goToSqlDetails(row)}>{row.original.display_id}</span>
             default:           
               return row.original.id
         }
@@ -137,6 +137,27 @@ const PendingApprovels = () => {
             default: break
         }
     }
+    
+    const renderAction = (action) => {
+    
+        switch(action){
+        case 'REJECTED':
+            return <CBadge color="danger" shape="rounded-pill">{action} </CBadge>
+        case 'APPROVED': 
+            return <CBadge color="success" shape="rounded-pill">{action} </CBadge>
+        case 'PENDING': 
+            return <CBadge color="primary" shape="rounded-pill">{action} </CBadge>
+        case 'ACTION_REQUIRED': 
+            return <CBadge color="danger" shape="rounded-pill">{action} </CBadge>
+        case 'RESUBMITTED': 
+            return <CBadge color="secondary" shape="rounded-pill">{action} </CBadge>
+        
+        default: 
+            return action
+        }
+
+        
+    }
 
     // ── Columns ──────────────────────────────────────────────────────────────
 
@@ -155,7 +176,15 @@ const PendingApprovels = () => {
         { header: 'Db Type',     accessorKey: 'db_type' },
         { header: 'Table Name',  accessorKey: 'table_name' },
         { header: 'Column Name', accessorKey: 'column_name' },
-        { header: 'Status',      accessorKey: 'status' },
+        { 
+            header: 'Status',
+            accessorKey: 'status',
+            cell: ({ getValue } ) => (
+            renderAction(getValue())
+            
+            ),
+    
+        },
         {
             header: 'Action',
             cell: ({ row }) => (

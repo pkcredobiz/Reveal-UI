@@ -6,8 +6,20 @@ import {
     cilSpeedometer,
     cilStorage,
     cilPeople,
-    cilShieldAlt
+    cilShieldAlt,
+   
 } from '@coreui/icons';
+
+import {
+    CModal,
+    CModalHeader,
+    CModalTitle,
+    CModalBody,
+    CModalFooter,
+    CButton,
+    CFormTextarea
+} from '@coreui/react';
+
 import CIcon from '@coreui/icons-react';
 import Select from 'react-select';
 import { approveSqlLint, getSqlLintingFullDetailById, getSqlReview, useGetDbListQuery } from '../../../services/data-service';
@@ -20,9 +32,8 @@ const SqlLinting = ({query}) => {
     console.log("Received query:", query)
     
     const location = useLocation();
-
-
-    
+    const [showRequestModal, setShowRequestModal] = useState(false);
+    const [changeReason, setChangeReason] = useState('');
 
     const [queryInput, setQueryInput] = useState(`SELECT * FROM users`);
     const [lintResult, setLintResult] = useState(null);
@@ -46,6 +57,13 @@ const SqlLinting = ({query}) => {
             "sql": queryInput,
             "db_type": dbSelected.db_type
         }
+
+        if(lintResult?.review_id){
+            params  = {
+                ...params,
+                review_id: lintResult.review_id
+            }
+        }   
         getSqlReview(params).then((response) => {
             setLoading(false)
             console.log("Schema Drift Response:", response?.data)
@@ -63,41 +81,54 @@ const SqlLinting = ({query}) => {
 
     };
 
+    const requestChanges = () => {
+        setShowRequestModal(true);
+    };
+
     useEffect(() => {
-        console.log('location.state in SqlLinting:', location.state)
-        const {id, query, db} = location.state || {}
 
-        console.log('Extracted id:', id)
-        console.log('Extracted query:', query)
-        console.log('Extracted db:', db)
-        if(location.state)
+    if (!location.state || !dbList) return;
+
+    const { id, query, db } = location.state;
+
+    setLoading(true);
+
+    setQueryInput(query);
+
+    const dbObject = dbList.find(database => database.db_name === db);
+
+    if (dbObject) {
+        setDbSelected(dbObject);
+    }
+
+    let params = {
+        review_id: id,
+    };
+
+    getSqlLintingFullDetailById(params)
+        .then((response) => {
+            setLintResult(response?.data?.review);
+            setLoading(false);
+        })
+        .catch((error) => {
+            setLoading(false);
+            console.log(error);
+            alert("Error while fetching data");
+        });
+
+}, [location.state, dbList]);
+
+    useEffect(() => {
+        const { db} = location.state || {}
+        if(dbList && db)
         {
-            setLoading(true)
-            setQueryInput(query)
-
             const dbObject = dbList?.find(databse => databse.db_name === db);
             if(dbObject) {
                 setDbSelected(dbObject)
-            }
-
-            let params = {
-                review_id: id,
-              
-            }
-            setLoading(true)
-            getSqlLintingFullDetailById(params).then((response) => {
-                console.log("SQL Action Response:", response?.data)
-                setLoading(false)
-                setLintResult(response?.data?.review)
-                console.log("Schema Drift Response tables:", response?.data)
-                // setLintResultError(null)
-            }).catch((error) => {
-            setLoading(false)
-            console.log("Error fetching data:", error)
-            alert("Error while fetching data")
-            })
         }
-    }, [])
+        }
+        
+    }, [dbList])
 
 
     const getSeverityColor = (severity) => {
@@ -115,13 +146,34 @@ const SqlLinting = ({query}) => {
     }
 
 
-    useEffect(() => {
 
+    const submitRequestChanges = () => {
 
-        console.log('useEffect loading', isFetching)
-        setLoading(isFetching)
+        if(!changeReason){
+            alert("Please enter reason for requesting changes")
+            return
+        }
 
-    }, [isFetching])
+        let params = {
+            review_id: lintResult.review_id,
+            reason: changeReason,
+            action: "request_changes"
+        }
+
+        setLoading(true)
+        
+
+        approveSqlLint(params).then((response)=>{
+            setLoading(false)
+            setShowRequestModal(false)
+            setChangeReason('')
+            alert("Changes requested successfully!")
+        }).catch((error)=>{
+            setLoading(false)
+            console.log(error)
+            alert("Error requesting changes")
+        })
+    }
 
     const sqlAction = (action) => {
 
@@ -164,6 +216,16 @@ const SqlLinting = ({query}) => {
 
     }
 
+
+    const autoFixQuery = () => {
+        if(lintResult?.auto_fix.available)
+        {
+            setQueryInput(lintResult.auto_fix.fixed_sql)
+            alert("Auto-fix applied to query!")
+        }   
+    }
+
+
     return (
         <div className="min-vh-100 bg-light p-4 font-sans">
             <div className="container" style={{ maxWidth: '1200px' }}>
@@ -197,10 +259,28 @@ const SqlLinting = ({query}) => {
                     </div>
                 </div>
 
+                
+                
                 <div className="d-flex justify-content-between align-items-center mb-4">
                     <h1 className="h3 fw-bold text-dark m-0">SQL Review</h1>
                     {lintResult && (
                         <div className="d-flex gap-2">
+                            {lintResult?.approval_status && (
+                            <span
+                                className={`badge px-3 py-2 ${
+                                    lintResult.approval_status === "APPROVED"
+                                        ? "bg-success"
+                                        : lintResult.approval_status === "REJECTED"
+                                        ? "bg-danger"
+                                        : lintResult.approval_status === "REQUEST_CHANGES"
+                                        ? "bg-warning text-dark"
+                                        : "bg-secondary"
+                                }`}
+                            >
+                                Status: {lintResult.approval_status}
+                            </span>
+
+                             )}
                             <span className={`badge rounded-pill border ${lintResult.risk_level === 'CRITICAL' ? 'border-danger bg-danger' : 'border-warning bg-warning'} bg-opacity-10 text-dark px-3 py-2`}>
                                 {lintResult.violations.length} Policy Violations
                             </span>
@@ -566,13 +646,49 @@ const SqlLinting = ({query}) => {
                 <div className="card shadow-sm border-0">
                     <div className="card-body p-3 d-flex flex-wrap gap-2">
                         <button className="btn btn-success fw-medium px-4 m-0" disabled={!canApproveReject()} onClick={() => sqlAction('approve')}>Approve</button>
-                        <button className="btn btn-primary fw-medium px-4" disabled={!lintResult?.violations.some(v => v.auto_fix)}>Auto-Fix</button>
+                        <button className="btn btn-primary fw-medium px-4" disabled={!lintResult?.auto_fix.available} onClick={() => autoFixQuery() }>Auto-Fix</button>
                         <button className="btn btn-danger fw-medium px-4" disabled={!canApproveReject()} onClick={() => sqlAction('reject')}>Reject</button>
-                        <button className="btn btn-light text-dark border fw-medium px-4">Request Changes</button>
+                        <button className="btn btn-light text-dark border fw-medium px-4" onClick={() => requestChanges()} disabled={!canApproveReject()}>Request Changes</button>
                     </div>
                 </div>
             </div>
 
+            <CModal visible={showRequestModal} onClose={() => setShowRequestModal(false)}>
+    
+                <CModalHeader>
+                    <CModalTitle>Request Changes</CModalTitle>
+                </CModalHeader>
+
+                <CModalBody>
+
+                    <div className="mb-3">
+                        <label className="form-label fw-semibold">
+                            Reason for requesting changes
+                        </label>
+
+                        <CFormTextarea
+                            rows={4}
+                            value={changeReason}
+                            onChange={(e)=>setChangeReason(e.target.value)}
+                            placeholder="Describe what needs to be changed in this SQL..."
+                        />
+                    </div>
+
+                </CModalBody>
+
+                <CModalFooter>
+
+                    <CButton color="secondary" onClick={() => setShowRequestModal(false)}>
+                        Cancel
+                    </CButton>
+
+                    <CButton color="primary" onClick={submitRequestChanges}>
+                        Submit
+                    </CButton>
+
+                </CModalFooter>
+
+            </CModal>
 
             <Loader isLoading={loading} />
 

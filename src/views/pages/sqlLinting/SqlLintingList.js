@@ -20,11 +20,12 @@ import CustomDatatable2 from '../../../components/datatable/CustomDatatable2'
 
 import SqlLintDetail from './SqlLintDetail'
 import Loader from '../../../components/loader/Loader'
+import { useNavigate } from 'react-router-dom'
 
 const SqlLintingList = () => {
 
 
-
+  const navigate = useNavigate()
 
   const [dbSelected, setDbSelected] = useState('');
   const [SchemaDrift, setSchemaDrift] = useState([]);
@@ -62,6 +63,11 @@ const SqlLintingList = () => {
           return <CBadge color="success" shape="rounded-pill">{action} </CBadge>
         case 'PENDING': 
           return <CBadge color="primary" shape="rounded-pill">{action} </CBadge>
+        case 'ACTION_REQUIRED': 
+          return <CBadge color="danger" shape="rounded-pill">{action} </CBadge>
+        case 'RESUBMITTED': 
+          return <CBadge color="secondary" shape="rounded-pill">{action} </CBadge>
+        
         default: 
           return action
       }
@@ -69,10 +75,29 @@ const SqlLintingList = () => {
      
     }
 
+    const goToSqlDetails = (row) => {
+         navigate('/sqlLinting',  { 
+        state: { 
+          id: row.original.review_id,
+          query: row.original.sql_preview,
+          db: row.original.db_name,
+        }
+      })
+    }
+
 
     const columns2 = useMemo(
       () => [
-      { header: 'Review Id', accessorKey: 'review_id' },
+      { header: 'Review Id',
+        accessorKey: 'display_id',
+        cell: ({ getValue, row }) => (
+          <span role="button" className="link-primary text-decoration-underline" onClick={() =>  goToSqlDetails(row)}>
+            {getValue()}
+          </span>
+         
+        )
+
+      },
       { header: 'SQL Preview', accessorKey: 'sql_preview' },
       { header: 'Created By', accessorKey: 'created_by' },
       { header: 'Severity Score', accessorKey: 'severity_score' },
@@ -121,7 +146,7 @@ const SqlLintingList = () => {
 
   return (
     <div className="bg-body-tertiary min-vh-100 d-flex flex-row ">
-      <CContainer>
+     
         <div className="container py-4" style={{ background: "#f6f7fb" }}>
     
 
@@ -165,7 +190,7 @@ const SqlLintingList = () => {
     <Loader isLoading={loading} />
 
     </div>
-      </CContainer>
+      
     </div>
   )
 }

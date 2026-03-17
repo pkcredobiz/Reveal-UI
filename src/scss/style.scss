@@ -65,3 +65,12 @@ body {
     --cui-footer-bg: var(--cui-body-bg);
   }
 }
+
+
+.auth-fullscreen{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#f8fafc,#eef2ff);
+}

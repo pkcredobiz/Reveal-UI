@@ -199,7 +199,7 @@ const styles = {
   btnRow: { display: "flex", gap: "10px" },
   stepper: {
     display: "flex",
-    justifyContent: "space-between",
+    justifyContent: "space-around",
     marginBottom: "20px",
   },
   stepCircle: {

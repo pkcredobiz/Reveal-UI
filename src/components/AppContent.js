@@ -85,7 +85,14 @@ const AppContent = () => {
     // }
   
     if (isLoading) {
-    return <div>Authenticating User</div>; 
+    return (
+     <div className="auth-fullscreen">
+        <div className="text-center">
+            <div className="spinner-border text-primary mb-3" style={{width:'3rem',height:'3rem'}}></div>
+            <h5>Authenticating User</h5>
+        </div>
+    </div>
+    )
   }
 
   if(isValid)

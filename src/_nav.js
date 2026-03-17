@@ -19,6 +19,15 @@ import {
   cilSync,
   cilTablet,
   cilSearch,
+  cilTask ,
+  cilCode ,
+  cilLoopCircular ,
+  cilStorage ,
+  cilFork ,
+  cilPeople , 
+  cilClipboard ,
+   
+
 } from '@coreui/icons'
 import { CNavGroup, CNavItem, CNavTitle } from '@coreui/react'
 import { roles } from './resources/project-constants'
@@ -52,7 +61,7 @@ const _nav = [
     component: CNavItem,
     name: 'Users',
     to: '/userIndex',
-    icon: <CIcon icon={cilUser} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilPeople} customClassName="nav-icon" />,
     permission:accessList.canViewUsers
     
   },
@@ -60,7 +69,7 @@ const _nav = [
     component: CNavItem,
     name: 'Database Access Requests',
     to: '/dbRequest',
-    icon: <CIcon icon={cilUser} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilStorage} customClassName="nav-icon" />,
     permission:accessList.canRequestDb
     
   },
@@ -95,7 +104,7 @@ const _nav = [
     component: CNavItem,
     name: 'SchemaDrift',
     to: '/schemaDrift',
-    icon: <CIcon icon={cilCheckCircle} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilLoopCircular} customClassName="nav-icon" />,
     permission: accessList.isEditorOnly
     
   },
@@ -103,7 +112,7 @@ const _nav = [
     component: CNavItem,
     name: 'Schema Timeline',
     to: '/schemaTimeline',
-    icon: <CIcon icon={cilCheckCircle} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilFork } customClassName="nav-icon" />,
     permission: accessList.isEditorOnly
     
   },
@@ -119,7 +128,7 @@ const _nav = [
     component: CNavItem,
     name: 'Database Audit Logs',
     to: '/dbAuditLogs',
-    icon: <CIcon icon={cilChartPie} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilClipboard } customClassName="nav-icon" />,
     permission: accessList.isViewerOnly
     
   },
@@ -152,13 +161,13 @@ const _nav = [
         icon: <CIcon icon={cilSync} customClassName="nav-icon" />,
         permission: accessList.isEditorOnly,
       },
-      {
-        component: CNavItem,
-        name: 'Audit Trail',
-        to: '/audit-trail',
-        icon: <CIcon icon={cilHistory} customClassName="nav-icon" />,
-        permission: accessList.isEditorOnly,
-      },
+      // {
+      //   component: CNavItem,
+      //   name: 'Audit Trail',
+      //   to: '/audit-trail',
+      //   icon: <CIcon icon={cilHistory} customClassName="nav-icon" />,
+      //   permission: accessList.isEditorOnly,
+      // },
      
     ],
   },
@@ -166,7 +175,7 @@ const _nav = [
     component: CNavGroup,
     name: 'SQL Linting',
     to: '/sqlLintingList',
-    icon: <CIcon icon={cilLayers} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilCode} customClassName="nav-icon" />,
     permission: accessList.isEditorOnly,
     items: [
       {
