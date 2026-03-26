@@ -97,13 +97,16 @@ const dbAudit = () => {
 
     const renderAction = (action) => {
 
+    
+      
+
       switch(action){
         case 'UNAUTHORIZED_ATTEMPT':
-          return <span className="action-unauth">{action}</span>
+          return <CBadge color="danger" shape="rounded-pill">{action} </CBadge>
         case 'UNMARK_NON_PII': 
-          return <span className="action-change">{action}</span>
+          return <CBadge color="primary" shape="rounded-pill">{action} </CBadge>
         case 'INFO': 
-          return <span className="action-change">{action}</span>
+          return <CBadge color="success" shape="rounded-pill">{action} </CBadge>
         default: 
           return action
       }

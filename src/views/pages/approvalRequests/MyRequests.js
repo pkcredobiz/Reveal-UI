@@ -187,6 +187,22 @@ const MyRequests = () => {
           
       //   },
       // ];
+
+       const renderAction = (action) => {
+      
+            switch(action){
+              case 'REJECTED':
+                return <CBadge color="danger" shape="rounded-pill">{action} </CBadge>
+              case 'APPROVED': 
+                return <CBadge color="success" shape="rounded-pill">{action} </CBadge>
+              case 'PENDING': 
+                return <CBadge color="primary" shape="rounded-pill">{action} </CBadge>
+              default: 
+                return action
+            }
+      
+           
+          }
     
         
       const columns2 = useMemo(
@@ -217,10 +233,16 @@ const MyRequests = () => {
           accessorKey: 'requester_email',
         },
        
-        {
-          header: 'Status',
-          accessorKey: 'status',
-        },
+       
+        { 
+        header: 'Status',
+        accessorKey: 'status',
+        cell: ({ getValue } ) => (
+          renderAction(getValue())
+          
+        ),
+  
+       },
        
         { 
                 header: ' ',

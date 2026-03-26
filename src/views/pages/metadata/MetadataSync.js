@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import {
+  CBadge,
   CButton,
   CCard,
   CCardBody,
@@ -49,7 +50,9 @@ const MetadataSync = () => {
         setLoading(false)
         console.log("Schema Drift Response:", response?.data)
         // setSchemaDrift(response?.data?.databases)
-        
+        //Add comment here to explain why we are calling getDatabaseDrift again after syncing metadata
+        alert("Metadata sync initiated successfully. Fetching updated status.")
+
          getDatabaseDrift()
         // setLoading(false)
       }).catch((error) => {
@@ -67,9 +70,11 @@ const MetadataSync = () => {
 
       switch(action){
         case 'SUCCESS':
-          return <span className="bg-green">{action}</span>
+          return <CBadge color="success" shape="rounded-pill">{action} </CBadge>
         case 'RUNNING': 
-          return <span className="bg-blue">{action}</span>
+         return <CBadge color="primary" shape="rounded-pill">{action} </CBadge>
+        case 'FAILED': 
+         return <CBadge color="danger" shape="rounded-pill">{action} </CBadge>
         default: 
           return action
       }
@@ -83,8 +88,17 @@ const MetadataSync = () => {
       { header: 'Tables', accessorKey: 'tables' },
       { header: 'Columns', accessorKey: 'columns' },
       { 
-        header: 'Status',
-        accessorKey: 'status',
+        header: 'Metadata Status',
+        accessorKey: 'metadata_sync_status',
+        cell: ({ getValue } ) => (
+          renderAction(getValue())
+          
+        ),
+  
+       },
+      { 
+        header: 'Drift Detection Status',
+        accessorKey: 'drift_detection_status',
         cell: ({ getValue } ) => (
           renderAction(getValue())
           
@@ -107,7 +121,7 @@ const MetadataSync = () => {
 
       <div className="d-flex justify-content-between align-items-center mb-4">
         <div>
-          <h3 className="fw-bold mb-1">Metadata Sync Status</h3>
+          <h3 className="fw-bold mb-1">Metadata Sync & Drift Detaction</h3>
           
         </div>
 

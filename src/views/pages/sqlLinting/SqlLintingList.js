@@ -147,7 +147,7 @@ const SqlLintingList = () => {
   return (
     <div className="bg-body-tertiary min-vh-100 d-flex flex-row ">
      
-        <div className="container py-4" style={{ background: "#f6f7fb" }}>
+        <div className="container-fluid py-4" style={{ background: "#f6f7fb" }}>
     
 
       <div className="d-flex justify-content-between align-items-center mb-4">

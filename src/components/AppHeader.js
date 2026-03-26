@@ -89,7 +89,7 @@ const AppHeader = () => {
               </CNavLink>
             </CNavItem>
             
-          <CDropdown variant="nav-item" placement="bottom-end">
+          {/* <CDropdown variant="nav-item" placement="bottom-end">
             <CDropdownToggle caret={false}>
               {colorMode === 'dark' ? (
                 <CIcon icon={cilMoon} size="lg" />
@@ -128,7 +128,7 @@ const AppHeader = () => {
                 <CIcon className="me-2" icon={cilContrast} size="lg" /> Auto
               </CDropdownItem>
             </CDropdownMenu>
-          </CDropdown>
+          </CDropdown> */}
           <CNavItem>
                <CNavLink>
                 <CIcon icon={cilAccountLogout} size="lg" onClick={() => handleLogout()}/>
