@@ -69,6 +69,7 @@ export const AppSidebarNav = ({ items }) => {
     const { component, name, icon, items, to, ...rest } = item
     const Component = component
 
+    console.log('navGroup item', item)
     if(!hasAccess(loggedUser?.role, item.permission))
       return false
     

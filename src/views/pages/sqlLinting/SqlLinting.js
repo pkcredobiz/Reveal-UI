@@ -27,9 +27,14 @@ import { approveSqlLint, getSqlLintingFullDetailById, getSqlReview, useGetDbList
 import { CCard, CCardBody } from '@coreui/react';
 import Loader from '../../../components/loader/Loader';
 import { useLocation } from 'react-router-dom';
+import { accessList, canEdit, hasAccess } from '../../../auth/AccessProvider'
+import { getLoginUser } from '../../../store/authReducer';
+import { useAppSelector } from '../../../store/hooks';
 
 const SqlLinting = ({query}) => {
     console.log("Received query:", query)
+
+    const loggedUser = useAppSelector(getLoginUser)
     
     const location = useLocation();
     const [showRequestModal, setShowRequestModal] = useState(false);
@@ -645,10 +650,17 @@ const SqlLinting = ({query}) => {
 
                 <div className="card shadow-sm border-0">
                     <div className="card-body p-3 d-flex flex-wrap gap-2">
-                        <button className="btn btn-success fw-medium px-4 m-0" disabled={!canApproveReject()} onClick={() => sqlAction('approve')}>Approve</button>
+                        
+                        {hasAccess(loggedUser.role, accessList.canApproveSql) && (
+                            <>
+                                <button className="btn btn-success fw-medium px-4 m-0" disabled={!canApproveReject()} onClick={() => sqlAction('approve')}>Approve</button>
+                                <button className="btn btn-danger fw-medium px-4" disabled={!canApproveReject()} onClick={() => sqlAction('reject')}>Reject</button>
+                                <button className="btn btn-light text-dark border fw-medium px-4" onClick={() => requestChanges()} disabled={!canApproveReject()}>Request Changes</button>
+                            </>
+                            
+                        )}
+                        
                         <button className="btn btn-primary fw-medium px-4" disabled={!lintResult?.auto_fix.available} onClick={() => autoFixQuery() }>Auto-Fix</button>
-                        <button className="btn btn-danger fw-medium px-4" disabled={!canApproveReject()} onClick={() => sqlAction('reject')}>Reject</button>
-                        <button className="btn btn-light text-dark border fw-medium px-4" onClick={() => requestChanges()} disabled={!canApproveReject()}>Request Changes</button>
                     </div>
                 </div>
             </div>

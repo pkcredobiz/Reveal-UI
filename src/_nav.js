@@ -37,7 +37,7 @@ import { accessList } from './auth/AccessProvider'
 const _nav = [
   {
     component: CNavItem,
-    name: 'Dashboard',
+    name: 'Sensitivity Dashboard',
     to: '/dashboard',
     icon: <CIcon icon={cilSpeedometer} customClassName="nav-icon" />,
     permission:accessList.canViewDashboard
@@ -174,23 +174,23 @@ const _nav = [
   {
     component: CNavGroup,
     name: 'SQL Linting',
-    to: '/sqlLintingList',
+    // to: '/sqlLintingList',
     icon: <CIcon icon={cilCode} customClassName="nav-icon" />,
-    permission: accessList.isEditorOnly,
+    permission: accessList.canAnalyzeSql,
     items: [
       {
         component: CNavItem,
         name: 'List',
         to: '/sqlLintingList',
         icon: <CIcon icon={cilTablet} customClassName="nav-icon" />,
-        permission: accessList.isEditorOnly,
+        permission: accessList.canAnalyzeSql,
       },
       {
         component: CNavItem,
         name: 'Analyze SQL',
         to: '/sqlLinting',
         icon: <CIcon icon={cilSearch} customClassName="nav-icon" />,
-        permission: accessList.isEditorOnly,
+        permission: accessList.canAnalyzeSql,
       },
       
     ],
