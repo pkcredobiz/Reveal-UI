@@ -246,12 +246,12 @@ const MyRequests = () => {
        
         { 
                 header: ' ',
-                size: 130,
+                size: 200,
                 
                 cell: ({row}) => {
                   return (
                     <button type="button" className="btn btn-success mb-2 mr-2" onClick={() => showPassword(row.original)}>
-                       View Password
+                       View Credentials
                      </button>
           
                   )

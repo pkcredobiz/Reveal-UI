@@ -83,7 +83,7 @@ const SchemaTimeline = () => {
         { header: 'Version Id', accessorKey: 'version' },
         { header: 'Approved By', accessorKey: 'approved_by' },
         { header: 'Is Baseline', accessorKey: 'is_baseline' },
-        { header: 'Table cOunt', accessorKey: 'table_count' },
+        { header: 'Table Count', accessorKey: 'table_count' },
         { header: 'Approved On', accessorKey: 'approved_on' },
         {
             header: "Compare",

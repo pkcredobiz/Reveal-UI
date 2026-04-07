@@ -121,7 +121,7 @@ const MetadataSync = () => {
 
       <div className="d-flex justify-content-between align-items-center mb-4">
         <div>
-          <h3 className="fw-bold mb-1">Metadata Sync & Drift Detaction</h3>
+          <h3 className="fw-bold mb-1">Metadata Sync & Drift Detection</h3>
           
         </div>
 

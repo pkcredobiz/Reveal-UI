@@ -119,6 +119,12 @@ export default function DatabaseForm({ defaultData, saveData,saveDbData, dbData,
       <div class="app-bg">
         <div class="">
 
+          <button style={{...styles.primaryBtn, ...styles.mb3}} onClick={handleNext}>
+              Review Quality →
+          </button>
+
+
+
           <div class="card db-card">
             <div class="select-row"> 
 
@@ -347,4 +353,8 @@ const styles = {
     borderRadius: "6px",
     marginTop: "10px",
   },
+  mb3: {
+    marginBottom: "40px",
+  }
 };
+
