@@ -229,3 +229,7 @@
 .select-container > div {
     border-radius: 20px;
 }
+
+.nav-group-items {
+    margin-left: 20px;
+}

@@ -163,7 +163,7 @@ const AuditIndex = () => {
     <>
     <CRow>
       <CCol className=''>
-        <h1 className='page-title'>Audit Logs</h1>
+        <h1 className='page-title'>Schema Logs</h1>
       </CCol>
     </CRow>
     
