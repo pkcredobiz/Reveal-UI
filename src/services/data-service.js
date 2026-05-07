@@ -200,6 +200,24 @@ export function getDatabaseList() {
     });
 }
 
+export function getMyDatabaseList() {
+    
+    return new Promise((resolve, reject) => {
+        console.log('apiUrls.processTables', apiUrls.processTables)
+        CustomAxios.get(apiUrls.getMyDbList).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            
+            reject(error)
+        });
+
+    });
+}
+
 
 export function getDatabaseLastScan() {
     
@@ -661,7 +679,7 @@ export const dbListApi = createApi({
   endpoints: (builder) => ({
     getDbList: builder.query({
       query: () => ({
-        url: apiUrls.getDbList,
+        url: apiUrls.getMyDbList,
         method: 'get',
       }),
     }),

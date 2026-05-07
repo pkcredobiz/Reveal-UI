@@ -5,6 +5,7 @@ export const apiUrls = {
     getScanResultByFile : apiBaseUrl + `fileScan`,
     processTablesSelected : apiBaseUrl + `processTablesSelected`,
     getDbList : apiBaseUrl + `databaseList`,
+    getMyDbList : apiBaseUrl + `sql/myDbAccess`,
     getDatabaseLastScan : apiBaseUrl + `lastProcessed`,
     getUsers : apiBaseUrl + `auth/users?admin_email=admin@example.com`,
     login : apiBaseUrl + `auth/login`,

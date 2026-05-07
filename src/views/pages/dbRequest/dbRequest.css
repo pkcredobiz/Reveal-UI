@@ -1,0 +1,137 @@
+/* ─────────────────────────────────────────
+   DbRequest.css
+   ───────────────────────────────────────── */
+
+/* Variables */
+:root {
+  --db-purple:      #534AB7;
+  --db-purple-dark: #3C3489;
+  --db-purple-bg:   #EEEDFE;
+}
+
+/* Card body padding */
+.db-request-body {
+  padding: 1.75rem;
+}
+
+/* Section label */
+.db-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6c757d;
+  margin-bottom: 10px;
+}
+
+/* Divider */
+.db-divider {
+  border-color: #e9ecef;
+  margin: 1.25rem 0;
+}
+
+/* ── Chip grids ── */
+.db-chip-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.db-chip-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+/* ── Role chip (column layout) ── */
+.db-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border-radius: 10px;
+  border: 1.5px solid #dee2e6;
+  background-color: #f8f9fa;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+/* ── Duration chip (row layout) ── */
+.db-chip-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #dee2e6;
+  background-color: #f8f9fa;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+/* ── Active state (shared by both chip types) ── */
+.db-chip--active {
+  border-color: var(--db-purple) !important;
+  background-color: var(--db-purple-bg) !important;
+}
+
+.db-chip--active .db-chip-label {
+  color: var(--db-purple-dark);
+}
+
+.db-chip--active .db-chip-desc {
+  color: var(--db-purple);
+}
+
+/* ── Chip internals ── */
+.db-chip-icon {
+  font-size: 20px;
+}
+
+.db-chip-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #495057;
+}
+
+.db-chip-desc {
+  font-size: 11px;
+  color: #adb5bd;
+}
+
+/* ── Custom radio circle ── */
+.db-radio-circle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #dee2e6;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  transition: border-color 0.15s;
+}
+
+.db-radio-circle--active {
+  border-color: var(--db-purple);
+}
+
+.db-radio-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--db-purple);
+}
+
+/* ── Submit button ── */
+.db-submit-btn {
+  padding: 11px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
