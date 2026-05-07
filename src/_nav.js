@@ -19,237 +19,226 @@ import {
   cilSync,
   cilTablet,
   cilSearch,
-  cilTask ,
-  cilCode ,
-  cilLoopCircular ,
-  cilStorage ,
-  cilFork ,
-  cilPeople , 
-  cilClipboard ,
-   
-
+  cilTask,
+  cilCode,
+  cilLoopCircular,
+  cilStorage,
+  cilFork,
+  cilPeople,
+  cilClipboard,
 } from '@coreui/icons'
+
 import { CNavGroup, CNavItem, CNavTitle } from '@coreui/react'
 import { roles } from './resources/project-constants'
 import { accessList } from './auth/AccessProvider'
-
+import { routePaths } from './routes'
 
 const _nav = [
   {
     component: CNavItem,
     name: 'PII Scanner',
-    to: '/dashboard',
+    to: routePaths.PII_SCANNER,
     icon: <CIcon icon={cilSpeedometer} customClassName="nav-icon" />,
-    permission:accessList.canViewDashboard
-    // badge: {
-    //   color: 'info',
-    //   text: 'NEW',
-    // },
+    permission: accessList.canViewDashboard,
   },
-  
+
   // {
   //   component: CNavItem,
   //   name: 'Users',
-  //   to: '/userIndex',
+  //   to: routePaths.USER_INDEX,
   //   icon: <CIcon icon={cilPeople} customClassName="nav-icon" />,
-  //   permission:accessList.canViewUsers
-    
+  //   permission: accessList.canViewUsers
   // },
+
   // {
   //   component: CNavItem,
   //   name: 'Database Access Requests',
-  //   to: '/dbRequest',
+  //   to: routePaths.DB_REQUEST,
   //   icon: <CIcon icon={cilStorage} customClassName="nav-icon" />,
-  //   permission:accessList.canRequestDb
-    
+  //   permission: accessList.canRequestDb
   // },
+
   {
     component: CNavItem,
     name: 'My Requests',
-    to: '/myRequests',
+    to: routePaths.MY_REQUESTS,
     icon: <CIcon icon={cilUser} customClassName="nav-icon" />,
-    permission:accessList.canRequestDb
-    
+    permission: accessList.canRequestDb,
   },
+
   // {
   //   component: CNavItem,
   //   name: 'Audit Logs',
-  //   to: '/auditIndex',
+  //   to: routePaths.AUDIT_INDEX,
   //   icon: <CIcon icon={cilBarChart} customClassName="nav-icon" />,
-  //   // roles: [roles.admin],
   //   permission: accessList.canViewAuditLog
-   
-    
   // },
+
   {
     component: CNavItem,
     name: 'Approvals',
-    to: '/pendingApprovels',
+    to: routePaths.PENDING_APPROVALS,
     icon: <CIcon icon={cilCheckCircle} customClassName="nav-icon" />,
-    permission: accessList.canViewApprovels
-    
+    permission: accessList.canViewApprovels,
   },
-  
-  
-  
+
   {
     component: CNavItem,
     name: 'Data Quality',
-    to: '/dataQualityDashboard',
+    to: routePaths.DATA_QUALITY_DASHBOARD,
     icon: <CIcon icon={cilChartPie} customClassName="nav-icon" />,
-    permission: accessList.canViewDataQuality
-    
+    permission: accessList.canViewDataQuality,
   },
+
   // {
   //   component: CNavItem,
   //   name: 'Database Audit Logs',
-  //   to: '/dbAuditLogs',
-  //   icon: <CIcon icon={cilClipboard } customClassName="nav-icon" />,
+  //   to: routePaths.DB_AUDIT_LOGS,
+  //   icon: <CIcon icon={cilClipboard} customClassName="nav-icon" />,
   //   permission: accessList.isViewerOnly
-    
   // },
 
   {
     component: CNavGroup,
     name: 'Schema Manager',
-    // to: '/sqlLintingList',
     icon: <CIcon icon={cilCode} customClassName="nav-icon" />,
     permission: accessList.canAnalyzeSql,
+
     items: [
       {
         component: CNavItem,
         name: 'Schema Drift',
-        to: '/schemaDrift',
+        to: routePaths.SCHEMA_DRIFT,
         icon: <CIcon icon={cilLoopCircular} customClassName="nav-icon" />,
-        permission: accessList.isEditorOnly
-        
+        permission: accessList.isEditorOnly,
       },
+
       {
         component: CNavItem,
         name: 'Schema Timeline',
-        to: '/schemaTimeline',
-        icon: <CIcon icon={cilFork } customClassName="nav-icon" />,
-        permission: accessList.isEditorOnly
-        
+        to: routePaths.SCHEMA_TIMELINE,
+        icon: <CIcon icon={cilFork} customClassName="nav-icon" />,
+        permission: accessList.isEditorOnly,
       },
-      
     ],
   },
+  {
+    component: CNavItem,
+    name: 'Users',
+    to: routePaths.USER_INDEX,
+    icon: <CIcon icon={cilPeople} customClassName="nav-icon" />,
+    permission: accessList.canAnalyzeSql,
+  },
+
 
   {
     component: CNavGroup,
     name: 'Access Manager',
-    // to: '/sqlLintingList',
     icon: <CIcon icon={cilCode} customClassName="nav-icon" />,
     permission: accessList.canAnalyzeSql,
+
     items: [
-      {
-        component: CNavItem,
-        name: 'Users',
-        to: '/userIndex',
-        icon: <CIcon icon={cilPeople} customClassName="nav-icon" />,
-        permission: accessList.canAnalyzeSql,
-      },
+      
       {
         component: CNavItem,
         name: 'DB Access Requests',
-        to: '/dbRequest',
+        to: routePaths.DB_REQUEST,
         icon: <CIcon icon={cilStorage} customClassName="nav-icon" />,
         permission: accessList.canAnalyzeSql,
       },
-      
     ],
   },
+
   {
     component: CNavGroup,
     name: 'Audit & Compliance',
-    // to: '/sqlLintingList',
     icon: <CIcon icon={cilCode} customClassName="nav-icon" />,
     permission: accessList.canAnalyzeSql,
+
     items: [
       {
         component: CNavItem,
         name: 'Schema Logs',
-        to: '/auditIndex',
+        to: routePaths.SCHEMA_LOGS,
         icon: <CIcon icon={cilBarChart} customClassName="nav-icon" />,
         permission: accessList.canAnalyzeSql,
       },
+
       {
         component: CNavItem,
         name: 'DML Logs',
-        to: '/dbAuditLogs',
-        icon: <CIcon icon={cilClipboard } customClassName="nav-icon" />,
+        to: routePaths.DML_LOGS,
+        icon: <CIcon icon={cilClipboard} customClassName="nav-icon" />,
         permission: accessList.canAnalyzeSql,
       },
-      
     ],
   },
-  
 
   {
     component: CNavItem,
     name: 'Risk Dashboard',
-    to: '/riskDashboard',
+    to: routePaths.RISK_DASHBOARD,
     icon: <CIcon icon={cilSpeedometer} customClassName="nav-icon" />,
-    permission:accessList.canViewDashboard
-    // badge: {
-    //   color: 'info',
-    //   text: 'NEW',
-    // },
+    permission: accessList.canViewDashboard,
   },
-  
+
   {
     component: CNavGroup,
     name: 'SQL Linting',
-    // to: '/sqlLintingList',
     icon: <CIcon icon={cilCode} customClassName="nav-icon" />,
     permission: accessList.canAnalyzeSql,
+
     items: [
       {
         component: CNavItem,
         name: 'List',
-        to: '/sqlLintingList',
+        to: routePaths.SQL_LINTING_LIST,
         icon: <CIcon icon={cilTablet} customClassName="nav-icon" />,
         permission: accessList.canAnalyzeSql,
       },
+
       {
         component: CNavItem,
         name: 'Analyze SQL',
-        to: '/sqlLinting',
+        to: routePaths.SQL_LINTING,
         icon: <CIcon icon={cilSearch} customClassName="nav-icon" />,
         permission: accessList.canAnalyzeSql,
       },
-      
     ],
   },
+
   {
     component: CNavGroup,
     name: 'Metadata',
     to: '/metadata',
     icon: <CIcon icon={cilLayers} customClassName="nav-icon" />,
     permission: accessList.isEditorOnly,
+
     items: [
       {
         component: CNavItem,
         name: 'Tables',
-        to: '/metadataTables',
+        to: routePaths.METADATA_TABLES,
         icon: <CIcon icon={cilTablet} customClassName="nav-icon" />,
         permission: accessList.isEditorOnly,
       },
+
       {
         component: CNavItem,
         name: 'Search',
-        to: '/metadataSearch',
+        to: routePaths.METADATA_SEARCH,
         icon: <CIcon icon={cilSearch} customClassName="nav-icon" />,
         permission: accessList.isEditorOnly,
       },
+
       {
         component: CNavItem,
         name: 'Sync',
-        to: '/metadataSync',
+        to: routePaths.METADATA_SYNC,
         icon: <CIcon icon={cilSync} customClassName="nav-icon" />,
         permission: accessList.isEditorOnly,
       },
+
       // {
       //   component: CNavItem,
       //   name: 'Audit Trail',
@@ -257,12 +246,8 @@ const _nav = [
       //   icon: <CIcon icon={cilHistory} customClassName="nav-icon" />,
       //   permission: accessList.isEditorOnly,
       // },
-     
     ],
   },
-
-  
-
 ]
 
 export default _nav

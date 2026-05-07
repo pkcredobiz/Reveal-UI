@@ -6,7 +6,7 @@ import { GraphPie } from '../../components/common/GraphPie';
 import ExportExcel from '../../components/common/ExcelExport'
 import generatePDF from 'react-to-pdf';
 
-import './dashboard.css';
+import './PiiScanner.css';
 
 import {
 
@@ -53,7 +53,7 @@ import Loader from '../../components/loader/Loader';
 const exportExcelName = 'sheet - ' + Date.now();
 
 
-const Dashboard = () => {
+const PiiScanner = () => {
 
   const targetRef = useRef();
 
@@ -900,4 +900,4 @@ const Dashboard = () => {
   )
 }
 
-export default Dashboard
+export default PiiScanner

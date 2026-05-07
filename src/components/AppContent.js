@@ -3,7 +3,7 @@ import { Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { CContainer, CSpinner } from '@coreui/react'
 
 // routes config
-import routes from '../routes'
+import routes, { routePaths } from '../routes'
 import { AuthMiddleware } from '../auth/AuthMiddleware'
 import { validateAccessToken } from '../services/data-service'
 import { lsKeys } from '../auth/constants'
@@ -133,7 +133,7 @@ const AppContent = () => {
                   )
                 )
               })}
-              <Route path="/" element={<Navigate to="dashboard" replace />} />
+              <Route path="/" element={<Navigate to={routePaths.PII_SCANNER} replace />} />
             </Routes>
           </Suspense>
         </CContainer>

@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useMemo} from 'react'
 import {useNavigate} from 'react-router-dom'
-import './dbAudit.css'
+import './dmlLogs.css'
 import {
   CButton,
   CCol,
@@ -48,7 +48,7 @@ const actionTypes = {
   UNAUTHORIZED_ATTEMPT: 'red'
 }
 
-const dbAudit = () => {
+const DmlLogs = () => {
 
     const navigate = useNavigate()
     const { data:dbList, error, isFetching } = useGetDbListQuery()
@@ -250,4 +250,4 @@ const dbAudit = () => {
   )
 }
 
-export default dbAudit
+export default DmlLogs

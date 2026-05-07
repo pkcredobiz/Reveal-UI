@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useMemo} from 'react'
 import {useNavigate} from 'react-router-dom'
-import './audit.css'
+import './SchemaLogs.css'
 import {
   CButton,
   CCol,
@@ -47,7 +47,7 @@ const actionTypes = {
   UNAUTHORIZED_ATTEMPT: 'red'
 }
 
-const AuditIndex = () => {
+const SchemaLogs = () => {
 
     const navigate = useNavigate()
 
@@ -199,4 +199,4 @@ const AuditIndex = () => {
   )
 }
 
-export default AuditIndex
+export default SchemaLogs
