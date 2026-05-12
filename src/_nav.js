@@ -26,6 +26,7 @@ import {
   cilFork,
   cilPeople,
   cilClipboard,
+  cilLockLocked,
 } from '@coreui/icons'
 
 import { CNavGroup, CNavItem, CNavTitle } from '@coreui/react'
@@ -45,7 +46,7 @@ const _nav = [
     component: CNavItem,
     name: 'Secrets Manager',
     to: routePaths.SECRETS_MANAGER,
-    icon: <CIcon icon={cilSpeedometer} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilLockLocked} customClassName="nav-icon" />,
     permission: accessList.isAdminOnly,
   },
 
