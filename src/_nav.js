@@ -41,6 +41,13 @@ const _nav = [
     icon: <CIcon icon={cilSpeedometer} customClassName="nav-icon" />,
     permission: accessList.canViewDashboard,
   },
+  {
+    component: CNavItem,
+    name: 'Secrets Manager',
+    to: routePaths.SECRETS_MANAGER,
+    icon: <CIcon icon={cilSpeedometer} customClassName="nav-icon" />,
+    permission: accessList.isAdminOnly,
+  },
 
   // {
   //   component: CNavItem,

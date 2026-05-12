@@ -23,6 +23,7 @@ const RiskDashboard = React.lazy(() =>import('./views/pages/riskDashboard/RiskDa
 // const DataQualityDashboard2 = React.lazy(() => import('./views/pages/dataQualityDashboard/MultiStepForm'))
 
 const PiiScanner = React.lazy(() => import('./views/piiScanner/PiiScanner'))
+const SecretManager = React.lazy(() => import('./views/pages/secrets/SecretManager'))
 
 
 export const routePaths = {
@@ -43,6 +44,7 @@ export const routePaths = {
   DATA_QUALITY_DASHBOARD: '/dataQualityDashboard',
   DML_LOGS: '/dmlLogs',
   RISK_DASHBOARD: '/riskDashboard',
+  SECRETS_MANAGER: '/secretsManager',
     
 };
 
@@ -65,6 +67,7 @@ const routes = [
   { path: routePaths.DATA_QUALITY_DASHBOARD, name: 'Data Quality Dashboard', roles:[ roles.admin, roles.editor, roles.viewer], element: DataQualityDashboard },
   { path: routePaths.DML_LOGS, name: 'DML Logs', roles:[ roles.admin, roles.editor, roles.viewer], element: DmlLogs },
   { path: routePaths.RISK_DASHBOARD, name: 'Risk Dashboard', roles:[roles.admin,roles.editor,roles.viewer], element: RiskDashboard },
+  { path: routePaths.SECRETS_MANAGER, name: 'Secrets Manager', roles:[roles.admin], element: SecretManager },
   // { path: '/DataQualityDashboard2', name: 'Data Quality Dashboard', roles:[.roles.admin], element: DataQualityDashboard },
 
 

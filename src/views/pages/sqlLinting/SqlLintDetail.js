@@ -11,6 +11,8 @@ import {
 } from '@coreui/icons';
 import CIcon from '@coreui/icons-react';
 import { approveSqlLint, getSqlLintDetail } from '../../../services/data-service';
+import PreviewSchemaUpdate from './PreviewSchemaUpdate';
+
 
 const SqlLintDetail = ({ data, onStatusChange }) => {
 
@@ -19,6 +21,8 @@ const SqlLintDetail = ({ data, onStatusChange }) => {
     const [review, setReview] = useState();
     const [error, setError] = useState(null);
     const [statusPending, setStatusPending] = useState(true)
+    const [preiewSchemaPopupOpen, setPreviewSchemaPopupOpen] = useState(false)
+    const [selectedRow, setSelectedRow] = useState(null)
 
     const getTableDetail = () => {
           setLoading(true)
@@ -106,6 +110,14 @@ const SqlLintDetail = ({ data, onStatusChange }) => {
         })
     }
 
+    const previewSchema = (review) => {
+        // alert('Preview schema functionality is not implemented yet.')
+        // setSelectedRow(review)
+        setPreviewSchemaPopupOpen(true);
+
+
+    }
+
     return (
         <div className="bg-light p-3 border-top border-bottom" style={{ fontSize: '0.85rem' }}>
 
@@ -121,6 +133,7 @@ const SqlLintDetail = ({ data, onStatusChange }) => {
                                 <div className="card-body p-3 d-flex flex-wrap gap-2">
                                     <button className="btn btn-success fw-medium px-4 m-0" onClick={() => sqlAction('approve')}>Approve</button>
                                     <button className="btn btn-danger fw-medium px-4" onClick={() => sqlAction('reject')}>Reject</button>
+                                    <button className="btn btn-info fw-medium px-4" onClick={() => previewSchema()}>Preview Schema</button>
                                     
                                 </div>
                             </div>
@@ -200,6 +213,16 @@ const SqlLintDetail = ({ data, onStatusChange }) => {
             </div>
 
             </div>
+
+
+
+            <PreviewSchemaUpdate
+                visible={preiewSchemaPopupOpen}
+                onClose={() => setPreviewSchemaPopupOpen(false)}    
+                data={review} 
+            />
+
+
 
          
         </div>

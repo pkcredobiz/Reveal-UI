@@ -760,6 +760,53 @@ export function getMetadataTableSamples(params ) {
 }
 
 
+export function getPreviewSchemaUpdate(params ) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.post(apiUrls.getPreviewSchemaUpdate, params).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
+export function getAllSecrets( ) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.get(apiUrls.getAllSecrets).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
+
 export function getDataQualityResult(params ) {
     
     return new Promise((resolve, reject) => {

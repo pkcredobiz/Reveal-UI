@@ -46,5 +46,7 @@ export const apiUrls = {
     getDbRishDashboardData : apiBaseUrl + `risk-dashboard`,
     approveDbAccessRequest : apiBaseUrl + `approveDbAccess`,
     getSqlLintingFullDetailById : apiBaseUrl + `sql/review-details`,
+    getPreviewSchemaUpdate : apiBaseUrl + `compareProposedSchema`,
+    getAllSecrets : apiBaseUrl + `allSecrets`,
     
 }
