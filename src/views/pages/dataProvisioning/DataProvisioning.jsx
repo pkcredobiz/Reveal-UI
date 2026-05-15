@@ -444,6 +444,7 @@ const DataProvisioning = () => {
     masking_profile: selectedMask,
     tables:          tables.filter(t => t.checked).map(t => t.name),
   })
+  
 
   const validate = () => {
     if (!sourceEnv)        { alert('Please select a source environment.'); return false }
