@@ -48,5 +48,13 @@ export const apiUrls = {
     getSqlLintingFullDetailById : apiBaseUrl + `sql/review-details`,
     getPreviewSchemaUpdate : apiBaseUrl + `compareProposedSchema`,
     getAllSecrets : apiBaseUrl + `allSecrets`,
-    
+
+
+    // Data Provisioning 
+    getEnvironments : apiBaseUrl + `api/environments`,
+    getEnvDatabases : apiBaseUrl + `api/databases/`,
+    getMaskingProfile : apiBaseUrl + `api/masking/profiles`,
+    getDatabaseTables : apiBaseUrl + `api/tables/`,
+    refreshDatabase : apiBaseUrl + `api/refresh`,
+    getJobHistory : apiBaseUrl + `api/refresh/recent`,
 }
