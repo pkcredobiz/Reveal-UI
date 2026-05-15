@@ -49,6 +49,24 @@ const _nav = [
     icon: <CIcon icon={cilLockLocked} customClassName="nav-icon" />,
     permission: accessList.isAdminOnly,
   },
+  {
+    component: CNavGroup,
+    name: 'Access Manager',
+    icon: <CIcon icon={cilCode} customClassName="nav-icon" />,
+    permission: accessList.canAnalyzeSql,
+
+    items: [
+      
+      {
+        component: CNavItem,
+        name: 'DB Access Requests',
+        to: routePaths.DB_REQUEST,
+        icon: <CIcon icon={cilStorage} customClassName="nav-icon" />,
+        permission: accessList.canAnalyzeSql,
+      },
+    ],
+  },
+
 
   // {
   //   component: CNavItem,
@@ -66,14 +84,7 @@ const _nav = [
   //   permission: accessList.canRequestDb
   // },
 
-  {
-    component: CNavItem,
-    name: 'My Requests',
-    to: routePaths.MY_REQUESTS,
-    icon: <CIcon icon={cilUser} customClassName="nav-icon" />,
-    permission: accessList.canRequestDb,
-  },
-
+ 
   // {
   //   component: CNavItem,
   //   name: 'Audit Logs',
@@ -82,21 +93,7 @@ const _nav = [
   //   permission: accessList.canViewAuditLog
   // },
 
-  {
-    component: CNavItem,
-    name: 'Approvals',
-    to: routePaths.PENDING_APPROVALS,
-    icon: <CIcon icon={cilCheckCircle} customClassName="nav-icon" />,
-    permission: accessList.canViewApprovels,
-  },
-
-  {
-    component: CNavItem,
-    name: 'Data Quality',
-    to: routePaths.DATA_QUALITY_DASHBOARD,
-    icon: <CIcon icon={cilChartPie} customClassName="nav-icon" />,
-    permission: accessList.canViewDataQuality,
-  },
+  
 
   // {
   //   component: CNavItem,
@@ -132,31 +129,15 @@ const _nav = [
   },
   {
     component: CNavItem,
-    name: 'Users',
-    to: routePaths.USER_INDEX,
+    name: 'Data Provisioning',
+    to: routePaths.DATA_PROVISIONING,
     icon: <CIcon icon={cilPeople} customClassName="nav-icon" />,
     permission: accessList.canAnalyzeSql,
   },
+  
 
 
-  {
-    component: CNavGroup,
-    name: 'Access Manager',
-    icon: <CIcon icon={cilCode} customClassName="nav-icon" />,
-    permission: accessList.canAnalyzeSql,
-
-    items: [
-      
-      {
-        component: CNavItem,
-        name: 'DB Access Requests',
-        to: routePaths.DB_REQUEST,
-        icon: <CIcon icon={cilStorage} customClassName="nav-icon" />,
-        permission: accessList.canAnalyzeSql,
-      },
-    ],
-  },
-
+  
   {
     component: CNavGroup,
     name: 'Audit & Compliance',
@@ -256,6 +237,42 @@ const _nav = [
       // },
     ],
   },
+  {
+    component: CNavItem,
+    name: 'Data Quality',
+    to: routePaths.DATA_QUALITY_DASHBOARD,
+    icon: <CIcon icon={cilChartPie} customClassName="nav-icon" />,
+    permission: accessList.canViewDataQuality,
+  },
+  
+  {
+    component: CNavItem,
+    name: 'My Requests',
+    to: routePaths.MY_REQUESTS,
+    icon: <CIcon icon={cilUser} customClassName="nav-icon" />,
+    permission: accessList.canRequestDb,
+  },
+
+  
+  {
+    component: CNavItem,
+    name: 'Users',
+    to: routePaths.USER_INDEX,
+    icon: <CIcon icon={cilPeople} customClassName="nav-icon" />,
+    permission: accessList.canAnalyzeSql,
+  },
+
+  
+  {
+    component: CNavItem,
+    name: 'Approvals',
+    to: routePaths.PENDING_APPROVALS,
+    icon: <CIcon icon={cilCheckCircle} customClassName="nav-icon" />,
+    permission: accessList.canViewApprovels,
+  },
+
+  
+
 ]
 
 export default _nav
