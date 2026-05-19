@@ -67,6 +67,14 @@ const _nav = [
     ],
   },
 
+   {
+    component: CNavItem,
+    name: 'Data Explorer',
+    to: routePaths.DATA_EXPLORER,
+    icon: <CIcon icon={cilStorage} customClassName="nav-icon" />,
+    permission: accessList.canViewUsers
+  },
+
 
   // {
   //   component: CNavItem,

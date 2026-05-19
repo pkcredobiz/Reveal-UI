@@ -1,0 +1,92 @@
+.table-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ─── INFO BAR ────────────────────────────────────────────────────────────── */
+.table-info-bar {
+  padding: 9px 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.table-info-name {
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.table-info-db {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* ─── SUB TABS ────────────────────────────────────────────────────────────── */
+.table-sub-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 16px 0;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.table-sub-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  border: 1px solid transparent;
+  border-bottom: none;
+  transition: all 0.12s ease;
+}
+
+.table-sub-tab:hover {
+  color: var(--text-primary);
+}
+
+.table-sub-tab.active {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  border-color: var(--border);
+  border-bottom-color: var(--bg-base);
+  margin-bottom: -1px;
+}
+
+/* ─── SCHEMA ──────────────────────────────────────────────────────────────── */
+.schema-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.schema-col-name {
+  font-weight: 600;
+}
+
+.schema-default-val {
+  color: var(--cyan);
+  font-size: 11px;
+}
+
+/* ─── DATA VIEW ───────────────────────────────────────────────────────────── */
+.data-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}

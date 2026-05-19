@@ -1,0 +1,20 @@
+.db-explorer {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ─── BODY LAYOUT ─────────────────────────────────────────────────────────── */
+.db-explorer-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ─── RESIZE CONTAINER ────────────────────────────────────────────────────── */
+.resize-row {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}

@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Geist:wght@300;400;500;600&display=swap');
+
+/* ─── RESET ──────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── DESIGN TOKENS ──────────────────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+   /* --bg-base:          #f5f6f8; */
+  /* --bg-surface:       #ffffff; */
+  /* --bg-elevated:      #f0f2f5; */
+  --bg-hover:         #e8eaed;
+  --bg-active:        #252b34;
+
+  /* Borders */
+  --border:           #dde1e7;
+  --border-light:     #2e3540;
+
+  /* Text */
+  --text-primary:     #111827;
+  --text-secondary:   #4b5563;
+  --text-muted:       #555f6d;
+
+  /* Accent */
+  --accent:           #2563eb;
+  --accent-dim:       rgba(59, 130, 246, 0.12);
+  --accent-glow:      rgba(59, 130, 246, 0.25);
+
+  /* Semantic colors */
+  --green:            #22c55e;
+  --green-dim:        rgba(34, 197, 94, 0.12);
+  --green-border:     rgba(34, 197, 94, 0.2);
+
+  --amber:            #f59e0b;
+  --amber-dim:        rgba(245, 158, 11, 0.12);
+  --amber-border:     rgba(245, 158, 11, 0.25);
+
+  --red:              #ef4444;
+  --red-dim:          rgba(239, 68, 68, 0.12);
+  --red-border:       rgba(239, 68, 68, 0.2);
+
+  --purple:           #a78bfa;
+  --purple-dim:       rgba(167, 139, 250, 0.12);
+  --purple-border:    rgba(167, 139, 250, 0.25);
+
+  --cyan:             #22d3ee;
+  --cyan-dim:         rgba(34, 211, 238, 0.12);
+  --cyan-border:      rgba(34, 211, 238, 0.2);
+
+  /* Border radius */
+  --radius-xs:        3px;
+  --radius-sm:        4px;
+  --radius:           6px;
+  --radius-lg:        10px;
+  --radius-xl:        14px;
+
+  /* Typography */
+  --font-mono:        'JetBrains Mono', monospace;
+  --font-ui:          'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Shadows */
+  --shadow:           0 4px 24px rgba(0,0,0,0.08);
+  --shadow-sm:        0 2px 8px rgba(0, 0, 0, 0.3);
+
+  /* Transitions */
+  --transition-fast:  0.1s ease;
+  --transition:       0.15s ease;
+}
+
+/* ─── BASE ───────────────────────────────────────────────────────────────── */
+.db-explorer  {
+  height: 100%;
+  font-family: var(--font-ui);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── SCROLLBARS ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ─── ANIMATIONS ─────────────────────────────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.18s ease forwards;
+}
+
+/* ─── SHARED BUTTON ──────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  transition: all var(--transition);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.btn-primary:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border-light);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.btn-run {
+  background: var(--green);
+  color: #000;
+  border-color: var(--green);
+  font-weight: 600;
+}
+.btn-run:hover:not(:disabled) {
+  background: #16a34a;
+}
+
+.btn-icon {
+  padding: 5px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── SHARED BADGE ───────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  font-family: var(--font-mono);
+}
+
+.badge-pk {
+  background: var(--amber-dim);
+  color: var(--amber);
+  border: 1px solid var(--amber-border);
+}
+.badge-fk {
+  background: var(--purple-dim);
+  color: var(--purple);
+  border: 1px solid var(--purple-border);
+}
+.badge-uq {
+  background: var(--cyan-dim);
+  color: var(--cyan);
+  border: 1px solid var(--cyan-border);
+}
+.badge-type {
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+}
+.badge-yes {
+  background: var(--green-dim);
+  color: var(--green);
+  border: 1px solid var(--green-border);
+}
+.badge-no {
+  background: var(--red-dim);
+  color: var(--red);
+  border: 1px solid var(--red-border);
+}
+
+/* ─── SHARED DATA TABLE ──────────────────────────────────────────────────── */
+.data-table-wrap {
+  flex: 1;
+  overflow: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+
+.data-table th {
+  position: sticky;
+  top: 0;
+  padding: 9px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  z-index: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.data-table td {
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(37, 43, 52, 0.6);
+  color: var(--text-primary);
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.data-table tr:hover td {
+  background: var(--bg-hover);
+}
+
+/* ─── STATUS COLORS ──────────────────────────────────────────────────────── */
+.status-delivered,
+.status-active {
+  color: var(--green);
+}
+.status-pending {
+  color: var(--amber);
+}
+.status-cancelled,
+.status-inactive {
+  color: var(--red);
+}
+
+/* ─── MISC SHARED ────────────────────────────────────────────────────────── */
+.null-val {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 11px;
+}
+
+.kbd {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xs);
+  padding: 2px 5px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.spin-icon {
+  animation: spin 1s linear infinite;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ─── LOADING OVERLAY ────────────────────────────────────────────────────── */
+.loading-overlay {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ─── RESIZE HANDLES ─────────────────────────────────────────────────────── */
+.resize-handle-h {
+  width: 4px;
+  background: var(--border);
+  cursor: col-resize;
+  flex-shrink: 0;
+  transition: background var(--transition);
+  position: relative;
+}
+.resize-handle-h::after {
+  content: '';
+  position: absolute;
+  inset: 0 -4px;
+}
+.resize-handle-h:hover,
+.resize-handle-h.dragging {
+  background: var(--accent);
+}
+
+.resize-handle-v {
+  height: 4px;
+  background: var(--border);
+  cursor: row-resize;
+  flex-shrink: 0;
+  transition: background var(--transition);
+  position: relative;
+}
+.resize-handle-v::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+.resize-handle-v:hover,
+.resize-handle-v.dragging {
+  background: var(--accent);
+}

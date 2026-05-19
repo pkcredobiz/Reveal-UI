@@ -1,0 +1,129 @@
+.topbar {
+  height: 44px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  flex-shrink: 0;
+}
+
+.topbar-logo {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -0.3px;
+}
+
+.topbar-logo span {
+  color: var(--text-muted);
+}
+
+.topbar-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border-light);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* ─── DB SELECTOR ─────────────────────────────────────────────────────────── */
+.db-selector {
+  position: relative;
+}
+
+.db-selector-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 12px;
+  font-family: var(--font-ui);
+  color: var(--text-primary);
+  transition: all var(--transition);
+  min-width: 190px;
+}
+
+.db-selector-btn:hover {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+}
+
+.db-selector-btn .db-name {
+  flex: 1;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.db-selector-btn .db-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 6px var(--green);
+  flex-shrink: 0;
+}
+
+.db-selector-btn .db-dot.none {
+  background: var(--text-muted);
+  box-shadow: none;
+}
+
+.db-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 200px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 6px;
+  z-index: 200;
+  box-shadow: var(--shadow);
+  animation: fadeIn 0.12s ease forwards;
+}
+
+.db-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.db-dropdown-item:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.db-dropdown-item.active {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.db-dropdown-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  font-size: 11px;
+  color: var(--text-muted);
+}

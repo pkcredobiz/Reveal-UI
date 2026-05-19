@@ -2,6 +2,7 @@ import React from 'react'
 import { roles } from './resources/project-constants'
 
 
+
 const UserIndex = React.lazy(() => import('./views/pages/user/UserIndex'))
 const DbRequest = React.lazy(() => import('./views/pages/dbRequest/DbRequest'))
 const UserForm = React.lazy(() => import('./views/pages/user/UserForm'))
@@ -25,6 +26,7 @@ const RiskDashboard = React.lazy(() =>import('./views/pages/riskDashboard/RiskDa
 const PiiScanner = React.lazy(() => import('./views/piiScanner/PiiScanner'))
 const SecretManager = React.lazy(() => import('./views/pages/secrets/SecretManager'))
 const DataProvisioning = React.lazy(() => import('./views/pages/dataProvisioning/DataProvisioning'))
+const DatabaseExplorer = React.lazy(() => import('./views/pages/dataExplorer/DatabaseExplorer'))
 
 
 export const routePaths = {
@@ -47,6 +49,7 @@ export const routePaths = {
   RISK_DASHBOARD: '/riskDashboard',
   SECRETS_MANAGER: '/secretsManager',
   DATA_PROVISIONING: '/dataProvisioning',
+  DATA_EXPLORER: '/dataExplorer',
     
 };
 
@@ -71,6 +74,7 @@ const routes = [
   { path: routePaths.RISK_DASHBOARD, name: 'Risk Dashboard', roles:[roles.admin,roles.editor,roles.viewer], element: RiskDashboard },
   { path: routePaths.SECRETS_MANAGER, name: 'Secrets Manager', roles:[roles.admin], element: SecretManager },
   { path: routePaths.DATA_PROVISIONING, name: 'Data Provisioning', roles:[roles.admin], element: DataProvisioning },
+  { path: routePaths.DATA_EXPLORER, name: 'Data Explorer', roles:[roles.admin], element: DatabaseExplorer },
   // { path: '/DataQualityDashboard2', name: 'Data Quality Dashboard', roles:[.roles.admin], element: DataQualityDashboard },
 
 
