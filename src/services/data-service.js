@@ -711,6 +711,29 @@ export function getMetadataTables(params ) {
     })
 }
 
+export function getTableSchema(params ) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.get(apiUrls.getTableSchema,  { params: params }).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
 
 export function getDbRishDashboardData(params ) {
     
@@ -765,6 +788,29 @@ export function getPreviewSchemaUpdate(params ) {
     return new Promise((resolve, reject) => {
         
         CustomAxios.post(apiUrls.getPreviewSchemaUpdate, params).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
+export function executeSql(params ) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.post(apiUrls.executeSql, params).then((response) => {
             
             resolve(response)
              //setPost(response.data);
@@ -1062,6 +1108,32 @@ export function getSqlLintDetail(params) {
         });
     })
 }
+
+
+export function getDataExplorerDatabases() {
+    
+    return new Promise((resolve, reject) => {
+        console.log('apiUrls.processTables')
+        CustomAxios.get(apiUrls.getDataExplorerDb).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        // console.log('api error result', result)
+
+        // return result;
+        //     reject(error)
+        // });
+
+        });
+    })
+}
+
+
 
 
 

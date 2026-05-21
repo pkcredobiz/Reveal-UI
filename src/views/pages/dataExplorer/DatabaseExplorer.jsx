@@ -6,6 +6,7 @@ import Sidebar from "./components/Sidebar/Sidebar";
 import MainView from "./components/Tabs/MainView";
 import "./styles/global.css";
 import "./DatabaseExplorer.css";
+import { getDataExplorerDatabases, getMetadataTables } from "../../../services/data-service";
 
 export default function DatabaseExplorer() {
   /* ── Database list ── */
@@ -33,10 +34,23 @@ export default function DatabaseExplorer() {
     setDbOpen(isOpen);
     if (isOpen && !databases.length) {
       setDbLoading(true);
-      mockApi.getDatabases().then((dbs) => {
-        setDatabases(dbs);
-        setDbLoading(false);
+
+      
+      getDataExplorerDatabases()
+      .then((response) => {
+          setDatabases(response?.data?.databases);
+          setDbLoading(false);
+      })
+      .catch((error) => {
+          setLoading(false);
+          console.log(error);
+          alert("Error while fetching data");
       });
+      
+      // mockApi.getDatabases().then((dbs) => {
+      //   setDatabases(dbs);
+      //   setDbLoading(false);
+      // });
     }
   };
 
@@ -50,10 +64,33 @@ export default function DatabaseExplorer() {
     setActiveTableInSidebar(null);
     setTablesLoading(true);
 
-    mockApi.getTables(db).then((t) => {
-      setTables(t);
-      setTablesLoading(false);
-    });
+    const paramsTemp = {
+      db: db.db_name,
+      dbtype: db.db_type,
+    }
+    console.log("Fetching tables with params:", db, paramsTemp);
+    
+    getMetadataTables(paramsTemp)
+      .then((response) => {
+          // setDatabases(response?.data?.databases);
+          // setDbLoading(false);
+          let tables = response?.data?.tables?.map((t) => t.name) ?? [];
+          console.log('tables', tables)
+          setTables(tables);
+          setTablesLoading(false);
+
+      })
+      .catch((error) => {
+          setTablesLoading(false);
+          console.log(error);
+          alert("Error while fetching data");
+      });
+
+    // mockApi.getTables(db).then((t) => {
+
+    //   setTables(t);
+    //   setTablesLoading(false);
+    // });
   };
 
   const handleRefreshTables = () => {

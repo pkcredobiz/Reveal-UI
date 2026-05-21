@@ -17,8 +17,8 @@ export default function DatabaseSelector({ databases, loading, selected, onSelec
     <div className="db-selector">
       <button className="db-selector-btn" onClick={() => onOpen(!isOpen)}>
         <Icon name="database" size={13} />
-        <span className="db-name">{selected || "Select database…"}</span>
-        <span className={`db-dot ${selected ? "" : "none"}`} />
+        <span className="db-name">{selected?.db_name || "Select database…"}</span>
+        <span className={`db-dot ${selected?.db_name ? "" : "none"}`} />
         <Icon name="chevronDown" size={12} />
       </button>
 
@@ -29,16 +29,15 @@ export default function DatabaseSelector({ databases, loading, selected, onSelec
               <Spinner size={12} /> Loading databases…
             </div>
           ) : (
-            databases.map((db) => (
-              <div
-                key={db}
-                className={`db-dropdown-item ${selected === db ? "active" : ""}`}
-                onClick={() => onSelect(db)}
-              >
+           databases.map(({ db_name, db_type }) => (
+              <div key={db_name} className={`... ${selected?.db_name === db_name ? "active" : ""}`}
+                  onClick={() => onSelect({ db_name, db_type })}>
                 <Icon name="database" size={12} />
-                {db}
+                <span className="db-dropdown-name">{db_name}</span>
+                
               </div>
             ))
+
           )}
         </div>
       )}

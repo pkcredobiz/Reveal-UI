@@ -16,7 +16,7 @@ export default function TableNameContainer({ tab, db }) {
     <div className="table-view">
       <div className="table-info-bar">
         <span className="table-info-name">{tab.table}</span>
-        <span className="table-info-db">— {db}</span>
+        <span className="table-info-db">— {db.db_name}</span>
       </div>
 
       <div className="table-sub-tabs">

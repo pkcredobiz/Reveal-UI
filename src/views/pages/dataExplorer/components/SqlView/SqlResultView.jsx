@@ -64,7 +64,7 @@ export default function SqlResultView({ result, loading }) {
             <span className="result-chip result-chip-success">
               <Icon name="check" size={11} /> Success
             </span>
-            <span className="result-chip">{result.duration}</span>
+            <span className="result-chip">{result.execution_time_ms}</span>
           </div>
         </div>
         <div className="mutation-result">

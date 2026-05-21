@@ -5,6 +5,7 @@ import Icon from "../Common/Icon";
 import Spinner from "../Common/Spinner";
 import SqlResultView from "./SqlResultView";
 import "./SqlView.css";
+import { executeSql } from "../../../../../services/data-service";
 
 const DEFAULT_SQL = "SELECT *\nFROM orders\nLIMIT 20;";
 
@@ -22,13 +23,55 @@ export default function SqlView({ tab, db, onUpdateTab }) {
     }
     setLoading(true);
     try {
-      const res = await mockApi.executeQuery(db, sql);
-      setResult(res);
-      onUpdateTab(tab.id, { sql, result: res });
+      
+      const paramsTemp = {
+        db_name: db.db_name,
+        db_type: db.db_type,
+        query: sql,
+      }
+      
+
+      executeSql(paramsTemp)
+        .then((response) => {
+            // setDatabases(response?.data?.databases);
+            // setDbLoading(false);
+            // setResult(response?.data);
+            // onUpdateTab(tab.id, { sql, result: response?.data });
+            if(response?.data?.statement_type === "SELECT") {
+              // setResult({
+              //   type: "select",
+              //   columns: response?.data?.columns,
+              //   rows: response?.data?.rows,
+              //   execution_time_ms: response?.data?.execution_time_ms,
+              // });
+              setResult(response?.data);
+            } else {
+              setResult({
+                type: "mutation",
+                message: response?.data?.status,
+                affectedRows: response?.data?.affected_rows,
+                duration: response?.data?.execution_time_ms,
+              });
+            }
+
+            onUpdateTab(tab.id, { sql, result: response?.data });
+            setLoading(false);
+  
+        })
+        .catch((error) => {
+            // setTablesLoading(false);
+            console.log(error);
+            alert("Error while fetching data");
+             setLoading(false);
+        });
+      // const res = await mockApi.executeQuery(db, sql);
+      // setResult(res);
+      // onUpdateTab(tab.id, { sql, result: res });
     } catch (err) {
       setResult({ error: err.message });
+       setLoading(false);
     } finally {
-      setLoading(false);
+      // setLoading(false);
     }
   };
 

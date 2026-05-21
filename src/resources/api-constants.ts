@@ -57,4 +57,7 @@ export const apiUrls = {
     getDatabaseTables : apiBaseUrl + `api/tables/`,
     refreshDatabase : apiBaseUrl + `api/refresh`,
     getJobHistory : apiBaseUrl + `api/refresh/recent`,
+    getDataExplorerDb : apiBaseUrl + `data-explorer/databases`,
+    executeSql : apiBaseUrl + `data-explorer/query`,
+    getTableSchema : apiBaseUrl + `data-explorer/schema`,
 }

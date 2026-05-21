@@ -3,6 +3,7 @@ import { mockApi } from "../../api/mockApi";
 import DataTable from "../Common/DataTable";
 import Spinner from "../Common/Spinner";
 import "./TableView.css";
+import { getTableSchema } from "../../../../../services/data-service";
 
 const COLUMNS = ["column", "type", "nullable", "default", "key"];
 
@@ -38,10 +39,37 @@ export default function SchemaView({ db, table }) {
 
   useEffect(() => {
     setLoading(true);
-    mockApi.getSchema(db, table).then((s) => {
-      setSchema(s);
-      setLoading(false);
-    });
+    // alert('hahahaha')
+    console.log('table', table, db)
+
+    const paramsTemp = {
+      db_name: db.db_name,
+      db_type: db.db_type,
+      table_name: table,
+    }
+
+    getTableSchema(paramsTemp)
+        .then((response) => {
+            // setDatabases(response?.data?.databases);
+            // setDbLoading(false);
+            // let tables = response?.data?.tables?.map((t) => t.name) ?? [];
+            // console.log('tables', tables)
+            // setTables(tables);
+            setSchema(response?.data?.schema ?? []);
+            setLoading(false);
+  
+        })
+        .catch((error) => {
+            setLoading(false);
+            console.log(error);
+            alert("Error while fetching data");
+        });
+  
+        
+    // mockApi.getSchema(db, table).then((s) => {
+    //   setSchema(s);
+    //   setLoading(false);
+    // });
   }, [db, table]);
 
   if (loading) {
