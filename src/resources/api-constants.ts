@@ -48,6 +48,9 @@ export const apiUrls = {
     getSqlLintingFullDetailById : apiBaseUrl + `sql/review-details`,
     getPreviewSchemaUpdate : apiBaseUrl + `compareProposedSchema`,
     getAllSecrets : apiBaseUrl + `allSecrets`,
+    getSecretVersions : apiBaseUrl + `secretVersions`,
+    addSecretVersion : apiBaseUrl + `addSecretVersion`,
+    disableSecretVersion : apiBaseUrl + `disableSecretVersion`,
 
 
     // Data Provisioning 

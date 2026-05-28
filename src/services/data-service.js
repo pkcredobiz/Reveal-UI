@@ -852,6 +852,57 @@ export function getAllSecrets( ) {
     })
 }
 
+export function getSecretVersions(params) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.get(apiUrls.getSecretVersions, { params: params }).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        });
+    })
+}
+
+export function addSecretVersion(params) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.post(apiUrls.addSecretVersion, params).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        });
+    })
+}
+
+export function disableSecretVersion(params) {
+    
+    return new Promise((resolve, reject) => {
+        
+        CustomAxios.post(apiUrls.disableSecretVersion, params).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            reject(error)
+
+        });
+    })
+}
+
 
 export function getDataQualityResult(params ) {
     
@@ -1139,4 +1190,3 @@ export function getDataExplorerDatabases() {
 
 
 export const { useGetDbListQuery } = dbListApi
-
