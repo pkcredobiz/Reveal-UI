@@ -72,7 +72,7 @@ const _nav = [
     name: 'Data Explorer',
     to: routePaths.DATA_EXPLORER,
     icon: <CIcon icon={cilStorage} customClassName="nav-icon" />,
-    permission: accessList.canViewUsers
+    permission: accessList.forAllusers
   },
 
 
@@ -176,7 +176,7 @@ const _nav = [
     name: 'Risk Dashboard',
     to: routePaths.RISK_DASHBOARD,
     icon: <CIcon icon={cilSpeedometer} customClassName="nav-icon" />,
-    permission: accessList.canViewDashboard,
+    permission: accessList.isAdminEditorOnly,
   },
 
   {
@@ -267,7 +267,7 @@ const _nav = [
     name: 'Users',
     to: routePaths.USER_INDEX,
     icon: <CIcon icon={cilPeople} customClassName="nav-icon" />,
-    permission: accessList.canAnalyzeSql,
+    permission: accessList.isAdminOnly,
   },
 
   

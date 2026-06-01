@@ -58,8 +58,8 @@ const MyRequests = () => {
 
     const [approvels, setApprovels] = useState([])
     const [loading, setLoading] = useState(false)
-    const [password, setPassword] = useState(false)
-    const [showPasswordPopup, setShowPasswordPopup] = useState(false)
+    // const [password, setPassword] = useState(false)
+    // const [showPasswordPopup, setShowPasswordPopup] = useState(false)
 
     const fetchList = () => {
         setLoading(true)
@@ -87,36 +87,36 @@ const MyRequests = () => {
 
     }, [])
 
-    const showPassword = (item, action) => {
-        console.log('item', item)
-        let temp = {
-            request_id: item.id,
-            action: action,
-            remarks: 'Verified by data governance team.',
-            db_name: item.db_name,
-            req_type: item.type
+    // const showPassword = (item, action) => {
+    //     console.log('item', item)
+    //     let temp = {
+    //         request_id: item.id,
+    //         action: action,
+    //         remarks: 'Verified by data governance team.',
+    //         db_name: item.db_name,
+    //         req_type: item.type
             
-        }
-        setLoading(true)
-        getRequestedDbPassword(temp).then((response) => {
-            console.log('response', response)
-            setPassword(response.data.password)
-            setShowPasswordPopup(true)
-            // console.log('response.data.result', response.data.result)
-            // setVisibleSuccess(true)
-            setLoading(false)
+    //     }
+    //     setLoading(true)
+    //     getRequestedDbPassword(temp).then((response) => {
+    //         console.log('response', response)
+    //         setPassword(response.data.password)
+    //         setShowPasswordPopup(true)
+    //         // console.log('response.data.result', response.data.result)
+    //         // setVisibleSuccess(true)
+    //         setLoading(false)
             
             
-            // setPassword()
-            // fetchList()
+    //         // setPassword()
+    //         // fetchList()
             
-            // setLoading(false)
-        }).catch((error) => {
-            setLoading(false)
-            alert('Error :  ' + error.response?.data?.message)
-            // setErrorMessage('Wrong email or password')
-        })
-    }
+    //         // setLoading(false)
+    //     }).catch((error) => {
+    //         setLoading(false)
+    //         alert('Error :  ' + error.response?.data?.message)
+    //         // setErrorMessage('Wrong email or password')
+    //     })
+    // }
   
     
         
@@ -244,19 +244,19 @@ const MyRequests = () => {
   
        },
        
-        { 
-                header: ' ',
-                size: 200,
+        // { 
+        //         header: ' ',
+        //         size: 200,
                 
-                cell: ({row}) => {
-                  return (
-                    <button type="button" className="btn btn-success mb-2 mr-2" onClick={() => showPassword(row.original)}>
-                       View Credentials
-                     </button>
+        //         cell: ({row}) => {
+        //           return (
+        //             <button type="button" className="btn btn-success mb-2 mr-2" onClick={() => showPassword(row.original)}>
+        //                View Credentials
+        //              </button>
           
-                  )
-                }
-              },
+        //           )
+        //         }
+        //       },
         
        
       ], []
@@ -298,7 +298,7 @@ const MyRequests = () => {
     
     </CRow>
 
-    <CModal
+    {/* <CModal
             backdrop="static"
             visible={showPasswordPopup}
             onClose={() => setShowPasswordPopup(false)}
@@ -313,11 +313,7 @@ const MyRequests = () => {
                   <CopyButton textToCopy={password} />
               </div>
               
-              {/* <div className="password-body-inner">
-                  <span className="pass-span">{password} </span>
-                  <span className="ml-3"></span>
-                  <CopyButton textToCopy={password} />
-              </div> */}
+             
               <div class="password-info-card">
                 
                 
@@ -339,7 +335,7 @@ const MyRequests = () => {
               </CButton>
               
             </CModalFooter>
-          </CModal>
+          </CModal> */}
 
 
       </>

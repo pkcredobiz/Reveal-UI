@@ -1,7 +1,7 @@
 .topbar {
   height: 44px;
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border);
+  background:  #0f172a;
+  border-bottom: 1px solid  #1e293b;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -13,7 +13,7 @@
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 600;
-  color: var(--accent);
+  color: #7dd3fc;
   letter-spacing: -0.3px;
 }
 
@@ -44,13 +44,13 @@
   align-items: center;
   gap: 8px;
   padding: 6px 10px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-light);
+  background: #1e293b;
+  border: 1px solid #334155;
   border-radius: var(--radius);
   cursor: pointer;
   font-size: 12px;
   font-family: var(--font-ui);
-  color: var(--text-primary);
+  color:  #e2e8f0;
   transition: all var(--transition);
   min-width: 190px;
 }
@@ -86,7 +86,7 @@
   top: calc(100% + 6px);
   left: 0;
   min-width: 200px;
-  background: var(--bg-elevated);
+  background: #fff;
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
   padding: 6px;

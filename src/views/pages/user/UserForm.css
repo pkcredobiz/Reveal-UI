@@ -57,3 +57,25 @@ button[type='submit'] {
 button[type='submit']:hover {
   background-color: #0056b3;
 }
+
+.password-input-container {
+  position: relative;
+  width: 100%;
+}
+
+.password-input-container input {
+  width: 100%;
+  padding-right: 50px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 15px;
+  top: 22px; /* fixed position instead of 50% */
+  transform: translateY(-50%);
+  cursor: pointer;
+  z-index: 10;
+}
+.password-toggle:hover {
+  color: #212529;
+}

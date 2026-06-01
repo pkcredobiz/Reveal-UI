@@ -71,10 +71,10 @@ const routes = [
   { path: routePaths.SQL_LINTING_LIST, name: 'SQL Linting List', roles:[ roles.admin, roles.editor, roles.viewer], element: SqlLintingList },
   { path: routePaths.DATA_QUALITY_DASHBOARD, name: 'Data Quality Dashboard', roles:[ roles.admin, roles.editor, roles.viewer], element: DataQualityDashboard },
   { path: routePaths.DML_LOGS, name: 'DML Logs', roles:[ roles.admin, roles.editor, roles.viewer], element: DmlLogs },
-  { path: routePaths.RISK_DASHBOARD, name: 'Risk Dashboard', roles:[roles.admin,roles.editor,roles.viewer], element: RiskDashboard },
+  { path: routePaths.RISK_DASHBOARD, name: 'Risk Dashboard', roles:[roles.admin,roles.editor], element: RiskDashboard },
   { path: routePaths.SECRETS_MANAGER, name: 'Secrets Manager', roles:[roles.admin], element: SecretManager },
   { path: routePaths.DATA_PROVISIONING, name: 'Data Provisioning', roles:[roles.admin], element: DataProvisioning },
-  { path: routePaths.DATA_EXPLORER, name: 'Data Explorer', roles:[roles.admin], element: DatabaseExplorer },
+  { path: routePaths.DATA_EXPLORER, name: 'Data Explorer', roles:[roles.admin,  roles.editor, roles.viewer], element: DatabaseExplorer },
   // { path: '/DataQualityDashboard2', name: 'Data Quality Dashboard', roles:[.roles.admin], element: DataQualityDashboard },
 
 

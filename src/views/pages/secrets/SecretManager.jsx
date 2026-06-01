@@ -153,7 +153,7 @@ const SecretCard = ({ secret }) => {
         <div className="sv-card">
             <div className="sv-card-header" onClick={() => setExpanded(!expanded)}>
                 <div className="sv-card-header-left">
-                    <span className="sv-lock-icon" aria-hidden="true">#</span>
+                    <span className="sv-lock-icon">🔐</span>
                     <span className="sv-card-title">{title}</span>
                     {typeStyle.label && (
                         <span className={`sv-type-badge ${typeStyle.className}`}>{typeStyle.label}</span>
@@ -162,7 +162,7 @@ const SecretCard = ({ secret }) => {
                 <div className="sv-card-header-right">
                     <span className="sv-key-count">{entries.length} keys</span>
                     <button className="sv-toggle-btn" aria-label="Toggle" type="button">
-                        {expanded ? 'Up' : 'Down'}
+                          {expanded ? '▲' : '▼'}
                     </button>
                 </div>
             </div>
@@ -321,7 +321,7 @@ const SecretManager = () => {
                     </>
                 ) : secretsData.length === 0 ? (
                     <div className="sv-no-secrets">
-                        <span className="sv-no-secrets-icon" aria-hidden="true">#</span>
+                        <span className="sv-no-secrets-icon">🔐</span>
                         <span className="sv-no-secrets-text">No secrets found</span>
                     </div>
                 ) : (

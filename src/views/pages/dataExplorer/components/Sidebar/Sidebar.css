@@ -1,6 +1,6 @@
 .db-explorer .sidebar {
-  background: var(--bg-surface);
-  border-right: 1px solid var(--border);
+  background: #1e293b;
+  border-right: 1px solid #334155;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -28,7 +28,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  color: var(--text-muted);
+  color: #64748b;
 }
 
 /* ─── TABLE LIST ──────────────────────────────────────────────────────────── */
@@ -45,7 +45,7 @@
   padding: 7px 10px;
   border-radius: var(--radius);
   cursor: pointer;
-  color: var(--text-secondary);
+  color:#94a3b8;
   font-size: 12px;
   font-family: var(--font-mono);
   transition: all var(--transition-fast);
@@ -53,13 +53,13 @@
 }
 
 .db-explorer .table-item:hover {
-  background: var(--bg-hover);
-  color: var(--text-primary);
+ background: #263548; 
+ color: #e2e8f0;
 }
 
 .db-explorer .table-item.active {
-  background: var(--accent-dim);
-  color: var(--accent);
+  background: rgba(59,130,246,0.18);
+  color: #7dd3fc;
   border-color: rgba(59, 130, 246, 0.2);
 }
 

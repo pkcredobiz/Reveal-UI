@@ -8,8 +8,8 @@
 /* ─── INFO BAR ────────────────────────────────────────────────────────────── */
 .table-info-bar {
   padding: 9px 16px;
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border);
+  background: #faf5ff;
+  border-bottom: 1px solid #e9d5ff;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -20,7 +20,7 @@
   font-size: 13px;
   font-weight: 600;
   font-family: var(--font-mono);
-  color: var(--text-primary);
+  color:  #6d28d9;
 }
 
 .table-info-db {

@@ -40,7 +40,7 @@
 .sql-textarea {
   flex: 1;
   width: 100%;
-  background: var(--bg-base);
+  background: #ffffff; 
   border: none;
   border-top: 1px solid var(--border);
   padding: 12px 16px;
@@ -58,7 +58,7 @@
 }
 
 .sql-textarea:focus {
-  background: #fff;
+  background: #ffffff;
 }
 
 /* ─── RESULT AREA ─────────────────────────────────────────────────────────── */
