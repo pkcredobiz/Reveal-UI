@@ -51,6 +51,7 @@ export const apiUrls = {
     getSecretVersions : apiBaseUrl + `secretVersions`,
     addSecretVersion : apiBaseUrl + `addSecretVersion`,
     disableSecretVersion : apiBaseUrl + `disableSecretVersion`,
+    jobs : apiBaseUrl + `scheduler/jobs`,
 
 
     // Data Provisioning 

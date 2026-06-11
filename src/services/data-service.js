@@ -1184,7 +1184,19 @@ export function getDataExplorerDatabases() {
     })
 }
 
+export const listJobs = () =>
+    CustomAxios.get(apiUrls.jobs);
 
+export const createJob = (data) =>
+    CustomAxios.post(apiUrls.jobs, data);
+
+export const updateJob = (job_id, data) =>
+    CustomAxios.patch(`${apiUrls.jobs}/${job_id}`, data);
+
+export const deleteJob = (job_id) =>
+    CustomAxios.delete(`${apiUrls.jobs}/${job_id}`);
+export const runJob = (jobId) => 
+    CustomAxios.post(`${apiUrls.jobs}/${jobId}/run`);
 
 
 
