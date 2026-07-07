@@ -578,6 +578,8 @@ export function approveDbAccessRequest (params) {
     });
 }
 
+
+
 export function postApproveSqlReviewRequest (params) {
     
     return new Promise((resolve, reject) => {
@@ -585,6 +587,49 @@ export function postApproveSqlReviewRequest (params) {
        
        
         CustomAxios.post(apiUrls.postApproveSqlReviewRequest, params
+        ).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
+
+export function approveDmlQueryRequest (params) {
+    
+    return new Promise((resolve, reject) => {
+        
+       
+       
+        CustomAxios.post(apiUrls.approveDmlQueryRequest, params
+        ).then((response) => {
+            
+            resolve(response)
+             //setPost(response.data);
+        })
+        .catch((error) => {
+            console.log('errorApiTest', error)
+            // resolve( )
+            reject(error)
+        });
+
+    });
+}
+
+export function executeDmlQueryRequest (params) {
+    
+    return new Promise((resolve, reject) => {
+        
+       
+       
+        CustomAxios.post(apiUrls.executeDmlQueryRequest, params
         ).then((response) => {
             
             resolve(response)

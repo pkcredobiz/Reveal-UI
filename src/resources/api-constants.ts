@@ -63,4 +63,6 @@ export const apiUrls = {
     getDataExplorerDb : apiBaseUrl + `data-explorer/databases`,
     executeSql : apiBaseUrl + `data-explorer/query`,
     getTableSchema : apiBaseUrl + `data-explorer/schema`,
+    approveDmlQueryRequest : apiBaseUrl + `data-explorer/approveDmlQueryRequest`,
+    executeDmlQueryRequest : apiBaseUrl + `data-explorer/executeDmlQueryRequest`,
 }

@@ -135,3 +135,130 @@
   font-size: 14px;
   font-weight: 500;
 }
+
+/* ─────────────────────────────────────────
+   Editor role: table picker
+   ───────────────────────────────────────── */
+
+.db-table-hint {
+  font-size: 11px;
+  color: #adb5bd;
+  margin: -6px 0 12px;
+}
+
+.db-table-picker {
+  position: relative;
+}
+
+.db-table-search-wrap {
+  position: relative;
+}
+
+.db-table-search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #adb5bd;
+  pointer-events: none;
+}
+
+.db-table-search-wrap input {
+  width: 100%;
+  padding: 0.6rem 0.75rem 0.6rem 32px;
+  border: 1.5px solid #dee2e6;
+  border-radius: 10px;
+  box-sizing: border-box;
+  font-size: 13px;
+  background-color: #f8f9fa;
+}
+
+.db-table-search-wrap input:focus {
+  border-color: var(--db-purple);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--db-purple-bg);
+  background-color: #fff;
+}
+
+.db-table-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 190px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1.5px solid #dee2e6;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08);
+  z-index: 20;
+}
+
+.db-table-dropdown-empty {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #adb5bd;
+}
+
+.db-table-dropdown-row {
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #495057;
+}
+
+.db-table-dropdown-row:hover {
+  background: #f8f9fa;
+}
+
+.db-table-dropdown-row.is-selected {
+  color: var(--db-purple);
+  font-weight: 600;
+}
+
+.db-selected-tables-list {
+  margin-top: 10px;
+}
+
+.db-no-tables-msg {
+  font-size: 11px;
+  color: #adb5bd;
+  margin: 8px 0 0;
+}
+
+.db-selected-table-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 2px;
+  border-top: 1px solid #e9ecef;
+  font-size: 13px;
+  color: #495057;
+}
+
+.db-selected-table-row span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.db-selected-table-icon {
+  color: #adb5bd;
+}
+
+.db-selected-table-row button {
+  border: none;
+  background: transparent;
+  color: #adb5bd;
+  cursor: pointer;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+}
+
+.db-selected-table-row button:hover {
+  color: #495057;
+}

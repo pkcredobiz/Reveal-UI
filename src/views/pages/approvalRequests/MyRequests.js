@@ -35,11 +35,12 @@ import {
   cilPuzzle,
   cilPen,
   cilXCircle,
+  cilMediaPlay,
 } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
 import { cilMagnifyingGlass } from '@coreui/icons'
 import CustomDatatable from '../../../components/datatable/CustomDatatable'
-import {  deleteUser, getListDbRequests, getRequestedDbPassword } from '../../../services/data-service'
+import {  deleteUser, getListDbRequests, getRequestedDbPassword, executeDmlQueryRequest } from '../../../services/data-service'
 import { useAppSelector } from '../../../store/hooks'
 import { getLoginUser } from '../../../store/authReducer'
 import { canEdit } from '../../../auth/AccessProvider'
@@ -58,6 +59,8 @@ const MyRequests = () => {
 
     const [approvels, setApprovels] = useState([])
     const [loading, setLoading] = useState(false)
+    const [executeResultPopup, setExecuteResultPopup] = useState(false)
+    const [executeResultMessage, setExecuteResultMessage] = useState('')
     // const [password, setPassword] = useState(false)
     // const [showPasswordPopup, setShowPasswordPopup] = useState(false)
 
@@ -86,6 +89,22 @@ const MyRequests = () => {
         fetchList()
 
     }, [])
+
+    const runDmlQueryRequest = (item) => {
+        setLoading(true)
+        executeDmlQueryRequest({
+            request_id: item.id,
+        }).then((response) => {
+            setLoading(false)
+            setExecuteResultMessage(response.data?.message || 'Query executed successfully')
+            setExecuteResultPopup(true)
+            fetchList()
+        }).catch((error) => {
+            setLoading(false)
+            alert('Error: ' + (error.response?.data?.message || 'Query execution failed'))
+            fetchList()
+        })
+    }
 
     // const showPassword = (item, action) => {
     //     console.log('item', item)
@@ -197,6 +216,10 @@ const MyRequests = () => {
                 return <CBadge color="success" shape="rounded-pill">{action} </CBadge>
               case 'PENDING': 
                 return <CBadge color="primary" shape="rounded-pill">{action} </CBadge>
+              case 'EXECUTED':
+                return <CBadge color="success" shape="rounded-pill">{action} </CBadge>
+              case 'EXECUTION_FAILED':
+                return <CBadge color="danger" shape="rounded-pill">{action} </CBadge>
               default: 
                 return action
             }
@@ -213,6 +236,11 @@ const MyRequests = () => {
           size: 80,
         },
         {
+          header: 'Type',
+          accessorKey: 'type',
+          cell: ({ getValue }) => getValue() === 'dml_query' ? 'DML Query' : 'DB Access',
+        },
+        {
           header: 'Database Name',
           accessorKey: 'db_name',
         },
@@ -220,7 +248,22 @@ const MyRequests = () => {
           header: 'Db Type',
           accessorKey: 'db_type',
         },
-       
+        {
+          header: 'Query / Tables',
+          cell: ({ row }) =>
+            row.original.type === 'dml_query'
+              ? (
+                <div>
+                  <div className="dml-query-preview" title={row.original.sql_preview}>
+                    {row.original.sql_preview}
+                  </div>
+                  <div className="dml-query-tables">
+                    {(row.original.tables || []).join(', ')}
+                  </div>
+                </div>
+              )
+              : null,
+        },
         { 
           header: 'Requested On',
           accessorKey: 'requested_on',
@@ -243,6 +286,29 @@ const MyRequests = () => {
         ),
   
        },
+        {
+          header: ' ',
+          size: 160,
+          cell: ({ row }) =>
+            row.original.type === 'dml_query' && row.original.status === 'APPROVED'
+              ? (
+                <button
+                  type="button"
+                  className="btn btn-success mb-2 mr-2"
+                  onClick={() => runDmlQueryRequest(row.original)}
+                >
+                  <CIcon icon={cilMediaPlay} className="me-1" />
+                  Execute
+                </button>
+              )
+              : row.original.type === 'dml_query' && row.original.status === 'EXECUTION_FAILED'
+              ? (
+                <span className="text-danger" title={row.original.execution_error}>
+                  Failed — hover for details
+                </span>
+              )
+              : null,
+        },
        
         // { 
         //         header: ' ',
@@ -297,6 +363,24 @@ const MyRequests = () => {
       </CRow>
     
     </CRow>
+
+    <CModal
+        backdrop="static"
+        visible={executeResultPopup}
+        onClose={() => setExecuteResultPopup(false)}
+      >
+        <CModalHeader>
+          <CModalTitle>Query Execution</CModalTitle>
+        </CModalHeader>
+        <CModalBody>
+          {executeResultMessage}
+        </CModalBody>
+        <CModalFooter>
+          <CButton color="secondary" onClick={() => setExecuteResultPopup(false)}>
+            Close
+          </CButton>
+        </CModalFooter>
+      </CModal>
 
     {/* <CModal
             backdrop="static"

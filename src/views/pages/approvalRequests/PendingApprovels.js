@@ -15,7 +15,7 @@ import {
 } from '@coreui/icons'
 import CIcon from '@coreui/icons-react'
 import CustomDatatable2 from '../../../components/datatable/CustomDatatable2'
-import { approvearkNonPiiRequest, approveDbAccessRequest, getPendingApprovels, postApproveSchemaDriftRequest, postApproveSqlReviewRequest } from '../../../services/data-service'
+import { approvearkNonPiiRequest, approveDbAccessRequest, getPendingApprovels, postApproveSchemaDriftRequest, postApproveSqlReviewRequest, approveDmlQueryRequest, executeDmlQueryRequest } from '../../../services/data-service'
 import { removeSecondsFromDatetime } from '../../../utility/commonFunctions'
 import Loader from '../../../components/loader/Loader'
 
@@ -128,12 +128,24 @@ const PendingApprovels = () => {
             .catch(handleError)
     }
 
+    const actionApproveDmlQueryRequest = (item, action) => {
+        setLoading(true)
+        approveDmlQueryRequest({
+            request_id: item.id,
+            action,
+            remarks: 'Verified by data governance team.',
+        })
+            .then((res) => handleResponse(item.id, res))
+            .catch(handleError)
+    }
+
     const approveRequest = (item, action) => {
         switch (item.type) {
             case '':            return approveMarkNonPiiRequest(item, action)
             case 'sql_review':  return approveSqlReviewRequest(item, action)
             case 'schema_drift': return approveSchemaDriftRequest(item, action)
             case 'db_access': return actionApproveDbAccessRequest(item, action)
+            case 'dml_query': return actionApproveDmlQueryRequest(item, action)
             default: break
         }
     }
@@ -176,6 +188,20 @@ const PendingApprovels = () => {
         { header: 'Db Type',     accessorKey: 'db_type' },
         { header: 'Table Name',  accessorKey: 'table_name' },
         { header: 'Column Name', accessorKey: 'column_name' },
+        {
+            header: 'Tables',
+            accessorKey: 'tables',
+            cell: ({ row, getValue }) =>
+                row.original.type === 'dml_query'
+                    ? (getValue() || []).join(', ')
+                    : null,
+        },
+        {
+            header: 'Query',
+            accessorKey: 'sql_preview',
+            cell: ({ row, getValue }) =>
+                row.original.type === 'dml_query' ? getValue() : null,
+        },
         { 
             header: 'Status',
             accessorKey: 'status',
