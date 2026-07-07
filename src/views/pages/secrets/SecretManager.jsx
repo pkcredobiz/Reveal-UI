@@ -5,8 +5,15 @@ import {
     disableSecretVersion,
     getAllSecrets,
     getSecretVersions,
+    listJobs,
+    createJob,
+    updateJob,
+    deleteJob,
+    runJob   
 } from '../../../services/data-service';
 import Loader from '../../../components/loader/Loader';
+import {  Pencil, Play, Trash2, Check, X ,Copy} from 'lucide-react';
+
 
 const TYPE_STYLES = {
     AWS: { label: 'AWS', className: 'sv-type-aws' },
@@ -60,6 +67,7 @@ const ApiResponse = ({ response }) => {
     );
 };
 
+
 const SecretSkeleton = () => (
     <div className="sv-card">
         <div className="sv-card-header">
@@ -74,22 +82,29 @@ const SecretSkeleton = () => (
         </div>
     </div>
 );
-
-const SecretCard = ({ secret }) => {
+const showError = (error, setApiResponse) => {
+    setApiResponse({
+        type: 'error',
+        data: error?.response?.data || {
+            message: error?.message || 'Request failed'
+        },
+    });
+};
+const SecretCard = ({     secret,
+    actionLoading,
+    setActionLoading    
+    }) => {
     const [copied, setCopied] = useState(null);
     const [expanded, setExpanded] = useState(false);
     const [versionsLoading, setVersionsLoading] = useState(false);
     const [versions, setVersions] = useState([]);
     const [versionPayload, setVersionPayload] = useState('');
     const [disableVersionId, setDisableVersionId] = useState('');
-    const [actionLoading, setActionLoading] = useState('');
-    const [apiResponse, setApiResponse] = useState(null);
-
     const { title, secretType, data } = secret;
     const typeStyle = getTypeStyle(secretType);
     const secretId = getSecretId(secret);
     const entries = data && typeof data === 'object' ? Object.entries(data) : [];
-
+    const [localResponse, setLocalResponse] = useState(null);
     const copyValue = (key, value) => {
         const text = value === null || value === undefined ? '' : String(value);
         navigator.clipboard.writeText(text).then(() => {
@@ -98,16 +113,9 @@ const SecretCard = ({ secret }) => {
         }).catch(() => {});
     };
 
-    const showError = (error) => {
-        setApiResponse({
-            type: 'error',
-            data: error?.response?.data || { message: error?.message || 'Request failed' },
-        });
-    };
-
     const loadVersions = () => {
         if (!secretId) {
-            setApiResponse({ type: 'error', data: { message: 'secret_id is missing for this secret' } });
+            setLocalResponse({ type: 'error', data: { message: 'secret_id is missing for this secret' } });
             return;
         }
 
@@ -115,23 +123,23 @@ const SecretCard = ({ secret }) => {
         getSecretVersions({ secret_id: secretId })
             .then((response) => {
                 setVersions(normalizeVersions(response.data));
-                setApiResponse({ type: 'success', data: response.data });
+                setLocalResponse({ type: 'success', data: response.data });
             })
-            .catch(showError)
+            .catch((err) => showError(err, setLocalResponse))
             .finally(() => setVersionsLoading(false));
     };
 
     const handleAddVersion = () => {
         if (!secretId || !versionPayload) return;
 
-        setActionLoading('add');
+        setActionLoading(`add-${secretId}`);
         addSecretVersion({ secret_id: secretId, payload: versionPayload })
             .then((response) => {
-                setApiResponse({ type: 'success', data: response.data });
+                setLocalResponse({ type: 'success', data: response.data });
                 setVersionPayload('');
                 loadVersions();
             })
-            .catch(showError)
+            .catch((err) => showError(err, setLocalResponse))
             .finally(() => setActionLoading(''));
     };
 
@@ -141,13 +149,14 @@ const SecretCard = ({ secret }) => {
         setActionLoading(`disable-${versionId}`);
         disableSecretVersion({ secret_id: secretId, version_id: versionId })
             .then((response) => {
-                setApiResponse({ type: 'success', data: response.data });
+                setLocalResponse({ type: 'success', data: response.data });
                 setDisableVersionId('');
                 loadVersions();
             })
-            .catch(showError)
+            .catch((err) => showError(err, setLocalResponse))
             .finally(() => setActionLoading(''));
     };
+
 
     return (
         <div className="sv-card">
@@ -193,7 +202,7 @@ const SecretCard = ({ secret }) => {
                                                 title="Copy value"
                                                 type="button"
                                             >
-                                                {copied === key ? 'Done' : 'Copy'}
+                                               {copied === key ? <Check size={14} /> : <Copy size={14} />}
                                             </button>
                                         </div>
                                     </div>
@@ -254,9 +263,9 @@ const SecretCard = ({ secret }) => {
                                 className="sv-primary-btn"
                                 type="button"
                                 onClick={handleAddVersion}
-                                disabled={!versionPayload || actionLoading === 'add'}
+                                disabled={!versionPayload || actionLoading === `add-${secretId}`}
                             >
-                                {actionLoading === 'add' ? 'Adding...' : 'Add version'}
+                                {actionLoading === `add-${secretId}` ? 'Adding...' : 'Add version'}
                             </button>
                         </div>
 
@@ -277,17 +286,38 @@ const SecretCard = ({ secret }) => {
                             </button>
                         </div>
 
-                        <ApiResponse response={apiResponse} />
+                        <ApiResponse response={localResponse} />
                     </div>
+                    
+
+
                 </div>
             )}
+
+
+
         </div>
+
     );
 };
 
 const SecretManager = () => {
     const [loading, setLoading] = useState(false);
     const [secretsData, setSecretsData] = useState([]);
+    const [jobs, setJobs] = useState([]);
+    const [jobsLoading, setJobsLoading] = useState(false);
+
+    const [jobForm, setJobForm] = useState({
+        job_id: '',
+        description:'',
+        schedule: '',
+        url: ''
+    });
+
+    const [selectedJobId, setSelectedJobId] = useState('');
+    const [updateSchedule, setUpdateSchedule] = useState('');
+    const [editingJobId, setEditingJobId] = useState('');
+    const [editingSchedule, setEditingSchedule] = useState('');
 
     const fetchList = () => {
         setLoading(true);
@@ -303,7 +333,137 @@ const SecretManager = () => {
                 setLoading(false);
             });
     };
+    const [actionLoading, setActionLoading] = useState('');
+    const [apiResponse, setApiResponse] = useState(null);
+    
+    /* -------------------- ✅ JOB FUNCTIONS -------------------- */
 
+    const loadJobs = () => {
+    setJobsLoading(true);
+    listJobs()
+        .then((res) => {
+            const jobsData =
+                res.data?.jobs ||
+                res.data?.result ||
+                res.data ||
+                [];
+
+            setJobs(Array.isArray(jobsData) ? jobsData : [jobsData]);
+        })
+        .catch((err) => showError(err, setApiResponse))
+        .finally(() => setJobsLoading(false));
+    };
+
+    const handleCreateJob = () => {
+        const { job_id,description, schedule, url } = jobForm;
+
+        if (!job_id || !description||!schedule || !url) {
+            setApiResponse({
+                type: 'error',
+                data: { message: 'All fields are required' }
+            });
+            return;
+        }
+
+        if (!schedule.includes(' ')) {
+                setApiResponse({
+                    type: 'error',
+                    data: { message: 'Invalid cron format' }
+                });
+                return;
+            }
+
+        setActionLoading('create-job');
+        createJob(jobForm)
+            .then((res) => {
+                setApiResponse({
+                    type: 'success',
+                    data: {
+                        message: `Job "${jobForm.job_id}" created successfully`,
+                        ...res.data
+                    }
+                });
+                setJobForm({ job_id: '', description:'',schedule: '', url: '' });
+                loadJobs();
+            })
+            .catch((err) => showError(err, setApiResponse))
+            .finally(() => setActionLoading(''));
+    };
+
+    const handleUpdateJob = () => {
+        if (!selectedJobId || !updateSchedule) return;
+        if (!window.confirm(`Update job "${selectedJobId}"?`)) return;
+        setActionLoading('update-job');
+        updateJob(selectedJobId, { schedule: updateSchedule })
+            .then((res) => {
+                
+                setApiResponse({
+                    type: 'success',
+                    data: {
+                        message: `Job "${selectedJobId}" updated successfully`,
+                        ...res.data
+                    }
+                });
+                setUpdateSchedule('');
+                loadJobs();
+            })
+            .catch((err) => showError(err, setApiResponse))
+            .finally(() => setActionLoading(''));
+    };
+
+    const handleDeleteJob = (jobId) => {
+        if (!window.confirm(`Delete job "${jobId}"?`)) return;
+        setActionLoading(`delete-${jobId}`);
+        deleteJob(jobId)
+            .then((res) => {
+                
+                setApiResponse({
+                    type: 'success',
+                    data: {
+                        message: `Job "${jobId}" deleted successfully`,
+                        ...res.data
+                    }
+                });
+                loadJobs();
+            })
+            .catch((err) => showError(err, setApiResponse))
+            .finally(() => setActionLoading(''));
+    };
+    const handleRunJob = (jobId) => {
+    if (!window.confirm(`Run job "${jobId}" now?`)) return;
+
+    setActionLoading(`run-${jobId}`);
+
+    runJob(jobId)
+        .then((res) => {
+            setApiResponse({
+                type: 'success',
+                data: {
+                    message: `Job "${jobId}" executed successfully`,
+                    ...res.data
+                }
+            });
+            loadJobs();
+        })
+        .catch((err) => showError(err, setApiResponse))
+        .finally(() => setActionLoading(''));
+    };    
+ 
+    const getJobName = (job) => {
+    const raw = job?.name || '';
+    return raw.split('/').pop();
+    };
+
+    const formatDate = (dateStr) => {
+        if (!dateStr) return '-';
+        return new Date(dateStr).toLocaleString();
+    };
+
+    const formatSchedule = (cron, tz) => {
+        if (!cron) return '-';
+        return `${cron} (${tz || 'UTC'})`;
+    };
+ 
     useEffect(() => {
         fetchList();
     }, []);
@@ -326,9 +486,209 @@ const SecretManager = () => {
                     </div>
                 ) : (
                     secretsData.map((s, i) => (
-                        <SecretCard key={getSecretId(s) || i} secret={s} />
+                        <SecretCard
+                            key={getSecretId(s) || i}
+                            secret={s}
+                            actionLoading={actionLoading}
+                            setActionLoading={setActionLoading}
+                        />
                     ))
                 )}
+            </div>
+            <div>
+                {/* ===================== ROTATION MANAGER ===================== */}
+                <div className="sv-dashboard-card">
+
+                {/* Header */}
+                <div className="sv-dashboard-header">
+                    <div>
+                    <div className="sv-dashboard-title">Rotation Manager</div>
+                    <div className="sv-dashboard-subtitle">Manage and trigger key/secret rotations</div>
+                    </div>
+
+                    <div className="sv-dashboard-actions">
+                    <input
+                        className="sv-search"
+                        placeholder="Search jobs..."
+                        onChange={(e) => {
+                        const val = e.target.value.toLowerCase();
+                        setJobs((prev) =>
+                            prev.filter((j) =>
+                            getJobName(j).toLowerCase().includes(val)
+                            )
+                        );
+                        }}
+                    />
+
+                    <button
+                        className="sv-secondary-btn"
+                        onClick={loadJobs}
+                        disabled={jobsLoading}
+                    >
+                        {jobsLoading ? 'Loading...' : 'Refresh'}
+                    </button>
+                    </div>
+                </div>
+
+                {/* ================= JOB TABLE ================= */}
+                <div className="sv-table modern">
+                    <div className="sv-table-header modern">
+                        <div>Name</div>
+                        <div>Description</div>
+                        <div>Schedule</div>
+                        <div>Next Run</div>
+                        <div>Status</div>
+                        <div>Last Run</div>
+                        <div>Actions</div>
+                    </div>
+
+                    {jobs.map((job) => {
+                        const jobId = getJobName(job);
+
+                        return (
+                            <div className="sv-table-row modern" key={jobId}>
+                                <div className="sv-job-name">{jobId}</div>
+                                <div>{job.description || '-'}</div>
+
+                                {/* 🔥 INLINE EDIT HERE */}
+                                <div>
+                                    {editingJobId === jobId ? (
+                                        <input
+                                            className="sv-inline-input"
+                                            value={editingSchedule}
+                                            onChange={(e) => setEditingSchedule(e.target.value)}
+                                        />
+                                    ) : (
+                                        formatSchedule(job.schedule, job.timeZone)
+                                    )}
+                                </div>
+
+                                <div>{formatDate(job.scheduleTime)}</div>
+
+                                <div>
+                                    <span className={`sv-status-pill ${job.state === 'ENABLED' ? 'enabled' : 'disabled'}`}>
+                                        {job.state}
+                                    </span>
+                                </div>
+
+                                <div>{formatDate(job.lastAttemptTime)}</div>
+
+                                <div className="sv-actions modern">
+
+                                    {/* EDIT MODE */}
+                                    {editingJobId === jobId ? (
+                                        <>
+                                            <button
+                                                className="sv-icon-btn success"
+                                                onClick={() => {
+                                                    setSelectedJobId(jobId);
+                                                    setUpdateSchedule(editingSchedule);
+                                                    handleUpdateJob();
+                                                    setEditingJobId('');
+                                                }}
+                                            >
+                                                <Check size={16} />
+                                            </button>
+
+                                            <button
+                                                className="sv-icon-btn subtle"
+                                                onClick={() => setEditingJobId('')}
+                                            >
+                                                <X size={16} />
+                                            </button>
+                                        </>
+                                    ) : (
+                                        <>
+                                            {/* EDIT */}
+                                            <button
+                                                className="sv-icon-btn subtle"
+                                                onClick={() => {
+                                                    setEditingJobId(jobId);
+                                                    setEditingSchedule(job.schedule);
+                                                }}
+                                            >
+                                                <Pencil size={16} />
+                                            </button>
+
+                                            {/* RUN */}
+                                            <button
+                                                className={`sv-icon-btn primary ${actionLoading === `run-${jobId}` ? 'running' : ''}`}
+                                                onClick={() => handleRunJob(jobId)}
+                                                disabled={job.state !== 'ENABLED'}
+                                            >
+                                                <Play size={16} />
+                                            </button>
+
+                                            {/* DELETE */}
+                                            <button
+                                                className="sv-icon-btn delete"
+                                                onClick={() => handleDeleteJob(jobId)}
+                                            >
+                                                <Trash2 size={16} />
+                                            </button>
+                                        </>
+                                    )}
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+
+                {/* ================= CREATE JOB ================= */}
+                <div className="sv-form-card">
+                    <div className="sv-form-title">Create New Job</div>
+
+                    <div className="sv-form-grid">
+                    <input
+                        className="sv-input"
+                        placeholder="Job Name"
+                        value={jobForm.job_id}
+                        onChange={(e) =>
+                        setJobForm({ ...jobForm, job_id: e.target.value })
+                        }
+                    />
+
+                    <input
+                        className="sv-input"
+                        placeholder="Description"
+                        value={jobForm.description}
+                        onChange={(e) =>
+                        setJobForm({ ...jobForm, description: e.target.value })
+                        }
+                    />
+
+                    <input
+                        className="sv-input"
+                        placeholder="Schedule (cron)"
+                        value={jobForm.schedule}
+                        onChange={(e) =>
+                        setJobForm({ ...jobForm, schedule: e.target.value })
+                        }
+                    />
+
+                    <input
+                        className="sv-input"
+                        placeholder="URL"
+                        value={jobForm.url}
+                        onChange={(e) =>
+                        setJobForm({ ...jobForm, url: e.target.value })
+                        }
+                    />
+                    </div>
+
+                    <div className="sv-form-actions">
+                    <button
+                        className="sv-primary-btn"
+                        onClick={handleCreateJob}
+                        disabled={actionLoading === 'create-job'}
+                    >
+                        {actionLoading === 'create-job' ? 'Creating...' : 'Create Job'}
+                    </button>
+                    </div>
+                </div>
+
+                <ApiResponse response={apiResponse} />
+                </div>
             </div>
 
             <Loader isLoading={loading} />
